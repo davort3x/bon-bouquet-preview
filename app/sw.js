@@ -1,16 +1,19 @@
 /* Bon Bouquet Premium App — Offline-Safe Read-Only Shell Service Worker */
-const CACHE_NAME = 'bon-bouquet-pwa-v1';
+const CACHE_NAME = 'bon-bouquet-pwa-v2';
 const SHELL_ASSETS = [
   './index.html',
   './app.css',
   './app.js',
   './manifest.webmanifest',
   '../data/bon-bouquet-data.js',
-  '../assets/img/hero_brunch.webp',
-  '../assets/img/crepe_deluxe.webp',
-  '../assets/img/latte_cup_top.webp',
-  '../assets/img/benedict_brunch.webp',
-  '../assets/img/cafe_interior.webp'
+  '../assets/real/logo_white.webp',
+  '../assets/real/ig_rose_latte.webp',
+  '../assets/real/ig_strawberry_crepe.webp',
+  '../assets/real/ig_strawberry_matcha_can.webp',
+  '../assets/real/ig_blueberry_pancakes.webp',
+  '../assets/real/ig_salmon_bagel.webp',
+  '../assets/real/ig_nutella_french_toast_fork.webp',
+  '../assets/img/latte_cup_top.webp'
 ];
 
 self.addEventListener('install', (event) => {

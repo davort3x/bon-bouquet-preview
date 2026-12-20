@@ -92,7 +92,7 @@ export const MENU_ITEMS = [
     description: 'Fresh bananas, Nutella, strawberries, crushed pistachio, and warm white chocolate dip.',
     price: 27.99,
     dietary: ['GF on request'],
-    image: '../assets/img/crepe_deluxe.webp'
+    image: '../assets/real/ig_strawberry_crepe.webp'
   },
   {
     id: 'crepe-strawberry-nutella',
@@ -101,7 +101,8 @@ export const MENU_ITEMS = [
     name: 'Strawberry & Nutella Crepe',
     description: 'Fresh sliced strawberries, Nutella, powdered sugar, chocolate drizzle, and whipped cream.',
     price: 18.99,
-    dietary: ['GF on request']
+    dietary: ['GF on request'],
+    image: '../assets/real/ig_strawberry_crepe.webp'
   },
   {
     id: 'crepe-triple-berry',
@@ -158,7 +159,7 @@ export const MENU_ITEMS = [
     name: 'Eggs Benedict Royale',
     description: 'Toasted English muffin, smoked salmon, two poached eggs, hollandaise, capers, fresh dill, lemon & breakfast potatoes.',
     price: 22.99,
-    image: '../assets/img/benedict_brunch.webp'
+    image: '../assets/real/brunch_terrazzo.webp'
   },
   {
     id: 'benedict-turkey',
@@ -213,7 +214,7 @@ export const MENU_ITEMS = [
     name: 'From Paris With Love',
     description: '16 fluffy mini pancakes served with fresh strawberries, bananas, peanut butter, and warm Callebaut white & milk chocolate dips.',
     price: 29.99,
-    image: '../assets/img/hero_brunch.webp'
+    image: '../assets/real/paris_with_love.webp'
   },
   {
     id: 'french-toast-nutella',
@@ -223,7 +224,7 @@ export const MENU_ITEMS = [
     name: 'Stuffed Nutella French Toast',
     description: 'Thick brioche stuffed with Nutella, crowned with fresh bananas, strawberries, and Belgian chocolate drizzle.',
     price: 21.99,
-    image: '../assets/img/hero_brunch.webp'
+    image: '../assets/real/ig_nutella_french_toast_fork.webp'
   },
   {
     id: 'french-toast-classic',
@@ -302,7 +303,7 @@ export const MENU_ITEMS = [
     description: 'Velvety double-shot latte crowned with your own photo printed in natural espresso extract on silky microfoam.',
     price: 8.50,
     isDrink: true,
-    image: '../assets/img/latte_cup_top.webp'
+    image: '../assets/real/photo_latte_crepe.webp'
   },
   {
     id: 'coffee-rose-latte',
@@ -313,7 +314,7 @@ export const MENU_ITEMS = [
     description: 'Double-shot espresso infused with delicate rose botanicals and steamed milk (16oz $7.50 · 20oz $8.50, hot or iced).',
     price: 7.50,
     isDrink: true,
-    image: '../assets/img/hero_brunch.webp'
+    image: '../assets/real/paris_with_love.webp'
   },
   {
     id: 'coffee-matcha',

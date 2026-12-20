@@ -34,7 +34,8 @@
       </div>
       <div class="stage-links">
         <a href="../site/index.html" class="stage-btn">&larr; Flagship Website</a>
-        <button type="button" class="stage-btn" id="replaySplashBtn">Replay Splash Screen</button>
+        <a href="../for-mark/index.html" class="stage-btn">Before &rarr; After Deck</a>
+        <button type="button" class="stage-btn" id="replaySplashBtn">Replay Splash</button>
       </div>
       <p class="stage-note">
         <strong>Demo Sandbox:</strong> Menu items, prices, and locations are synced from the verified Bon Bouquet data catalog. Loyalty points, Order Ahead checkout, and Gift Cards use local demo state — no real charges or POS writes occur.
@@ -43,16 +44,10 @@
 
     <!-- Interactive Mobile App Shell -->
     <main class="app-shell" aria-label="Bon Bouquet Premium App">
-      <!-- 1. Premium Splash Screen -->
+      <!-- 1. Premium Splash Screen with Real Bon Bouquet Crest -->
       <div class="splash" id="appSplash" role="button" tabindex="0" aria-label="Enter Bon Bouquet App">
-        <div class="splash-crest" aria-hidden="true">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-            <path d="M12 3c2 3 5 4 5 8a5 5 0 0 1-10 0c0-4 3-5 5-8Z"/>
-            <path d="M12 11v10M8 17c1.5 0 3-.5 4-2M16 15c-1.5 0-3 .5-4 2"/>
-          </svg>
-        </div>
-        <div class="splash-wordmark">Bon Bouquet</div>
-        <div class="splash-sub">Miami Beach · Club &amp; Café</div>
+        <img src="../assets/real/logo_white.webp" alt="Bon Bouquet Miami" width="140" height="95" style="height:88px;width:auto;filter:drop-shadow(0 8px 24px rgba(0,0,0,0.35));" />
+        <div class="splash-sub" style="margin-top:8px;">Miami Beach · Bouquet Club</div>
       </div>
 
       <!-- Toast Notification -->
@@ -122,7 +117,7 @@
             <button type="button" class="sec-link" data-go="menu">Full Menu &rarr;</button>
           </div>
           <div class="reorder-card">
-            <img src="../assets/img/hero_brunch.webp" alt="Rose Latte" class="reorder-thumb" />
+            <img src="../assets/real/ig_rose_latte.webp" alt="Bon Bouquet Rose Latte with dried rose petals" class="reorder-thumb" />
             <div style="flex:1;min-width:0;">
               <div style="font-weight:700;font-size:14px;">Rose Latte · 16oz Iced</div>
               <div style="font-size:12px;color:var(--ink-muted);">Oat Milk (+$0.50) · $8.00</div>

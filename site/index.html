@@ -485,6 +485,41 @@
       </div>
     </section>
 
+    <!-- 8B. PRIVATE EVENTS & LARGE GROUPS -->
+    <section class="section section-linen" id="private-events">
+      <div class="container heritage-grid">
+        <div class="reveal">
+          <p class="eyebrow">Private Events &amp; Group Brunch</p>
+          <h2 class="display-lg">Celebrate beneath the<br /><span class="italic-accent">Miami Beach sun.</span></h2>
+          <p class="lead" style="margin-top:14px;">
+            Planning a birthday brunch, bridal shower, or brand morning at Mid Beach or South Beach (Upsun Hotel)? Share your date and guest count — our hospitality team will confirm space and custom menus directly.
+          </p>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:24px;">
+            <button type="button" class="btn btn-dark" id="openEventsModalBtn">Request Group Inquiry</button>
+            <a href="mailto:hello@bbcafemiami.com?subject=Private%20Event%20Inquiry%20%E2%80%94%20Bon%20Bouquet" class="btn btn-outline">Email Hospitality Team</a>
+          </div>
+        </div>
+        <div class="reveal" style="background:var(--card);border:1px solid var(--border);border-radius:var(--r-lg);padding:28px;box-shadow:var(--shadow-sm);">
+          <p class="eyebrow" style="margin-bottom:10px;">Quick Concept Inquiry (Preview Only)</p>
+          <form id="eventsQuickForm" style="display:flex;flex-direction:column;gap:12px;">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+              <input type="text" required placeholder="Your Name" aria-label="Your Name" style="padding:11px 14px;border-radius:10px;border:1px solid var(--border-strong);background:var(--ivory);" />
+              <select aria-label="Preferred Location" style="padding:11px 14px;border-radius:10px;border:1px solid var(--border-strong);background:var(--ivory);">
+                <option value="mid-beach">Mid Beach (Indian Creek)</option>
+                <option value="south-beach">South Beach (Upsun Hotel)</option>
+              </select>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+              <input type="number" min="8" max="120" placeholder="Estimated Guests (8+)" aria-label="Estimated Guests" style="padding:11px 14px;border-radius:10px;border:1px solid var(--border-strong);background:var(--ivory);" />
+              <input type="date" aria-label="Preferred Date" style="padding:11px 14px;border-radius:10px;border:1px solid var(--border-strong);background:var(--ivory);" />
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">Preview Inquiry Submission</button>
+            <p id="eventsFormStatus" style="margin:2px 0 0;font-size:12.5px;color:var(--olive);min-height:18px;"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
     <!-- 9. BON BOUQUET PREMIUM APP BRIDGE -->
     <section class="section section-dark" id="premium-app">
       <div class="container app-bridge">

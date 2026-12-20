@@ -7,11 +7,11 @@
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#FAF6F0",
-  "theme_color": "#231A15",
+  "theme_color": "#1B130F",
   "categories": ["food", "lifestyle", "hospitality"],
   "icons": [
     {
-      "src": "../assets/img/latte_cup_top.webp",
+      "src": "../assets/real/logo_terracotta.webp",
       "sizes": "512x512",
       "type": "image/webp",
       "purpose": "any"

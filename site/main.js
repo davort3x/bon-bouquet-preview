@@ -352,3 +352,21 @@ function updateLocation(locId) {
 locButtons.forEach((btn) => {
   btn.addEventListener('click', () => updateLocation(btn.dataset.loc));
 });
+
+// 8. Safe-Mock Private Events Inquiry Handler (Preview Only — No External Send)
+const eventsForm = document.getElementById('eventsQuickForm');
+const eventsStatus = document.getElementById('eventsFormStatus');
+if (eventsForm && eventsStatus) {
+  eventsForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    eventsStatus.textContent = 'Preview confirmed — in production this routes directly to hello@bbcafemiami.com.';
+    eventsForm.reset();
+  });
+}
+const openEventsBtn = document.getElementById('openEventsModalBtn');
+if (openEventsBtn && eventsForm) {
+  openEventsBtn.addEventListener('click', () => {
+    eventsForm.querySelector('input')?.focus();
+  });
+}
+

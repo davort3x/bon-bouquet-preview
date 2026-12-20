@@ -286,6 +286,7 @@ function renderAppMenu() {
 
   $('appMenuList').innerHTML = items.map((item) => `
     <article class="app-menu-item">
+      ${item.image ? `<img src="${item.image}" alt="${item.name}" class="reorder-thumb" loading="lazy" />` : ''}
       <div style="flex:1;min-width:0;">
         <h3>${item.name}</h3>
         <p>${item.description}</p>
