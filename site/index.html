@@ -8,9 +8,12 @@
   <meta name="description" content="Sunlit French-inspired brunch, Belgian chocolate crêpes, Eggs Benedict, and personalized $2 Photo Lattes in Mid Beach &amp; South Beach, Miami Beach. Open daily 7 AM – 5 PM." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%231B130F'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='18' fill='%23C8A15E' font-family='Georgia,serif'%3EB%3C/text%3E%3C/svg%3E" />
-  <link rel="preload" as="image" href="../assets/real/southbeach_sign.webp" type="image/webp" fetchpriority="high" />
+  <link rel="preload" as="image" href="../assets/real/southbeach_sign_mobile.webp" media="(max-width: 768px)" type="image/webp" fetchpriority="high" />
+  <link rel="preload" as="image" href="../assets/real/southbeach_sign.webp" media="(min-width: 769px)" type="image/webp" fetchpriority="high" />
   <link rel="stylesheet" href="./styles.css" />
   <script type="application/ld+json">
   {
@@ -497,7 +500,7 @@
         </div>
         <div class="app-device-card reveal" aria-hidden="true">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
-            <img src="../assets/real/logo_white.webp" alt="" style="height:28px;width:auto;" />
+            <img src="../assets/real/logo_white.webp" alt="" width="41" height="28" style="height:28px;width:auto;" loading="lazy" />
             <span style="font-size:11.5px;color:#CFC3B6;">Mid Beach ▾</span>
           </div>
           <div class="app-mini-pass">
@@ -520,7 +523,7 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-col">
-          <img src="../assets/real/logo_white.webp" alt="Bon Bouquet Miami" style="height:54px;width:auto;margin-bottom:14px;" />
+          <img src="../assets/real/logo_white.webp" alt="Bon Bouquet Miami" width="80" height="54" style="height:54px;width:auto;margin-bottom:14px;" loading="lazy" />
           <p style="max-width:30ch;">French-inspired brunch &amp; specialty coffee in Miami Beach. Open daily 7:00 AM – 5:00 PM.</p>
           <a href="mailto:hello@bbcafemiami.com" style="color:#F2AE80;margin-top:12px;">hello@bbcafemiami.com</a>
         </div>
