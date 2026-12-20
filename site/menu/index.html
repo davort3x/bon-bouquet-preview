@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Menu — Bon Bouquet Café | Miami Beach French Brunch &amp; Coffee</title>
+  <meta name="description" content="Explore the full Bon Bouquet Café brunch menu: Belgian chocolate crêpes, Eggs Benedict, French toast, sandwiches, pastries, mimosas, and $2 Photo Lattes." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%231B130F'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='18' fill='%23C8A15E' font-family='Georgia,serif'%3EB%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="../styles.css" />
+  <style>
+    .menu-hero { padding: 118px 0 34px; border-bottom: 1px solid var(--border); }
+    .menu-toolbar {
+      display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between;
+      margin: 26px 0 18px;
+    }
+    .menu-search {
+      flex: 1; min-width: 220px; max-width: 400px;
+      padding: 12px 18px; border-radius: var(--r-pill);
+      border: 1px solid var(--border-strong); background: var(--card);
+      font-size: 14.5px;
+    }
+    .cat-block { padding: 36px 0 12px; }
+    .cat-block-head { margin-bottom: 14px; }
+    .cat-block-head p { margin: 4px 0 0; font-size: 14px; color: var(--ink-muted); }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to menu</a>
+
+  <header class="site-header is-solid">
+    <div class="container header-inner">
+      <a href="../index.html" class="brand-logo" aria-label="Bon Bouquet Café Home">
+        <img src="../../assets/real/logo_espresso.webp" alt="Bon Bouquet Miami" class="logo-dark" width="68" height="46" />
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../index.html">Home</a>
+        <a href="./index.html" aria-current="page">Menu</a>
+        <a href="../locations/index.html">Locations</a>
+        <a href="../../app/index.html">Premium App</a>
+      </nav>
+      <div class="header-actions">
+        <a href="../locations/index.html" class="btn btn-primary btn-sm">Reserve a Table</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <section class="menu-hero">
+      <p class="eyebrow">Mid Beach &amp; South Beach · Served Daily 7 AM – 5 PM</p>
+      <h1 class="display-lg">All-Day Brunch &amp; Coffee</h1>
+      <p class="lead" style="margin-top:12px;">
+        Every plate crafted to order — from Callebaut Belgian chocolate crêpes and poached Benedicts to double-shot espresso and $2 Photo Lattes.
+      </p>
+      <div class="menu-toolbar">
+        <input type="search" id="menuSearch" class="menu-search" placeholder="Search crepes, benedict, matcha, pistachio..." aria-label="Search menu items" />
+        <a href="../../app/index.html#menu" class="btn btn-dark btn-sm">Try Order Ahead in App &rarr;</a>
+      </div>
+      <div class="menu-tabs" id="fullMenuTabs" role="tablist" aria-label="Filter by category"></div>
+    </section>
+
+    <section id="fullMenuContainer" style="padding-bottom:76px;" aria-live="polite">
+      <noscript>
+        <p>Core highlights: Crepe Deluxe ($27.99), Eggs Benedict Royale ($22.99), From Paris With Love ($29.99), Rose Latte ($7.50), Photo Latte (+$2 print).</p>
+      </noscript>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom">
+      <span>&copy; 2026 Bon Bouquet Café · Please note an 18% service charge is added to dine-in checks.</span>
+      <a href="../index.html" style="color:#F2AE80;">&larr; Back to Flagship Home</a>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { MENU_CATEGORIES, MENU_ITEMS } from '../../data/bon-bouquet-data.js';
+
+    const tabsEl = document.getElementById('fullMenuTabs');
+    const containerEl = document.getElementById('fullMenuContainer');
+    const searchEl = document.getElementById('menuSearch');
+
+    let activeCat = 'all';
+    let query = '';
+    const cats = [{ id: 'all', label: 'All Categories' }, ...MENU_CATEGORIES.filter((c) => c.id !== 'signatures')];
+
+    function renderTabs() {
+      tabsEl.innerHTML = cats.map((c) => `
+        <button type="button" class="menu-tab ${activeCat === c.id ? 'is-active' : ''}" role="tab" aria-selected="${activeCat === c.id}" data-cat="${c.id}">
+          ${c.label}
+        </button>
+      `).join('');
+      tabsEl.querySelectorAll('.menu-tab').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeCat = btn.dataset.cat;
+          renderTabs();
+          renderMenu();
+        });
+      });
+    }
+
+    function renderMenu() {
+      const q = query.trim().toLowerCase();
+      const visibleCats = activeCat === 'all'
+        ? MENU_CATEGORIES.filter((c) => c.id !== 'signatures')
+        : MENU_CATEGORIES.filter((c) => c.id === activeCat);
+
+      let html = '';
+      visibleCats.forEach((cat) => {
+        const items = MENU_ITEMS.filter((item) => {
+          if (item.category !== cat.id) return false;
+          if (!q) return true;
+          return (item.name + ' ' + item.description).toLowerCase().includes(q);
+        });
+        if (!items.length) return;
+        html += `
+          <div class="cat-block">
+            <div class="cat-block-head">
+              <h2 class="display-md">${cat.label}</h2>
+              <p>${cat.subtitle}</p>
+            </div>
+            <div class="menu-list">
+              ${items.map((item) => `
+                <article class="menu-row">
+                  <div>
+                    <h3>${item.name}</h3>
+                    <p>${item.description}</p>
+                    ${item.dietary ? item.dietary.map((d) => `<span class="dietary-tag">${d}</span>`).join(' ') : ''}
+                  </div>
+                  <span class="menu-price">$${item.price.toFixed(2)}</span>
+                </article>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      });
+      containerEl.innerHTML = html || `<p style="padding:48px 0;color:var(--ink-muted);">No dishes matched "${query}".</p>`;
+    }
+
+    searchEl.addEventListener('input', (e) => { query = e.target.value; renderMenu(); });
+    renderTabs();
+    renderMenu();
+  </script>
+</body>
+</html>

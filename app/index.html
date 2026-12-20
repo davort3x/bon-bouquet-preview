@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#231A15" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Bon Bouquet Premium App — Interactive PWA Concept</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./app.css" />
+</head>
+<body>
+  <div class="stage">
+    <!-- Desktop Presentation Sidebar (hidden on mobile for full-bleed native feel) -->
+    <aside class="stage-info">
+      <span class="stage-eyebrow">Bon Bouquet Digital Experience · TETT.digital</span>
+      <h1 class="stage-title">Bon Bouquet<br />Premium App</h1>
+      <p class="stage-desc">
+        A mobile-first PWA concept designed in unified visual harmony with the new flagship website — replacing Wix's generic mobile container banner with a signature hospitality club experience.
+      </p>
+      <div class="stage-pills">
+        <span class="stage-pill">Digital Loyalty Card</span>
+        <span class="stage-pill">Order Ahead (Demo)</span>
+        <span class="stage-pill">Photo Latte Studio</span>
+        <span class="stage-pill">Reservations Handoff</span>
+        <span class="stage-pill">Gift Cards</span>
+        <span class="stage-pill">Multi-Location</span>
+        <span class="stage-pill">iOS &amp; Android Ready</span>
+      </div>
+      <div class="stage-links">
+        <a href="../site/index.html" class="stage-btn">&larr; Flagship Website</a>
+        <button type="button" class="stage-btn" id="replaySplashBtn">Replay Splash Screen</button>
+      </div>
+      <p class="stage-note">
+        <strong>Demo Sandbox:</strong> Menu items, prices, and locations are synced from the verified Bon Bouquet data catalog. Loyalty points, Order Ahead checkout, and Gift Cards use local demo state — no real charges or POS writes occur.
+      </p>
+    </aside>
+
+    <!-- Interactive Mobile App Shell -->
+    <main class="app-shell" aria-label="Bon Bouquet Premium App">
+      <!-- 1. Premium Splash Screen -->
+      <div class="splash" id="appSplash" role="button" tabindex="0" aria-label="Enter Bon Bouquet App">
+        <div class="splash-crest" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M12 3c2 3 5 4 5 8a5 5 0 0 1-10 0c0-4 3-5 5-8Z"/>
+            <path d="M12 11v10M8 17c1.5 0 3-.5 4-2M16 15c-1.5 0-3 .5-4 2"/>
+          </svg>
+        </div>
+        <div class="splash-wordmark">Bon Bouquet</div>
+        <div class="splash-sub">Miami Beach · Club &amp; Café</div>
+      </div>
+
+      <!-- Toast Notification -->
+      <div class="toast" id="appToast" role="status" aria-live="polite"></div>
+
+      <!-- Top Bar with Multi-Location Switcher -->
+      <header class="app-topbar">
+        <button type="button" class="loc-picker-btn" id="locPickerBtn" aria-label="Switch Bon Bouquet location">
+          <span class="loc-dot" aria-hidden="true"></span>
+          <span id="topLocLabel">Mid Beach · 10–14 min</span>
+          <span aria-hidden="true">▾</span>
+        </button>
+        <span class="demo-chip">Demo Mode</span>
+      </header>
+
+      <!-- Scrollable Views -->
+      <div class="app-scroll" id="appScroll">
+        <!-- TAB 1: HOME (Loyalty Card, Quick Actions, Reorder, Exclusive Member Offers) -->
+        <section class="view is-active" id="view-home" aria-label="Home">
+          <div class="greeting-row">
+            <h1>Bonjour, Camille</h1>
+            <span style="font-size:12px;color:var(--ink-muted);" id="homeHours">Open until 5 PM</span>
+          </div>
+
+          <!-- Digital Loyalty Card -->
+          <div class="loyalty-card" id="loyaltyCard">
+            <div class="lc-header">
+              <span>Bouquet Club · Gold</span>
+              <span>Member #BB-4821</span>
+            </div>
+            <div class="lc-balance">
+              <span class="lc-num" id="petalCount">420</span>
+              <span class="lc-unit">Petals (Demo)</span>
+            </div>
+            <div class="lc-progress-track" aria-hidden="true">
+              <div class="lc-progress-fill" id="petalFill" style="width: 84%;"></div>
+            </div>
+            <div class="lc-footer">
+              <span id="petalNextText">80 Petals to a free Photo Latte</span>
+              <button type="button" class="lc-qr-btn" id="openQrBtn">QR Pass</button>
+            </div>
+          </div>
+
+          <!-- Quick Action Grid -->
+          <div class="quick-grid">
+            <button type="button" class="quick-btn" data-go="menu">
+              <span class="quick-icon" aria-hidden="true">☕</span>
+              <span>Order</span>
+            </button>
+            <button type="button" class="quick-btn" data-go="latte">
+              <span class="quick-icon" aria-hidden="true">✦</span>
+              <span>Photo Latte</span>
+            </button>
+            <button type="button" class="quick-btn" id="openReserveQuick">
+              <span class="quick-icon" aria-hidden="true">◷</span>
+              <span>Reserve</span>
+            </button>
+            <button type="button" class="quick-btn" id="openGiftQuick">
+              <span class="quick-icon" aria-hidden="true">❖</span>
+              <span>Gift Card</span>
+            </button>
+          </div>
+
+          <!-- 1-Tap Reorder -->
+          <div class="sec-row">
+            <h2>Your Morning Ritual</h2>
+            <button type="button" class="sec-link" data-go="menu">Full Menu &rarr;</button>
+          </div>
+          <div class="reorder-card">
+            <img src="../assets/img/hero_brunch.webp" alt="Rose Latte" class="reorder-thumb" />
+            <div style="flex:1;min-width:0;">
+              <div style="font-weight:700;font-size:14px;">Rose Latte · 16oz Iced</div>
+              <div style="font-size:12px;color:var(--ink-muted);">Oat Milk (+$0.50) · $8.00</div>
+            </div>
+            <button type="button" class="p-btn p-btn-primary p-btn-sm" id="quickReorderBtn">+ Add</button>
+          </div>
+
+          <!-- Exclusive Member Offers -->
+          <div class="sec-row">
+            <h2>Exclusive Member Offers</h2>
+            <span style="font-size:11.5px;color:var(--ink-muted);">Demo Perks</span>
+          </div>
+          <div class="offer-scroll">
+            <article class="offer-card">
+              <div>
+                <span class="offer-badge">Weekday · 7–10 AM</span>
+                <h3 style="margin-top:8px;">Morning Espresso Club</h3>
+                <p>Double Petals on any Espresso, Flat White, or Rose Latte ordered ahead before 10 AM.</p>
+              </div>
+              <button type="button" class="p-btn p-btn-soft p-btn-sm claim-offer-btn" data-offer="Morning Espresso Club">Activate Offer</button>
+            </article>
+            <article class="offer-card">
+              <div>
+                <span class="offer-badge">South Beach · Upsun</span>
+                <h3 style="margin-top:8px;">Weekend Brunch Priority</h3>
+                <p>Early notification when Saturday patio &amp; brunch tables open at 803 5th Street.</p>
+              </div>
+              <button type="button" class="p-btn p-btn-soft p-btn-sm claim-offer-btn" data-offer="Weekend Brunch Priority">Enable Alert</button>
+            </article>
+            <article class="offer-card">
+              <div>
+                <span class="offer-badge">Birthday Gift</span>
+                <h3 style="margin-top:8px;">Complimentary Photo Print</h3>
+                <p>Celebrate your birthday week with a complimentary $2 Photo Latte print at either café.</p>
+              </div>
+              <button type="button" class="p-btn p-btn-soft p-btn-sm claim-offer-btn" data-offer="Birthday Photo Print">Save to Pass</button>
+            </article>
+          </div>
+        </section>
+
+        <!-- TAB 2: INTERACTIVE MENU + ORDER AHEAD -->
+        <section class="view" id="view-menu" aria-label="Menu and Order Ahead">
+          <h2 class="view-title">Order Ahead</h2>
+          <p class="view-sub" id="menuLocSub">Pickup at Mid Beach · Est. 10–14 min · Demo checkout only</p>
+          <div class="pill-row" id="appMenuCats" role="tablist"></div>
+          <div class="app-menu-list" id="appMenuList"></div>
+        </section>
+
+        <!-- TAB 3: PERSONALIZED PHOTO LATTE STUDIO -->
+        <section class="view" id="view-latte" aria-label="Photo Latte Studio">
+          <h2 class="view-title">Photo Latte Studio</h2>
+          <p class="view-sub">Print any photo on microfoam (+$2) · 100% local preview</p>
+
+          <div class="app-latte-box">
+            <canvas id="appLatteCanvas" width="520" height="520" aria-label="Photo Latte foam preview"></canvas>
+          </div>
+
+          <div class="pill-row" style="justify-content:center;margin-bottom:8px;">
+            <button type="button" class="cat-pill is-active app-latte-preset" data-preset="bonjour">Bonjour</button>
+            <button type="button" class="cat-pill app-latte-preset" data-preset="rose">Rose</button>
+            <button type="button" class="cat-pill app-latte-preset" data-preset="palm">Miami Palm</button>
+          </div>
+
+          <div style="display:flex;gap:8px;margin-bottom:12px;">
+            <label class="p-btn p-btn-soft p-btn-block" style="cursor:pointer;">
+              Upload Photo
+              <input type="file" id="appLatteFile" accept="image/jpeg,image/png,image/webp" style="display:none;" />
+            </label>
+            <button type="button" class="p-btn p-btn-primary p-btn-block" id="addLatteToBagBtn">Add Latte · $8.50</button>
+          </div>
+
+          <p style="font-size:11.5px;color:var(--ink-muted);background:var(--linen);padding:10px 12px;border-radius:12px;margin:0;line-height:1.45;">
+            <strong>Privacy &amp; Preview Notice:</strong> Processed locally in your browser. Photos are never uploaded or stored. Printed coffees are non-refundable in café.
+          </p>
+        </section>
+
+        <!-- TAB 4: REWARDS & GIFT CARDS -->
+        <section class="view" id="view-rewards" aria-label="Rewards">
+          <h2 class="view-title">Bouquet Rewards</h2>
+          <p class="view-sub">Available Demo Balance: <strong id="rewardsBalanceText">420 Petals</strong></p>
+
+          <div id="rewardsList"></div>
+
+          <div class="sec-row" style="margin-top:22px;">
+            <h2>Digital Gift Cards</h2>
+          </div>
+          <div class="reorder-card" style="justify-content:space-between;">
+            <div>
+              <div style="font-weight:700;font-size:14.5px;">Send a Bon Bouquet Gift Card</div>
+              <div style="font-size:12px;color:var(--ink-muted);">Choose Parisian artwork · $25 to $100 (Demo)</div>
+            </div>
+            <button type="button" class="p-btn p-btn-dark p-btn-sm" id="openGiftFromRewards">Design</button>
+          </div>
+        </section>
+
+        <!-- TAB 5: GUEST PROFILE & RESERVATIONS -->
+        <section class="view" id="view-profile" aria-label="Guest Profile">
+          <h2 class="view-title">Guest Profile</h2>
+          <p class="view-sub">Camille Laurent · Gold Member (Demo Profile)</p>
+
+          <div class="profile-row">
+            <div>
+              <strong>Preferred Café</strong>
+              <div style="font-size:12px;color:var(--ink-muted);" id="profileLocText">Mid Beach · 3865 Indian Creek Dr</div>
+            </div>
+            <button type="button" class="sec-link" id="profileSwitchLoc">Change</button>
+          </div>
+
+          <div class="profile-row">
+            <span>Default to Oat Milk (+$0.50)</span>
+            <input type="checkbox" checked aria-label="Default to Oat Milk" style="accent-color:var(--terracotta);width:18px;height:18px;" />
+          </div>
+          <div class="profile-row">
+            <span>Gluten-Free Crepe Preference</span>
+            <input type="checkbox" aria-label="Gluten-Free Crepe Preference" style="accent-color:var(--terracotta);width:18px;height:18px;" />
+          </div>
+          <div class="profile-row">
+            <span>Table Reservations (Resy / OpenTable)</span>
+            <button type="button" class="p-btn p-btn-soft p-btn-sm" id="openReserveProfile">Book</button>
+          </div>
+          <div class="profile-row">
+            <span>iOS &amp; Android Native Roadmap</span>
+            <button type="button" class="sec-link" id="openNativeInfo">View</button>
+          </div>
+
+          <div style="margin-top:18px;padding:14px;border-radius:16px;background:var(--linen);font-size:12px;color:var(--ink-soft);line-height:1.5;">
+            <strong>Concept Architecture Note:</strong> Built as an installable PWA sharing verified catalog data with the flagship site. Native App Store / Google Play packaging (Capacitor / Swift / Kotlin) &amp; server-authoritative POS/loyalty ledger planned for Phase 4+.
+          </div>
+        </section>
+      </div>
+
+      <!-- Floating Order Ahead Bag Pill -->
+      <button type="button" class="bag-bar is-hidden" id="bagBar" aria-label="Open Demo Order Bag">
+        <span id="bagBarCount">0 items in bag</span>
+        <strong id="bagBarTotal">$0.00 &rarr;</strong>
+      </button>
+
+      <!-- Bottom Tab Navigation -->
+      <nav class="tabbar" aria-label="App Navigation">
+        <button type="button" class="tab-btn is-active" data-tab="home">
+          <span class="tab-ico" aria-hidden="true">⌂</span><span>Home</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="menu">
+          <span class="tab-ico" aria-hidden="true">☕</span><span>Order</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="latte">
+          <span class="tab-ico" aria-hidden="true">✦</span><span>Latte</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="rewards">
+          <span class="tab-ico" aria-hidden="true">★</span><span>Rewards</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="profile">
+          <span class="tab-ico" aria-hidden="true">◯</span><span>Profile</span>
+        </button>
+      </nav>
+
+      <!-- Reusable Bottom Sheet Modal -->
+      <div class="sheet-backdrop" id="sheetBackdrop" aria-hidden="true">
+        <div class="sheet" id="sheetContent" role="dialog" aria-modal="true"></div>
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

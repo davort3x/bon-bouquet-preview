@@ -1,0 +1,20 @@
+{
+  "name": "Bon Bouquet Café — Premium App (Concept)",
+  "short_name": "Bon Bouquet",
+  "description": "Order ahead, Bouquet Club loyalty rewards, Photo Latte studio, and Miami Beach brunch reservations.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FAF6F0",
+  "theme_color": "#231A15",
+  "categories": ["food", "lifestyle", "hospitality"],
+  "icons": [
+    {
+      "src": "../assets/img/latte_cup_top.webp",
+      "sizes": "512x512",
+      "type": "image/webp",
+      "purpose": "any"
+    }
+  ]
+}
