@@ -8,9 +8,9 @@
   <meta name="description" content="Sunlit French-inspired brunch, Belgian chocolate crêpes, Eggs Benedict, and personalized $2 Photo Lattes in Mid Beach &amp; South Beach, Miami Beach. Open daily 7 AM – 5 PM." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@400;500;600&display=swap" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet" /></noscript>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%231B130F'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='18' fill='%23C8A15E' font-family='Georgia,serif'%3EB%3C/text%3E%3C/svg%3E" />
   <link rel="preload" as="image" href="../assets/real/southbeach_sign_mobile.webp" media="(max-width: 768px)" type="image/webp" fetchpriority="high" />
   <link rel="preload" as="image" href="../assets/real/southbeach_sign.webp" media="(min-width: 769px)" type="image/webp" fetchpriority="high" />
@@ -64,12 +64,16 @@
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
-  <!-- Floating Editorial Header -->
+  <!-- Floating Editorial Header with Large Crisp Crest + Wordmark Lockup -->
   <header class="site-header is-over-hero" id="siteHeader">
     <div class="container header-inner">
       <a href="./index.html" class="brand-logo" aria-label="Bon Bouquet Café Miami Beach Home">
-        <img src="../assets/real/logo_white.webp" alt="Bon Bouquet Miami" class="logo-light" width="68" height="46" />
-        <img src="../assets/real/logo_espresso.webp" alt="Bon Bouquet Miami" class="logo-dark" width="68" height="46" />
+        <img src="../assets/real/crest_white.webp" alt="" class="brand-crest-img logo-light" width="38" height="54" />
+        <img src="../assets/real/crest_espresso.webp" alt="" class="brand-crest-img logo-dark" width="38" height="54" />
+        <span class="brand-text-lockup">
+          <span class="brand-wordmark">Bon Bouquet</span>
+          <span class="brand-city">Miami · Est 2023</span>
+        </span>
       </a>
 
       <nav class="site-nav" id="siteNav" aria-label="Primary">
@@ -81,7 +85,7 @@
       </nav>
 
       <div class="header-actions">
-        <a href="#locations" class="btn btn-primary btn-sm">Reserve a Table</a>
+        <a href="#locations" class="btn btn-primary btn-sm">Reserve</a>
         <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="siteNav">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/>
@@ -92,7 +96,7 @@
   </header>
 
   <main id="main-content">
-    <!-- 1. FULL-BLEED CINEMATIC EDITORIAL HERO -->
+    <!-- 1. FULL-BLEED CINEMATIC EDITORIAL HERO + SLOW-MO COFFEE POUR -->
     <section class="cinema-hero">
       <div class="hero-bg">
         <picture>
@@ -115,13 +119,14 @@
           </div>
         </div>
 
-        <aside class="hero-inset" aria-label="Featured Signature Drink">
-          <div class="hero-inset-img">
-            <img src="../assets/real/ig_rose_latte.webp" alt="Bon Bouquet Rose Latte with crimson heart latte art and real dried rose petals" width="896" height="1200" />
+        <aside class="hero-cinema-card" id="heroCinemaCard" aria-label="Bon Bouquet Morning Espresso Pour">
+          <div class="hero-cinema-media">
+            <video id="heroPourVideo" data-src="../assets/video/loop_espresso_pour.mp4" poster="../assets/video/loop_espresso_pour_poster.webp" muted loop playsinline preload="none" aria-label="Slow-motion espresso poured over iced milk beside orange florals at Bon Bouquet"></video>
+            <span class="hero-live-pill">The Morning Pour</span>
           </div>
           <div class="hero-inset-meta">
-            <strong>Signature Rose Latte</strong>
-            <span>$7.50</span>
+            <strong>Double-Shot Espresso</strong>
+            <span>7 AM – 5 PM</span>
           </div>
         </aside>
       </div>
@@ -144,7 +149,7 @@
       </div>
     </div>
 
-    <!-- 2. THE SIGNATURE TABLE — ASYMMETRIC MAGAZINE SPREAD (100% REAL BON BOUQUET PHOTOS) -->
+    <!-- 2. THE SIGNATURE TABLE — STRICTLY ALIGNED 3 + 2 EDITORIAL GRID -->
     <section class="section">
       <div class="container">
         <div class="section-head reveal">
@@ -155,8 +160,9 @@
           <a href="./menu/index.html" class="btn btn-outline">View Complete Menu &rarr;</a>
         </div>
 
-        <div class="editorial-spread">
-          <article class="spread-card spread-a reveal">
+        <!-- Top Row: 3 Equal Flush Cards -->
+        <div class="signature-row-3">
+          <article class="spread-card reveal">
             <div class="spread-media">
               <img src="../assets/real/ig_strawberry_crepe.webp" alt="Strawberry and Nutella Crepe dusted with powdered sugar, Belgian chocolate drizzle, and whipped cream" width="899" height="1200" loading="lazy" />
               <span class="spread-tag">House Signature · GF Available</span>
@@ -166,11 +172,11 @@
                 <h3>Strawberry &amp; Nutella Crepe</h3>
                 <span class="price-accent">$18.99</span>
               </div>
-              <p>Paper-thin French crêpe folded with fresh strawberries, Nutella, powdered sugar, chocolate drizzle &amp; whipped cream. Or share our famous Crepe Deluxe ($27.99).</p>
+              <p>Paper-thin French crêpe folded with fresh strawberries, Nutella, powdered sugar, chocolate drizzle &amp; whipped cream.</p>
             </div>
           </article>
 
-          <article class="spread-card spread-b reveal">
+          <article class="spread-card reveal">
             <div class="spread-media">
               <img src="../assets/real/ig_strawberry_matcha_can.webp" alt="Layered Iced Strawberry Matcha Latte in Bon Bouquet branded glass can against lush florals" width="675" height="1200" loading="lazy" />
               <span class="spread-tag">Iced Bar Favorite</span>
@@ -180,11 +186,11 @@
                 <h3>Iced Matcha &amp; Rose Bar</h3>
                 <span class="price-accent">$6.50+</span>
               </div>
-              <p>Ceremonial-style matcha, Rose Latte, Caramel Frappe, or double-shot espresso poured in our signature Bon Bouquet glass can.</p>
+              <p>Ceremonial-style matcha, Rose Latte with dried petals, or Caramel Frappe poured in our signature Bon Bouquet glass can.</p>
             </div>
           </article>
 
-          <article class="spread-card spread-c reveal">
+          <article class="spread-card reveal">
             <div class="spread-media">
               <img src="../assets/real/ig_blueberry_pancakes.webp" alt="Blueberry Ricotta Pancakes dusted with powdered sugar Bon Bouquet stencil and edible blossom" width="676" height="1200" loading="lazy" />
               <span class="spread-tag">Ricotta Stack</span>
@@ -197,8 +203,11 @@
               <p>Fluffy ricotta pancakes studded with sweet blueberries, powdered sugar &amp; whipped butter.</p>
             </div>
           </article>
+        </div>
 
-          <article class="spread-card spread-d reveal">
+        <!-- Bottom Row: 2 Equal Flush Cards -->
+        <div class="signature-row-2">
+          <article class="spread-card reveal">
             <div class="spread-media">
               <img src="../assets/real/ig_salmon_bagel.webp" alt="Smoked Salmon Everything Bagel with microgreens, fresh lemon, and crisp side greens" width="900" height="1200" loading="lazy" />
               <span class="spread-tag">Savory Favorite</span>
@@ -212,16 +221,17 @@
             </div>
           </article>
 
-          <article class="spread-card spread-e reveal">
+          <article class="spread-card reveal">
             <div class="spread-media">
               <img src="../assets/real/ig_nutella_french_toast_fork.webp" alt="Stuffed Nutella French Toast with Belgian chocolate drizzle, strawberries, and gold fork" width="899" height="1200" loading="lazy" />
-              <span class="spread-tag">All-Day Brunch · $21.99</span>
+              <span class="spread-tag">All-Day Brunch</span>
             </div>
             <div class="spread-body">
-              <p class="eyebrow" style="margin-bottom:8px;">7:00 AM – 5:00 PM Daily</p>
-              <h3 class="display-md" style="margin-bottom:10px;">Stuffed Nutella French Toast &amp; Bottomless Mimosas.</h3>
-              <p style="margin-bottom:18px;">Pair thick brioche French toast, From Paris With Love ($29.99), or Eggs Benedict Royale ($22.99) with Bottomless Mimosas or Bellinis ($35).</p>
-              <a href="./menu/index.html" class="btn btn-dark btn-sm">Explore All 8 Categories</a>
+              <div class="spread-top">
+                <h3>Stuffed Nutella French Toast</h3>
+                <span class="price-accent">$21.99</span>
+              </div>
+              <p>Thick brioche stuffed with Nutella, fresh bananas, strawberries &amp; Belgian chocolate — pair with Bottomless Mimosas ($35).</p>
             </div>
           </article>
         </div>
@@ -242,12 +252,12 @@
         <div class="story-stage">
           <div class="story-sticky">
             <div class="story-frame" id="storyFrame" aria-live="polite">
-              <video class="story-layer is-active ambient-video" data-layer="0" data-src="../assets/video/loop_espresso_pour.mp4" poster="../assets/video/loop_espresso_pour_poster.webp" muted loop playsinline preload="none" aria-label="Espresso poured over iced milk beside orange florals at Bon Bouquet"></video>
+              <video class="story-layer is-active ambient-video" data-layer="0" data-src="../assets/video/loop_iced_whip.mp4" poster="../assets/video/loop_iced_whip_poster.webp" muted loop playsinline preload="none" aria-label="Signature whipped cold coffee dusted with cocoa at Bon Bouquet"></video>
               <img src="../assets/real/ig_interior_neon_banquette.webp" alt="Bon Bouquet interior featuring glowing orange neon B crest on lush greenery wall over terracotta velvet banquette" class="story-layer" data-layer="1" loading="lazy" />
               <video class="story-layer ambient-video" data-layer="2" data-src="../assets/video/loop_patio_vibe.mp4" poster="../assets/video/loop_patio_vibe_poster.webp" muted loop playsinline preload="none" aria-label="Sunlit Miami Beach sidewalk patio filled with brunch guests at Bon Bouquet"></video>
               <img src="../assets/real/ig_southbeach_facade.webp" alt="Bon Bouquet South Beach golden facade at Upsun Hotel with fringed white umbrella and floral entrance" class="story-layer" data-layer="3" loading="lazy" />
               <div class="story-caption">
-                <span id="storyCaption">01 · The Morning Pour — Espresso &amp; Florals</span>
+                <span id="storyCaption">01 · Signature Cold Craft &amp; Rose Lattes</span>
                 <span style="opacity:.72">Live Café Motion</span>
               </div>
             </div>
