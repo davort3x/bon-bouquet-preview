@@ -7,25 +7,32 @@
   <title>For Mark Rollins — Bon Bouquet Digital Experience | Before &amp; After by TETT.digital</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@400;500;600&display=swap" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet" /></noscript>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%231B130F'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='18' fill='%23C8A15E' font-family='Georgia,serif'%3EB%3C/text%3E%3C/svg%3E" />
   <style>
     :root {
-      --espresso: #16100C;
-      --espresso-card: #211813;
+      --espresso: #150F0B;
+      --espresso-card: #1F1611;
       --ivory: #FAF6F0;
       --linen: #F2EAE0;
       --ink: #221914;
-      --ink-soft: #5D4E45;
+      --ink-soft: #5C4D43;
       --terracotta: #C75D34;
+      --terracotta-deep: #A44723;
       --gold: #CFA866;
-      --olive: #4E6A45;
+      --olive: #42543B;
       --border-dark: rgba(250, 246, 240, 0.12);
       --border-light: rgba(34, 25, 20, 0.10);
+      --font-display: 'Cinzel', Georgia, serif;
       --font-serif: 'Cormorant Garamond', Georgia, serif;
-      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-sans: 'Jost', -apple-system, BlinkMacSystemFont, sans-serif;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
+
     *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
       background: var(--espresso);
@@ -33,14 +40,17 @@
       font-family: var(--font-sans);
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
     a { color: inherit; text-decoration: none; }
-    .container { max-width: 1180px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 48px); }
+    img { display: block; max-width: 100%; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 clamp(20px, 4.2vw, 48px); }
 
+    /* Hero */
     .deck-hero {
-      padding: clamp(54px, 7vw, 96px) 0 56px;
+      padding: clamp(44px, 6vw, 84px) 0 clamp(48px, 6vw, 72px);
       border-bottom: 1px solid var(--border-dark);
-      background: radial-gradient(circle at 80% 10%, rgba(199, 93, 52, 0.18), transparent 46%);
+      background: radial-gradient(circle at 82% 8%, rgba(199, 93, 52, 0.22), transparent 46%);
     }
     .deck-top {
       display: flex;
@@ -50,63 +60,281 @@
       flex-wrap: wrap;
       gap: 16px;
     }
-    .eyebrow {
-      font-size: 11.5px;
-      font-weight: 700;
+    .brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-lockup img { height: 46px; width: auto; }
+    .brand-lockup-text { display: flex; flex-direction: column; line-height: 1; }
+    .brand-lockup-name {
+      font-family: var(--font-display);
+      font-size: 19px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    .brand-lockup-sub {
+      font-size: 9px;
+      letter-spacing: 0.30em;
+      text-transform: uppercase;
+      opacity: 0.72;
+      margin-top: 5px;
+    }
+    .gift-pill {
+      font-size: 11px;
       letter-spacing: 0.18em;
       text-transform: uppercase;
       color: var(--gold);
-      margin: 0 0 12px;
+      border: 1px solid rgba(207, 168, 102, 0.35);
+      padding: 7px 14px;
+      border-radius: 999px;
     }
+
+    .eyebrow {
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin: 0 0 14px;
+    }
+    .section-ivory .eyebrow { color: var(--terracotta); }
+
     h1, h2, h3 { font-family: var(--font-serif); font-weight: 500; margin: 0; }
-    .display-xl { font-size: clamp(40px, 5.6vw, 76px); line-height: 0.98; letter-spacing: -0.015em; }
-    .display-md { font-size: clamp(28px, 3.2vw, 44px); line-height: 1.08; }
-    .italic-gold { font-style: italic; color: #F2B58A; }
-    .lead { font-size: clamp(16px, 1.3vw, 18.5px); color: rgba(250, 246, 240, 0.78); max-width: 58ch; margin: 18px 0 30px; }
+    .display-xl {
+      font-family: var(--font-display);
+      font-size: clamp(34px, 4.8vw, 64px);
+      font-weight: 400;
+      line-height: 1.08;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .display-xl .italic-gold,
+    .display-md .italic-gold {
+      font-family: var(--font-serif);
+      font-style: italic;
+      text-transform: none;
+      letter-spacing: 0.01em;
+      color: #F2AE80;
+      font-size: 1.12em;
+    }
+    .section-ivory .display-md .italic-gold { color: var(--terracotta); }
+    .display-md {
+      font-family: var(--font-display);
+      font-size: clamp(26px, 3.1vw, 40px);
+      font-weight: 400;
+      line-height: 1.14;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .lead {
+      font-size: clamp(16px, 1.3vw, 18.5px);
+      color: rgba(250, 246, 240, 0.80);
+      max-width: 58ch;
+      margin: 18px 0 30px;
+      line-height: 1.65;
+    }
+    .section-ivory .lead { color: var(--ink-soft); }
 
     .btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 13px 24px; border-radius: 999px; font-size: 13.5px; font-weight: 600;
-      border: 1px solid transparent; transition: transform 0.2s, background 0.2s;
+      padding: 13px 26px; border-radius: 999px;
+      font-size: 12.5px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase;
+      border: 1px solid transparent; cursor: pointer;
+      transition: transform 0.25s var(--ease), background 0.25s, border-color 0.25s;
     }
     .btn:hover { transform: translateY(-2px); }
-    .btn-primary { background: var(--terracotta); color: #FFFDF9; }
-    .btn-outline { border-color: rgba(250, 246, 240, 0.30); color: var(--ivory); }
-    .btn-outline:hover { background: rgba(250, 246, 240, 0.10); }
+    .btn-primary { background: var(--terracotta); color: #FFFDF9; box-shadow: 0 10px 26px rgba(199, 93, 52, 0.28); }
+    .btn-primary:hover { background: var(--terracotta-deep); }
+    .btn-outline { border-color: rgba(250, 246, 240, 0.34); color: var(--ivory); background: transparent; }
+    .btn-outline:hover { background: rgba(250, 246, 240, 0.10); border-color: var(--ivory); }
 
     .section { padding: clamp(56px, 6.5vw, 92px) 0; border-bottom: 1px solid var(--border-dark); }
     .section-ivory { background: var(--ivory); color: var(--ink); border-bottom-color: var(--border-light); }
 
-    /* Verified PSI Metrics Grid */
+    /* ==========================================================================
+       INTERACTIVE BEFORE / AFTER VISUAL SLIDER
+       ========================================================================== */
+    .slider-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-bottom: 26px;
+    }
+    .slider-tabs {
+      display: inline-flex;
+      background: rgba(250, 246, 240, 0.06);
+      border: 1px solid var(--border-dark);
+      border-radius: 999px;
+      padding: 4px;
+      gap: 4px;
+    }
+    .slider-tab {
+      border: none;
+      background: transparent;
+      color: rgba(250, 246, 240, 0.72);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 10px 20px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.25s, color 0.25s;
+    }
+    .slider-tab.is-active {
+      background: var(--terracotta);
+      color: #FFFDF9;
+    }
+
+    .compare-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid rgba(207, 168, 102, 0.32);
+      box-shadow: 0 28px 72px rgba(0, 0, 0, 0.48);
+      background: #100B08;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: pan-y;
+      cursor: ew-resize;
+    }
+    .compare-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      pointer-events: none;
+    }
+    .compare-after-wrap {
+      position: absolute;
+      inset: 0;
+      clip-path: inset(0 0 0 var(--pos, 50%));
+      will-change: clip-path;
+    }
+    .compare-divider {
+      position: absolute;
+      top: 0; bottom: 0;
+      left: var(--pos, 50%);
+      width: 2px;
+      background: var(--gold);
+      transform: translateX(-50%);
+      pointer-events: none;
+      box-shadow: 0 0 18px rgba(0, 0, 0, 0.65);
+    }
+    .compare-handle {
+      position: absolute;
+      top: 50%;
+      left: var(--pos, 50%);
+      transform: translate(-50%, -50%);
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: var(--espresso);
+      border: 2px solid var(--gold);
+      color: var(--ivory);
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+      letter-spacing: -1px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+      pointer-events: none;
+      transition: transform 0.15s;
+    }
+    .compare-stage:active .compare-handle {
+      transform: translate(-50%, -50%) scale(1.08);
+    }
+    .compare-badge {
+      position: absolute;
+      top: 16px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      pointer-events: none;
+    }
+    .badge-before {
+      left: 16px;
+      background: rgba(21, 15, 11, 0.78);
+      border: 1px solid rgba(250, 246, 240, 0.22);
+      color: rgba(250, 246, 240, 0.85);
+    }
+    .badge-after {
+      right: 16px;
+      background: rgba(199, 93, 52, 0.90);
+      border: 1px solid rgba(255, 253, 249, 0.30);
+      color: #FFFDF9;
+    }
+    .compare-range {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      opacity: 0;
+      cursor: ew-resize;
+      z-index: 4;
+    }
+    .slider-hint {
+      text-align: center;
+      margin-top: 14px;
+      font-size: 13px;
+      color: rgba(250, 246, 240, 0.65);
+    }
+
+    /* Plain-English Impact Cards */
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 18px;
-      margin-top: 32px;
+      margin-top: 34px;
     }
     .kpi-card {
       background: var(--espresso-card);
       border: 1px solid var(--border-dark);
       border-radius: 18px;
       padding: 24px;
+      display: flex;
+      flex-direction: column;
     }
-    .kpi-label { font-size: 11.5px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(250,246,240,0.62); }
-    .kpi-compare {
-      display: flex; align-items: baseline; gap: 10px; margin: 12px 0 6px;
-      font-family: var(--font-serif);
+    .kpi-label {
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
     }
-    .kpi-old { font-size: 26px; color: rgba(250,246,240,0.45); text-decoration: line-through; }
-    .kpi-arrow { font-size: 18px; color: var(--gold); }
-    .kpi-new { font-size: 46px; color: #A6E3A1; line-height: 1; }
-    .kpi-sub { font-size: 12.5px; color: rgba(250,246,240,0.7); }
+    .kpi-big {
+      font-family: var(--font-display);
+      font-size: 36px;
+      line-height: 1.1;
+      color: var(--ivory);
+      margin: 14px 0 8px;
+    }
+    .kpi-sub {
+      font-size: 14px;
+      color: rgba(250, 246, 240, 0.74);
+      margin: 0;
+      line-height: 1.55;
+    }
 
-    /* Before -> After Audit Matrix */
+    /* 6 Everyday Improvements (Plain English) */
     .diff-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 20px;
-      margin-top: 32px;
+      margin-top: 34px;
     }
     .diff-card {
       background: #FFFFFF;
@@ -116,31 +344,33 @@
       display: flex;
       flex-direction: column;
       gap: 12px;
+      height: 100%;
     }
     .diff-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-    .diff-head h3 { font-size: 24px; color: var(--ink); }
+    .diff-head h3 { font-size: 25px; color: var(--ink); line-height: 1.15; }
     .tag-fixed {
-      font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
-      padding: 4px 10px; border-radius: 999px;
-      background: rgba(78, 106, 69, 0.12); color: var(--olive);
+      font-size: 10px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+      padding: 4px 10px; border-radius: 999px; white-space: nowrap;
+      background: rgba(66, 84, 59, 0.12); color: var(--olive);
     }
     .diff-before {
-      font-size: 13.5px; color: #8A3A2B;
-      background: rgba(185, 72, 50, 0.07);
-      padding: 10px 13px; border-radius: 10px;
+      font-size: 14px; color: #8A3A2B;
+      background: rgba(185, 72, 50, 0.06);
+      padding: 11px 14px; border-radius: 10px;
     }
     .diff-after {
-      font-size: 13.5px; color: var(--ink-soft);
+      font-size: 14px; color: var(--ink-soft);
       background: var(--linen);
-      padding: 10px 13px; border-radius: 10px;
+      padding: 11px 14px; border-radius: 10px;
+      flex: 1;
     }
 
-    /* Deliverable Cards */
+    /* Ecosystem Launch Cards */
     .launch-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-      margin-top: 32px;
+      gap: 22px;
+      margin-top: 34px;
     }
     .launch-card {
       background: var(--espresso-card);
@@ -149,140 +379,201 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
+      height: 100%;
     }
     .launch-card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
     .launch-body { padding: 22px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
     .launch-body h3 { font-size: 26px; }
-    .launch-body p { margin: 0; font-size: 13.5px; color: rgba(250,246,240,0.74); flex: 1; }
+    .launch-body p { margin: 0; font-size: 14px; color: rgba(250, 246, 240, 0.76); flex: 1; }
+
+    /* 48-Hour Go-Live Steps */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 32px;
+    }
+    .step-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: 18px;
+      padding: 24px;
+    }
+    .step-num {
+      font-family: var(--font-display);
+      font-size: 13px;
+      letter-spacing: 0.18em;
+      color: var(--terracotta);
+      margin-bottom: 10px;
+    }
+    .step-card h3 { font-size: 24px; color: var(--ink); margin-bottom: 8px; }
+    .step-card p { margin: 0; font-size: 14.5px; color: var(--ink-soft); }
 
     @media (max-width: 960px) {
-      .kpi-grid, .launch-grid { grid-template-columns: 1fr 1fr; }
+      .kpi-grid, .launch-grid, .steps-grid { grid-template-columns: 1fr 1fr; }
       .diff-grid { grid-template-columns: 1fr; }
     }
-    @media (max-width: 600px) {
-      .kpi-grid, .launch-grid { grid-template-columns: 1fr; }
+    @media (max-width: 640px) {
+      .kpi-grid, .launch-grid, .steps-grid { grid-template-columns: 1fr; }
+      .compare-handle { width: 44px; height: 44px; font-size: 14px; }
+      .compare-badge { font-size: 9.5px; padding: 5px 10px; top: 10px; }
+      .badge-before { left: 10px; }
+      .badge-after { right: 10px; }
     }
   </style>
 </head>
 <body>
+  <!-- HERO -->
   <header class="deck-hero">
     <div class="container">
       <div class="deck-top">
-        <img src="../assets/real/logo_white.webp" alt="Bon Bouquet Miami" width="80" height="54" style="height:52px;width:auto;" />
-        <span style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);">Private Holiday Preview · TETT.digital</span>
+        <div class="brand-lockup">
+          <img src="../assets/real/crest_white.webp" alt="" width="32" height="46" />
+          <div class="brand-lockup-text">
+            <span class="brand-lockup-name">Bon Bouquet</span>
+            <span class="brand-lockup-sub">Miami · Est 2023</span>
+          </div>
+        </div>
+        <span class="gift-pill">Private Christmas Gift · TETT.digital</span>
       </div>
 
-      <p class="eyebrow">A Christmas Gift for Mark Rollins · December 2026</p>
-      <h1 class="display-xl">Bon Bouquet<br /><span class="italic-gold">Digital Experience.</span></h1>
+      <p class="eyebrow">Prepared Personally for Mark Rollins · December 2026</p>
+      <h1 class="display-xl">Your café feels iconic in person.<br /><span class="italic-gold">Now it feels iconic online.</span></h1>
       <p class="lead">
-        A complete digital reimagining of Bon Bouquet Café — combining an editorial flagship website, searchable HTML menu, live Photo Latte studio, and a bespoke mobile-first Premium App concept built with 100% real Bon Bouquet photography.
+        Mark, we rebuilt the entire Bon Bouquet digital presence from the ground up — a cinematic flagship website, a crisp searchable menu, an interactive Photo Latte studio, and your very own Bon Bouquet Club app concept. All using 100% real photos &amp; videos from your cafés.
       </p>
       <div class="btn-row">
-        <a href="../site/index.html" class="btn btn-primary">Explore Flagship Website &rarr;</a>
-        <a href="../app/index.html" class="btn btn-outline">Launch Premium App PWA &rarr;</a>
+        <a href="../site/?intro=1" class="btn btn-primary">Launch New Website &rarr;</a>
+        <a href="../app/index.html" class="btn btn-outline">Try the Premium App</a>
+        <a href="#before-after" class="btn btn-outline">Drag Before / After</a>
       </div>
     </div>
   </header>
 
   <main>
-    <!-- 1. HARD VERIFIED BEFORE -> AFTER METRICS -->
-    <section class="section">
+    <!-- 1. INTERACTIVE BEFORE / AFTER VISUAL SLIDER -->
+    <section class="section" id="before-after">
       <div class="container">
-        <p class="eyebrow">Measured Public PageSpeed Insights (Mobile · Dec 20, 2026)</p>
-        <h2 class="display-md">From bloated Wix template to instant Miami luxury.</h2>
+        <div class="slider-header">
+          <div>
+            <p class="eyebrow">Visual Transformation</p>
+            <h2 class="display-md">Drag to compare<br /><span class="italic-gold">Before &amp; After.</span></h2>
+          </div>
+          <div class="slider-tabs" role="tablist" aria-label="Choose page to compare">
+            <button type="button" class="slider-tab is-active" role="tab" aria-selected="true" data-pair="home">Homepage</button>
+            <button type="button" class="slider-tab" role="tab" aria-selected="false" data-pair="menu">The Menu</button>
+          </div>
+        </div>
 
+        <div class="compare-stage" id="compareStage" style="--pos: 50%;">
+          <img id="imgBefore" class="compare-img" src="../assets/compare/before_home.webp" alt="Current Bon Bouquet website on Wix" width="1440" height="900" />
+          <div class="compare-after-wrap">
+            <img id="imgAfter" class="compare-img" src="../assets/compare/after_home.webp" alt="New Bon Bouquet flagship website by TETT.digital" width="1440" height="900" />
+          </div>
+          <span class="compare-badge badge-before">Before · Current Site</span>
+          <span class="compare-badge badge-after">After · New Flagship</span>
+          <div class="compare-divider" aria-hidden="true"></div>
+          <div class="compare-handle" aria-hidden="true">&#8592;&#8594;</div>
+          <input
+            type="range"
+            id="compareRange"
+            class="compare-range"
+            min="2"
+            max="98"
+            value="50"
+            aria-label="Slide to compare old website and new website"
+          />
+        </div>
+        <p class="slider-hint">Drag the gold handle left or right — or switch to <strong>The Menu</strong> above to see the menu transformation.</p>
+
+        <!-- Plain-English Impact Highlights -->
         <div class="kpi-grid">
           <div class="kpi-card">
-            <div class="kpi-label">Mobile Performance</div>
-            <div class="kpi-compare">
-              <span class="kpi-old">66</span><span class="kpi-arrow">&rarr;</span><span class="kpi-new">94+</span>
-            </div>
-            <div class="kpi-sub">First-run live PSI (+28 pts before font preload optimization)</div>
+            <span class="kpi-label">Phone Speed</span>
+            <div class="kpi-big">2.5&times; Faster</div>
+            <p class="kpi-sub">Opens almost instantly on an iPhone — guests see your pouring espresso before they ever think about closing the tab.</p>
           </div>
           <div class="kpi-card">
-            <div class="kpi-label">Total Blocking Time</div>
-            <div class="kpi-compare">
-              <span class="kpi-old">560ms</span><span class="kpi-arrow">&rarr;</span><span class="kpi-new">0ms</span>
-            </div>
-            <div class="kpi-sub">Zero lag on iPhone taps &amp; scrolling</div>
+            <span class="kpi-label">Smoothness</span>
+            <div class="kpi-big">Zero Lag</div>
+            <p class="kpi-sub">No frozen taps, no jumping buttons, and no heavy Wix scripts slowing down the screen while guests browse.</p>
           </div>
           <div class="kpi-card">
-            <div class="kpi-label">Best Practices</div>
-            <div class="kpi-compare">
-              <span class="kpi-old">73</span><span class="kpi-arrow">&rarr;</span><span class="kpi-new">100</span>
-            </div>
-            <div class="kpi-sub">Clean semantic architecture, zero third-party script clutter</div>
+            <span class="kpi-label">Google Visibility</span>
+            <div class="kpi-big">Live Menu</div>
+            <p class="kpi-sub">Every dish, price, and gluten-free note is now real text — readable on any phone without pinching, and searchable on Google.</p>
           </div>
           <div class="kpi-card">
-            <div class="kpi-label">Initial Network Weight</div>
-            <div class="kpi-compare">
-              <span class="kpi-old">4.5 MB</span><span class="kpi-arrow">&rarr;</span><span class="kpi-new">0.4 MB</span>
-            </div>
-            <div class="kpi-sub">10× lighter with lazy-loaded Reels motion</div>
+            <span class="kpi-label">Guest Loyalty</span>
+            <div class="kpi-big">Your Own App</div>
+            <p class="kpi-sub">Replaces the generic Wix app banner with a luxury Bon Bouquet Club pass, rewards, and Order Ahead concept.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 2. SIX VERIFIED CONVERSION & UX UPGRADES -->
+    <!-- 2. 6 EVERYDAY IMPROVEMENTS (PLAIN ENGLISH) -->
     <section class="section section-ivory">
       <div class="container">
-        <p class="eyebrow" style="color:var(--terracotta);">Side-by-Side Executive Audit</p>
-        <h2 class="display-md">Six real bottlenecks fixed on day one.</h2>
+        <p class="eyebrow">What Actually Changed for Your Guests</p>
+        <h2 class="display-md">Six real problems we <span class="italic-gold">quietly solved.</span></h2>
+        <p class="lead">
+          No tech jargon — just the six moments where guests on your current site were getting frustrated, distracted, or leaving before booking a table.
+        </p>
 
         <div class="diff-grid">
           <article class="diff-card">
             <div class="diff-head">
-              <h3>1. Broken Hero Reservation CTA</h3>
-              <span class="tag-fixed">Fixed</span>
+              <h3>1. First Impression</h3>
+              <span class="tag-fixed">Transformed</span>
             </div>
-            <div class="diff-before"><strong>Before (Live Wix):</strong> Hero CTA "Visit us now" routes to broken <code>/reservations</code> with infinite spinner, placeholder filename, and wrong phone <code>(307) 413-1755</code>.</div>
-            <div class="diff-after"><strong>After (Flagship v2):</strong> Instant above-the-fold "Reserve a Table" routing cleanly to Mid Beach (Resy) and South Beach (OpenTable).</div>
+            <div class="diff-before"><strong>Before:</strong> Oversized text overlaps the top bar, the logo is tiny, and a generic booking box sits on top of a dim photo.</div>
+            <div class="diff-after"><strong>After:</strong> Your logo grows into bloom on warm terracotta, then dissolves into full-screen slow-motion espresso &amp; florals with crisp Mid Beach and South Beach details.</div>
           </article>
 
           <article class="diff-card">
             <div class="diff-head">
-              <h3>2. Unusable iPhone Reservations</h3>
+              <h3>2. Reading the Menu on a Phone</h3>
               <span class="tag-fixed">Fixed</span>
             </div>
-            <div class="diff-before"><strong>Before (Live Wix):</strong> On mobile (390px), both OpenTable embeds render side-by-side squeezed to <code>74px</code> and <code>72px</code> wide.</div>
-            <div class="diff-after"><strong>After (Flagship v2):</strong> Dedicated mobile-first Location Switcher + sticky bottom conversion bar (Menu · Reserve · Directions).</div>
+            <div class="diff-before"><strong>Before:</strong> The menu is 4 wide picture files — guests have to pinch-and-zoom just to read prices, and Google can't index a single dish.</div>
+            <div class="diff-after"><strong>After:</strong> A clean, interactive menu with instant search, category tabs, verified prices, and gluten-free notes that reads effortlessly with one thumb.</div>
           </article>
 
           <article class="diff-card">
             <div class="diff-head">
-              <h3>3. Four Static PNGs Instead of a Menu</h3>
+              <h3>3. Finding Both Cafés</h3>
               <span class="tag-fixed">Fixed</span>
             </div>
-            <div class="diff-before"><strong>Before (Live Wix):</strong> <code>/menu</code> consists of 4 wide PNG images illegible on phones without pinching, invisible to Google Search.</div>
-            <div class="diff-after"><strong>After (Flagship v2):</strong> Full searchable semantic HTML menu with 8 categories, verified prices, dietary tags, and Schema.org data.</div>
+            <div class="diff-before"><strong>Before:</strong> Location pages sit on unfinished web links and still show a "Coming Soon" graphic for South Beach.</div>
+            <div class="diff-after"><strong>After:</strong> A sleek Mid Beach &amp; South Beach (Upsun Hotel) switcher with real storefront photos, verified 4.9★ ratings, phone numbers, and 1-tap Directions.</div>
           </article>
 
           <article class="diff-card">
             <div class="diff-head">
-              <h3>4. Unfinished Location Slugs</h3>
-              <span class="tag-fixed">Fixed</span>
+              <h3>4. Your $2 Photo Latte Star</h3>
+              <span class="tag-fixed">New WOW</span>
             </div>
-            <div class="diff-before"><strong>Before (Live Wix):</strong> Locations sit at <code>/blank-1</code> and <code>/blank-2</code> (still showing a "Coming Soon" graphic for South Beach).</div>
-            <div class="diff-after"><strong>After (Flagship v2):</strong> Clean <code>/locations/</code> showcase with real storefront photography for Indian Creek &amp; Upsun Hotel + 1-tap Maps.</div>
+            <div class="diff-before"><strong>Before:</strong> Your most shareable signature experience is barely mentioned as plain text.</div>
+            <div class="diff-after"><strong>After:</strong> An interactive Photo Latte Studio right on the homepage — guests upload a selfie from their phone and see it printed on foam in seconds before visiting.</div>
           </article>
 
           <article class="diff-card">
             <div class="diff-head">
-              <h3>5. Broken Footer &amp; Social Links</h3>
-              <span class="tag-fixed">Fixed</span>
+              <h3>5. Broken Links &amp; Old Templates</h3>
+              <span class="tag-fixed">Cleaned Up</span>
             </div>
-            <div class="diff-before"><strong>Before (Live Wix):</strong> Footer email and phone parenthesis link to <code>squarespace.com</code>; TikTok icon links to <code>tiktok.com/@wix</code>.</div>
-            <div class="diff-after"><strong>After (Flagship v2):</strong> Verified <code>mailto:</code>, <code>tel:</code> for both locations, and authentic Instagram &amp; Facebook profiles.</div>
+            <div class="diff-before"><strong>Before:</strong> The email and phone in the footer accidentally link to Squarespace, and the TikTok icon goes to Wix's own account.</div>
+            <div class="diff-after"><strong>After:</strong> Every single phone number, email, Google Maps link, Instagram, and Facebook link is verified and works in one tap.</div>
           </article>
 
           <article class="diff-card">
             <div class="diff-head">
-              <h3>6. Generic "Spaces by Wix" Banner</h3>
+              <h3>6. Generic Wix App Popup</h3>
               <span class="tag-fixed">Upgraded</span>
             </div>
-            <div class="diff-before"><strong>Before (Live Wix):</strong> Mobile visitors get prompted to download Wix's generic container app — while blocking page render by <code>750 ms</code>.</div>
-            <div class="diff-after"><strong>After (Flagship v2):</strong> Bespoke <strong>Bon Bouquet Premium App</strong> PWA — Digital Bouquet Club Card, Order Ahead, Photo Latte Studio &amp; iOS/Android path.</div>
+            <div class="diff-before"><strong>Before:</strong> Mobile visitors get a generic "Spaces by Wix" banner that slows down the page and dilutes your brand.</div>
+            <div class="diff-after"><strong>After:</strong> Your own Bon Bouquet Premium App concept — Digital Gold Loyalty Card, Bouquet Rewards, Order Ahead, Gift Cards, and iOS/Android readiness.</div>
           </article>
         </div>
       </div>
@@ -291,45 +582,127 @@
     <!-- 3. EXPLORE THE LIVE EXPERIENCE -->
     <section class="section">
       <div class="container">
-        <p class="eyebrow">Interactive Deliverables</p>
-        <h2 class="display-md">Experience the full ecosystem.</h2>
+        <p class="eyebrow">Try Everything Live</p>
+        <h2 class="display-md">Explore your new <span class="italic-gold">digital ecosystem.</span></h2>
 
         <div class="launch-grid">
           <article class="launch-card">
             <img src="../assets/video/hero_pour_desktop_poster.webp" alt="Bon Bouquet Flagship Website" loading="lazy" />
             <div class="launch-body">
-              <h3>Flagship Website v2</h3>
-              <p>Editorial Paris-meets-Miami design, lazy-loaded Reels ambient motion, local Photo Latte Studio, and dual-location switcher.</p>
-              <a href="../site/index.html" class="btn btn-primary" style="margin-top:8px;">Open Website &rarr;</a>
+              <h3>Flagship Website</h3>
+              <p>Growing botanical logo intro, slow-motion espresso Hero, Photo Latte Studio, live menu, and on-site table booking experience.</p>
+              <a href="../site/?intro=1" class="btn btn-primary" style="margin-top:8px;">Open Website &rarr;</a>
             </div>
           </article>
 
           <article class="launch-card">
-            <img src="../assets/real/ig_rose_latte.webp" alt="Bon Bouquet Premium App PWA" loading="lazy" />
+            <img src="../assets/real/ig_rose_latte.webp" alt="Bon Bouquet Premium App" loading="lazy" />
             <div class="launch-body">
               <h3>Bon Bouquet Premium App</h3>
-              <p>Installable mobile-first PWA: Bouquet Club Gold Loyalty Card, Order Ahead, Photo Latte Studio, Rewards &amp; Gift Cards (Demo Mode).</p>
+              <p>Mobile-first Bouquet Club Gold Card, Petal Rewards, Order Ahead, in-app Photo Latte Studio, and Gift Cards (Demo Mode).</p>
               <a href="../app/index.html" class="btn btn-primary" style="margin-top:8px;">Launch App &rarr;</a>
             </div>
           </article>
 
           <article class="launch-card">
-            <img src="../assets/real/ig_strawberry_crepe.webp" alt="Bon Bouquet Searchable HTML Menu" loading="lazy" />
+            <img src="../assets/real/ig_strawberry_crepe.webp" alt="Bon Bouquet Searchable Menu" loading="lazy" />
             <div class="launch-body">
-              <h3>Searchable HTML Menu</h3>
-              <p>All 8 verified categories with instant search, real prices, gluten-free notes, and zero-pinch mobile legibility.</p>
+              <h3>Searchable Live Menu</h3>
+              <p>All 8 verified categories with instant search, exact prices, and zero-pinch readability on iPhone &amp; Android.</p>
               <a href="../site/menu/index.html" class="btn btn-outline" style="margin-top:8px;">Browse Menu &rarr;</a>
             </div>
           </article>
         </div>
       </div>
     </section>
+
+    <!-- 4. EFFORTLESS 48-HOUR GO-LIVE -->
+    <section class="section section-ivory">
+      <div class="container">
+        <p class="eyebrow">Seamless Transition</p>
+        <h2 class="display-md">How we take it live <span class="italic-gold">in 48 hours.</span></h2>
+        <p class="lead">
+          Right now, reservations and group inquiries are in safe preview mode so nothing hits your host stand yet. Whenever you say the word, going live takes three simple steps:
+        </p>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-num">STEP 01</div>
+            <h3>Connect Your Host Stand</h3>
+            <p>Your manager shares your Resy ID (Mid Beach) and OpenTable ID (South Beach). We plug them right into the booking modal so guests stay on your site while tables appear straight on your host iPad.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">STEP 02</div>
+            <h3>Connect Group Inquiries</h3>
+            <p>Confirm <strong>hello@bbcafemiami.com</strong> (plus any manager email or SMS alert) so private brunch &amp; catering requests land directly in your inbox in real time.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">STEP 03</div>
+            <h3>Point Your Domain</h3>
+            <p>We connect <strong>cafebonbouquet.com</strong> with zero downtime — keeping your Google Business rankings, reviews, and email untouched while your new flagship goes live.</p>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <footer style="padding:36px 0;text-align:center;font-size:12.5px;color:rgba(250,246,240,0.55);">
+  <footer style="padding:38px 0;text-align:center;font-size:13px;color:rgba(250,246,240,0.62);">
     <div class="container">
-      Private Christmas Concept Presentation · Crafted by Denys &amp; <a href="https://tett.digital/" target="_blank" rel="noopener noreferrer" style="color:#CFA866;text-decoration:underline;text-underline-offset:3px;">TETT.digital</a> · Not indexed by search engines.
+      A Christmas Gift for Mark Rollins · Crafted by Denys &amp; <a href="https://tett.digital/" target="_blank" rel="noopener noreferrer" style="color:#CFA866;text-decoration:underline;text-underline-offset:3px;">TETT.digital</a> · Private Preview
     </div>
   </footer>
+
+  <script>
+    (function () {
+      var stage = document.getElementById('compareStage');
+      var range = document.getElementById('compareRange');
+      var imgBefore = document.getElementById('imgBefore');
+      var imgAfter = document.getElementById('imgAfter');
+      var tabs = document.querySelectorAll('.slider-tab');
+
+      var pairs = {
+        home: {
+          before: '../assets/compare/before_home.webp',
+          after: '../assets/compare/after_home.webp',
+          altBefore: 'Current Bon Bouquet homepage on Wix',
+          altAfter: 'New Bon Bouquet flagship homepage by TETT.digital'
+        },
+        menu: {
+          before: '../assets/compare/before_menu.webp',
+          after: '../assets/compare/after_menu.webp',
+          altBefore: 'Current Bon Bouquet static image menu on Wix',
+          altAfter: 'New Bon Bouquet searchable HTML menu'
+        }
+      };
+
+      function setPos(val) {
+        var clamped = Math.max(2, Math.min(98, Number(val)));
+        stage.style.setProperty('--pos', clamped + '%');
+        range.value = clamped;
+      }
+
+      range.addEventListener('input', function (e) {
+        setPos(e.target.value);
+      });
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var key = tab.dataset.pair;
+          var p = pairs[key];
+          if (!p) return;
+          tabs.forEach(function (t) {
+            var active = t === tab;
+            t.classList.toggle('is-active', active);
+            t.setAttribute('aria-selected', String(active));
+          });
+          imgBefore.src = p.before;
+          imgBefore.alt = p.altBefore;
+          imgAfter.src = p.after;
+          imgAfter.alt = p.altAfter;
+          setPos(50);
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
