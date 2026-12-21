@@ -142,15 +142,33 @@ if ('IntersectionObserver' in window && storyFrame) {
   frameIO.observe(storyFrame);
 }
 
-if (!prefersReduced && 'IntersectionObserver' in window && storyChapters.length) {
-  const chapterIO = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        activateChapter(Number(entry.target.dataset.step));
+if (!prefersReduced && storyChapters.length) {
+  let storyTicking = false;
+  const updateActiveChapterByScroll = () => {
+    storyTicking = false;
+    const anchorY = window.innerHeight * 0.44;
+    let bestIdx = activeStoryIdx;
+    let bestDist = Infinity;
+    storyChapters.forEach((chapter, idx) => {
+      const rect = chapter.getBoundingClientRect();
+      if (rect.bottom < 0 || rect.top > window.innerHeight) return;
+      const center = rect.top + rect.height * 0.5;
+      const dist = Math.abs(center - anchorY);
+      if (dist < bestDist) {
+        bestDist = dist;
+        bestIdx = idx;
       }
     });
-  }, { rootMargin: '-34% 0px -44% 0px', threshold: 0.1 });
-  storyChapters.forEach((c) => chapterIO.observe(c));
+    if (bestIdx !== activeStoryIdx) {
+      activateChapter(bestIdx);
+    }
+  };
+  window.addEventListener('scroll', () => {
+    if (!storyTicking) {
+      storyTicking = true;
+      requestAnimationFrame(updateActiveChapterByScroll);
+    }
+  }, { passive: true });
 }
 
 // 5. Interactive Photo Latte Studio (100% Local Photorealistic Canvas Processing)
@@ -656,6 +674,34 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && reserveModal?.classList.contains('is-open')) closeReserveModal();
 });
 
+function launchBouquetPetals(container) {
+  if (prefersReducedMotion || !container) return;
+  container.querySelectorAll('.res-petals').forEach((n) => n.remove());
+  const layer = document.createElement('div');
+  layer.className = 'res-petals';
+  layer.setAttribute('aria-hidden', 'true');
+  const palette = ['#DF8A58', '#E9A978', '#C75D34', '#CFA866', '#F1B68B'];
+  for (let i = 0; i < 7; i++) {
+    const petal = document.createElement('span');
+    petal.className = 'res-petal';
+    const left = 14 + i * 11 + (Math.random() * 8 - 4);
+    const delay = (i * 0.14 + Math.random() * 0.15).toFixed(2);
+    const dur = (1.75 + Math.random() * 0.55).toFixed(2);
+    const drift = Math.round((Math.random() - 0.5) * 70);
+    const rot = Math.round((Math.random() - 0.5) * 200);
+    const color = palette[i % palette.length];
+    petal.style.left = `${left}%`;
+    petal.style.setProperty('--delay', `${delay}s`);
+    petal.style.setProperty('--dur', `${dur}s`);
+    petal.style.setProperty('--drift', `${drift}px`);
+    petal.style.setProperty('--rot', `${rot}deg`);
+    petal.innerHTML = `<svg width="18" height="22" viewBox="0 0 18 22" fill="none"><path d="M9 1C13.8 4.4 16.5 9.2 15.2 14.4C14.1 18.6 11.4 20.8 9 21C6.6 20.8 3.9 18.6 2.8 14.4C1.5 9.2 4.2 4.4 9 1Z" fill="${color}" fill-opacity="0.86"/></svg>`;
+    layer.appendChild(petal);
+  }
+  container.appendChild(layer);
+  setTimeout(() => layer.remove(), 2600);
+}
+
 if (resForm) {
   resForm.addEventListener('submit', (e) => {
     e.preventDefault();
@@ -676,6 +722,7 @@ if (resForm) {
     }
     resFormStep.hidden = true;
     resConfirmStep.hidden = false;
+    launchBouquetPetals(resConfirmStep);
   });
 }
 
