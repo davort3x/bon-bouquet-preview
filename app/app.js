@@ -371,7 +371,7 @@ $('bagBar').addEventListener('click', () => {
 const appCanvas = $('appLatteCanvas');
 const appCtx = appCanvas.getContext('2d');
 const cupImg = new Image();
-cupImg.src = '../assets/img/latte_cup_top.webp';
+cupImg.src = '../assets/img/latte_cup_top.webp?v=4';
 const appPresetImgs = {};
 Object.entries({
   portrait: '../assets/img/latte_sample_portrait.webp',
