@@ -681,7 +681,7 @@ h1, h2, h3 {
   align-items: center;
   gap: 14px;
   width: 100%;
-  min-height: 76px;
+  height: 78px;
   background: rgba(246, 240, 231, 0.56);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
@@ -738,7 +738,7 @@ h1, h2, h3 {
 .privacy-note {
   display: flex;
   align-items: center;
-  min-height: 76px;
+  height: 78px;
   font-size: 12.5px;
   line-height: 1.45;
   color: var(--ink-soft);
@@ -1120,6 +1120,7 @@ a.proof-card:hover {
   /* Compact story chapters on mobile when frame is not sticky */
   .story-chapters { gap: 14px; padding: 0; }
   .story-chapter { min-height: auto; padding: 20px 22px; }
+  .real-latte-proof, .privacy-note { height: auto; min-height: 72px; }
   .signature-row-3, .signature-row-2, .proof-grid, .footer-grid, .loc-facts, .heritage-photos, .form-row-2 {
     grid-template-columns: 1fr;
   }
