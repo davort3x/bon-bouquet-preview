@@ -80,13 +80,27 @@
     <video
       id="bbVeilVideo"
       class="bb-veil-video"
-      data-src-desktop="../assets/video/preloader_grow.mp4"
-      data-src-mobile="../assets/video/preloader_grow_mobile.mp4"
+      src="../assets/video/preloader_grow.mp4"
       muted
       playsinline
       autoplay
       preload="auto"
     ></video>
+    <script>
+      (function () {
+        if (document.documentElement.classList.contains('skip-bb-intro')) return;
+        var v = document.getElementById('bbVeilVideo');
+        if (!v) return;
+        if (window.innerHeight > window.innerWidth) {
+          v.src = '../assets/video/preloader_grow_mobile.mp4';
+          v.load();
+        }
+        v.muted = true;
+        v.playbackRate = 1.35;
+        var p = v.play();
+        if (p && p.catch) p.catch(function () {});
+      })();
+    </script>
   </div>
 
   <!-- Floating Editorial Header with Large Crisp Crest + Wordmark Lockup -->

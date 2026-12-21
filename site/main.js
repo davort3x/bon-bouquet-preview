@@ -562,14 +562,11 @@ if (introVeil && veilVideo) {
     finishCleanup();
   } else {
     try { sessionStorage.setItem('bb_intro_seen', '1'); } catch {}
-    const isPortrait = window.innerHeight > window.innerWidth;
-    const veilSrc = isPortrait
-      ? (veilVideo.dataset.srcMobile || veilVideo.dataset.srcDesktop)
-      : veilVideo.dataset.srcDesktop;
-    if (veilSrc && !veilVideo.src) {
-      veilVideo.src = veilSrc;
-    }
-    veilVideo.playbackRate = 1.35;
+    veilVideo.muted = true;
+    const applyRate = () => { veilVideo.playbackRate = 1.35; };
+    applyRate();
+    veilVideo.addEventListener('loadedmetadata', applyRate, { once: true });
+    veilVideo.addEventListener('playing', applyRate, { once: true });
     veilVideo.addEventListener('ended', triggerDissolve, { once: true });
     veilVideo.addEventListener('timeupdate', () => {
       if (veilVideo.duration && veilVideo.currentTime >= veilVideo.duration - 0.18) {
@@ -577,11 +574,13 @@ if (introVeil && veilVideo) {
       }
     });
 
-    const playPromise = veilVideo.play();
-    if (playPromise && typeof playPromise.catch === 'function') {
-      playPromise.catch(() => {
-        setTimeout(triggerDissolve, 600);
-      });
+    if (veilVideo.paused) {
+      const playPromise = veilVideo.play();
+      if (playPromise && typeof playPromise.catch === 'function') {
+        playPromise.catch(() => {
+          setTimeout(triggerDissolve, 600);
+        });
+      }
     }
 
     // Safety fallback so visitor is never held longer than 5.2s
