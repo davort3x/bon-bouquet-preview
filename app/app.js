@@ -394,9 +394,9 @@ function renderAppLatte() {
   if (cupImg.complete && cupImg.naturalWidth > 0) {
     appCtx.drawImage(cupImg, 0, 0, w, h);
   }
-  const cx = w * 0.495;
-  const cy = h * 0.50;
-  const r = w * 0.195;
+  const cx = w * 0.498;
+  const cy = h * 0.498;
+  const r = w * 0.184;
   const img = appUserImg || appPresetImgs[appLattePreset];
   if (!img || !img.complete || img.naturalWidth === 0) return;
 

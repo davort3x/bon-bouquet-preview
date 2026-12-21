@@ -444,11 +444,28 @@ h1, h2, h3 {
 /* ==========================================================================
    SECTIONS & STRICTLY ALIGNED EDITORIAL GRIDS (ZERO STAGGERED OFFSETS)
    ========================================================================== */
-.section { padding: clamp(72px, 8.5vw, 124px) 0; }
-.section-linen { background: var(--linen); }
-.section-dark { background: var(--espresso); color: var(--ivory); }
+.section {
+  padding: clamp(72px, 8.5vw, 124px) 0;
+  background:
+    radial-gradient(circle at 86% 12%, rgba(199, 93, 52, 0.065), transparent 46%),
+    radial-gradient(circle at 12% 88%, rgba(200, 161, 94, 0.085), transparent 44%),
+    var(--ivory);
+}
+.section-linen {
+  background:
+    radial-gradient(circle at 16% 14%, rgba(199, 93, 52, 0.075), transparent 48%),
+    radial-gradient(circle at 88% 86%, rgba(200, 161, 94, 0.095), transparent 46%),
+    var(--linen);
+}
+.section-dark {
+  background:
+    radial-gradient(circle at 82% 12%, rgba(199, 93, 52, 0.24), transparent 46%),
+    radial-gradient(circle at 14% 88%, rgba(200, 161, 94, 0.11), transparent 44%),
+    var(--espresso);
+  color: var(--ivory);
+}
 .section-dark h2, .section-dark h3 { color: var(--ivory); }
-.section-dark .lead, .section-dark p { color: rgba(250, 246, 240, 0.76); }
+.section-dark .lead, .section-dark p { color: rgba(250, 246, 240, 0.78); }
 
 .section-head {
   display: flex;

@@ -214,9 +214,9 @@ function renderLatte() {
     ctx.fillRect(0, 0, w, h);
   }
 
-  const cx = w * 0.495;
-  const cy = h * 0.50;
-  const r = w * 0.195;
+  const cx = w * 0.498;
+  const cy = h * 0.498;
+  const r = w * 0.184;
 
   const activeImg = userImg || (currentPreset ? presetImages[currentPreset] : null);
   if (!activeImg || !activeImg.complete || activeImg.naturalWidth === 0) return;
