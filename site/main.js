@@ -146,7 +146,7 @@ if (!prefersReduced && storyChapters.length) {
   let storyTicking = false;
   const updateActiveChapterByScroll = () => {
     storyTicking = false;
-    const anchorY = window.innerHeight * 0.44;
+    const anchorY = window.innerHeight * 0.58;
     let bestIdx = activeStoryIdx;
     let bestDist = Infinity;
     storyChapters.forEach((chapter, idx) => {

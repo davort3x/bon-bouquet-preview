@@ -600,8 +600,8 @@ h1, h2, h3 {
 .story-chapters {
   display: flex;
   flex-direction: column;
-  gap: 44px;
-  padding: 20px 0 84px;
+  gap: 40px;
+  padding: 20px 0 clamp(260px, 36vh, 420px);
 }
 .story-chapter {
   padding: 34px 32px;
@@ -1015,6 +1015,7 @@ a.proof-card:hover {
   .menu-list { grid-template-columns: 1fr; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
   .story-sticky { position: relative; top: 0; }
+  .story-chapters { padding: 0; gap: 16px; }
 }
 
 @media (max-width: 760px) {
