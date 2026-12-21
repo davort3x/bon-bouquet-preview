@@ -12,8 +12,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet" /></noscript>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%231B130F'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='18' fill='%23C8A15E' font-family='Georgia,serif'%3EB%3C/text%3E%3C/svg%3E" />
-  <link rel="preload" as="image" href="../assets/real/southbeach_sign_mobile.webp" media="(max-width: 768px)" type="image/webp" fetchpriority="high" />
-  <link rel="preload" as="image" href="../assets/real/southbeach_sign.webp" media="(min-width: 769px)" type="image/webp" fetchpriority="high" />
+  <link rel="preload" as="image" href="../assets/video/hero_pour_mobile_poster.webp" media="(max-width: 768px)" type="image/webp" fetchpriority="high" />
+  <link rel="preload" as="image" href="../assets/video/hero_pour_desktop_poster.webp" media="(min-width: 769px)" type="image/webp" fetchpriority="high" />
   <link rel="stylesheet" href="./styles.css" />
   <script type="application/ld+json">
   {
@@ -102,18 +102,29 @@
   </header>
 
   <main id="main-content">
-    <!-- 1. FULL-BLEED CINEMATIC EDITORIAL HERO + SLOW-MO COFFEE POUR -->
-    <section class="cinema-hero">
+    <!-- 1. FULL-BLEED CINEMATIC SLOW-MOTION COFFEE POUR HERO -->
+    <section class="cinema-hero" id="cinemaHero">
       <div class="hero-bg">
         <picture>
-          <source media="(max-width: 768px)" srcset="../assets/real/southbeach_sign_mobile.webp" type="image/webp" />
-          <img src="../assets/real/southbeach_sign.webp" alt="Bon Bouquet Café circular terracotta sign framed by vibrant Miami Beach florals" width="1440" height="960" fetchpriority="high" />
+          <source media="(max-width: 768px)" srcset="../assets/video/hero_pour_mobile_poster.webp" type="image/webp" />
+          <img src="../assets/video/hero_pour_desktop_poster.webp" alt="Slow-motion espresso poured over iced milk surrounded by sunlit orange florals at Bon Bouquet Café" width="1440" height="810" fetchpriority="high" />
         </picture>
+        <video
+          id="heroBgVideo"
+          class="hero-bg-video"
+          data-src-desktop="../assets/video/hero_pour_desktop.mp4"
+          data-src-mobile="../assets/video/hero_pour_mobile.mp4"
+          muted
+          loop
+          playsinline
+          preload="none"
+          aria-hidden="true"
+        ></video>
       </div>
       <div class="hero-scrim" aria-hidden="true"></div>
 
       <div class="container hero-content">
-        <div>
+        <div class="hero-copy">
           <p class="hero-kicker">Mid Beach &amp; South Beach · Open Daily 7 AM – 5 PM</p>
           <h1 class="display-hero">A little Paris.<br /><span class="italic-accent">A little Miami.</span></h1>
           <p class="hero-sub">
@@ -124,17 +135,6 @@
             <a href="./menu/index.html" class="btn btn-glass">Explore Full Menu</a>
           </div>
         </div>
-
-        <aside class="hero-cinema-card" id="heroCinemaCard" aria-label="Bon Bouquet Morning Espresso Pour">
-          <div class="hero-cinema-media">
-            <video id="heroPourVideo" data-src="../assets/video/loop_espresso_pour.mp4" poster="../assets/video/loop_espresso_pour_poster.webp" muted loop playsinline preload="none" aria-label="Slow-motion espresso poured over iced milk beside orange florals at Bon Bouquet"></video>
-            <span class="hero-live-pill">The Morning Pour</span>
-          </div>
-          <div class="hero-inset-meta">
-            <strong>Double-Shot Espresso</strong>
-            <span>7 AM – 5 PM</span>
-          </div>
-        </aside>
       </div>
 
       <div class="container hero-strip">

@@ -1,37 +1,55 @@
 import { LOCATIONS, MENU_ITEMS } from '../data/bon-bouquet-data.js';
 
-// 1. Floating Header Scroll State + Subtle Hero Cinema Parallax
+// 1. Floating Header Scroll State + Full-Bleed Slow-Mo Hero Video Hydration
 const siteHeader = document.getElementById('siteHeader');
-const heroCinemaCard = document.getElementById('heroCinemaCard');
-const heroPourVideo = document.getElementById('heroPourVideo');
+const cinemaHero = document.getElementById('cinemaHero');
+const heroBgVideo = document.getElementById('heroBgVideo');
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const isSaveData = Boolean(navigator.connection && navigator.connection.saveData);
 
 if (siteHeader && siteHeader.classList.contains('is-over-hero')) {
   const onScroll = () => {
-    const y = window.scrollY;
-    siteHeader.classList.toggle('is-scrolled', y > 56);
-    if (heroCinemaCard && !prefersReducedMotion && window.innerWidth > 1020 && y < 700) {
-      heroCinemaCard.style.transform = `translate3d(0, ${Math.round(y * -0.06)}px, 0)`;
-    }
+    siteHeader.classList.toggle('is-scrolled', window.scrollY > 56);
   };
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 }
 
-// Hydrate Hero Slow-Mo Coffee Pour Video after first paint (zero LCP impact)
-if (heroPourVideo && !prefersReducedMotion && !isSaveData) {
-  const hydrateHeroPour = () => {
-    if (!heroPourVideo.src && heroPourVideo.dataset.src) {
-      heroPourVideo.src = heroPourVideo.dataset.src;
-      heroPourVideo.playbackRate = 0.72;
-      heroPourVideo.play().catch(() => {});
+// Hydrate Full-Bleed Hero Slow-Mo Coffee Pour Video after first paint (zero LCP impact)
+if (heroBgVideo && !prefersReducedMotion && !isSaveData) {
+  let heroInView = true;
+
+  const hydrateHeroBg = () => {
+    const src = window.innerWidth <= 768
+      ? heroBgVideo.dataset.srcMobile
+      : heroBgVideo.dataset.srcDesktop;
+    if (!heroBgVideo.src && src) {
+      heroBgVideo.addEventListener('playing', () => {
+        heroBgVideo.classList.add('is-playing');
+      }, { once: true });
+      heroBgVideo.src = src;
+      heroBgVideo.playbackRate = 0.72;
+      if (heroInView) heroBgVideo.play().catch(() => {});
     }
   };
+
+  if ('IntersectionObserver' in window && cinemaHero) {
+    const heroIO = new IntersectionObserver((entries) => {
+      heroInView = Boolean(entries[0]?.isIntersecting);
+      if (!heroBgVideo.src) return;
+      if (heroInView) {
+        heroBgVideo.play().catch(() => {});
+      } else {
+        heroBgVideo.pause();
+      }
+    }, { threshold: 0.05 });
+    heroIO.observe(cinemaHero);
+  }
+
   if ('requestIdleCallback' in window) {
-    requestIdleCallback(hydrateHeroPour, { timeout: 900 });
+    requestIdleCallback(hydrateHeroBg, { timeout: 800 });
   } else {
-    window.addEventListener('load', () => setTimeout(hydrateHeroPour, 250), { once: true });
+    window.addEventListener('load', () => setTimeout(hydrateHeroBg, 180), { once: true });
   }
 }
 
