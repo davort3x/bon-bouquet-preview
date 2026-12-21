@@ -1022,13 +1022,27 @@ h1, h2, h3 {
   .cinema-hero { min-height: 92svh; padding: 112px 0 32px; }
   .hero-cinema-card { max-width: 100%; }
   .hero-cinema-media { aspect-ratio: 16 / 10; }
-  .signature-row-3, .signature-row-2, .proof-grid, .footer-grid, .loc-facts, .heritage-photos {
+  .signature-row-3, .signature-row-2, .proof-grid, .footer-grid, .loc-facts, .heritage-photos, .form-row-2 {
     grid-template-columns: 1fr;
   }
   .loc-gallery { grid-template-columns: 1fr; }
   .loc-gallery .loc-photo:last-child { display: none; }
   .mobile-bar { display: grid; }
   .site-footer { padding-bottom: 144px; }
+}
+
+.events-form { display: flex; flex-direction: column; gap: 12px; }
+.form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.events-form input, .events-form select {
+  width: 100%;
+  min-width: 0;
+  padding: 11px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: var(--ivory);
+}
+@media (max-width: 760px) {
+  .form-row-2 { grid-template-columns: 1fr; }
 }
 
 @media (prefers-reduced-motion: reduce) {
