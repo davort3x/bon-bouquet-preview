@@ -562,6 +562,13 @@ if (introVeil && veilVideo) {
     finishCleanup();
   } else {
     try { sessionStorage.setItem('bb_intro_seen', '1'); } catch {}
+    const isPortrait = window.innerHeight > window.innerWidth;
+    const veilSrc = isPortrait
+      ? (veilVideo.dataset.srcMobile || veilVideo.dataset.srcDesktop)
+      : veilVideo.dataset.srcDesktop;
+    if (veilSrc && !veilVideo.src) {
+      veilVideo.src = veilSrc;
+    }
     veilVideo.playbackRate = 1.35;
     veilVideo.addEventListener('ended', triggerDissolve, { once: true });
     veilVideo.addEventListener('timeupdate', () => {

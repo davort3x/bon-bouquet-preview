@@ -1303,17 +1303,6 @@ body.is-intro-revealing #main-content {
     transform 1.55s cubic-bezier(0.22, 1, 0.36, 1),
     opacity 1.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
-@media (max-aspect-ratio: 4 / 3) {
-  .bb-veil-video {
-    position: relative;
-    width: 100vw;
-    height: auto;
-    max-height: 82vh;
-    object-fit: contain;
-    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
-    mask-image: linear-gradient(180deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
-  }
-}
 .bb-intro-veil.is-dissolving {
   opacity: 0;
   pointer-events: none;
