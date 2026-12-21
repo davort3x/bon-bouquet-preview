@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Bon Bouquet Premium App — Executive Business Case | For Mark Rollins</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@400;500;600&display=swap" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet" /></noscript>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%231B130F'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='18' fill='%23C8A15E' font-family='Georgia,serif'%3EB%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --espresso: #150F0B;
+      --espresso-card: #1F1611;
+      --ivory: #FAF6F0;
+      --linen: #F2EAE0;
+      --ink: #221914;
+      --ink-soft: #5C4D43;
+      --terracotta: #C75D34;
+      --terracotta-deep: #A44723;
+      --gold: #CFA866;
+      --olive: #42543B;
+      --border-dark: rgba(250, 246, 240, 0.12);
+      --border-light: rgba(34, 25, 20, 0.10);
+      --font-display: 'Cinzel', Georgia, serif;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Jost', -apple-system, BlinkMacSystemFont, sans-serif;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--espresso);
+      color: var(--ivory);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 clamp(20px, 4.2vw, 48px); }
+
+    /* Top Bar */
+    .pitch-hero {
+      padding: clamp(42px, 6vw, 84px) 0 clamp(52px, 6vw, 76px);
+      border-bottom: 1px solid var(--border-dark);
+      background:
+        radial-gradient(circle at 82% 10%, rgba(199, 93, 52, 0.24), transparent 44%),
+        radial-gradient(circle at 12% 90%, rgba(207, 168, 102, 0.10), transparent 40%);
+    }
+    .pitch-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 48px;
+    }
+    .back-link {
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(250, 246, 240, 0.78);
+      border: 1px solid var(--border-dark);
+      padding: 8px 16px;
+      border-radius: 999px;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .back-link:hover { border-color: var(--gold); color: var(--ivory); }
+
+    .eyebrow {
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin: 0 0 14px;
+    }
+    .section-ivory .eyebrow { color: var(--terracotta); }
+
+    h1, h2, h3 { font-family: var(--font-serif); font-weight: 500; margin: 0; }
+    .display-xl {
+      font-family: var(--font-display);
+      font-size: clamp(34px, 4.8vw, 62px);
+      font-weight: 400;
+      line-height: 1.08;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .display-md {
+      font-family: var(--font-display);
+      font-size: clamp(26px, 3.1vw, 40px);
+      font-weight: 400;
+      line-height: 1.14;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .italic-gold {
+      font-family: var(--font-serif);
+      font-style: italic;
+      text-transform: none;
+      letter-spacing: 0.01em;
+      color: #F2AE80;
+      font-size: 1.12em;
+    }
+    .section-ivory .italic-gold { color: var(--terracotta); }
+    .lead {
+      font-size: clamp(16px, 1.3vw, 18.5px);
+      color: rgba(250, 246, 240, 0.82);
+      max-width: 60ch;
+      margin: 18px 0 30px;
+      line-height: 1.65;
+    }
+    .section-ivory .lead { color: var(--ink-soft); }
+
+    .btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 26px; border-radius: 999px;
+      font-size: 12.5px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase;
+      border: 1px solid transparent; cursor: pointer;
+      transition: transform 0.25s var(--ease), background 0.25s, border-color 0.25s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--terracotta); color: #FFFDF9; box-shadow: 0 10px 26px rgba(199, 93, 52, 0.30); }
+    .btn-primary:hover { background: var(--terracotta-deep); }
+    .btn-outline { border-color: rgba(250, 246, 240, 0.34); color: var(--ivory); }
+    .btn-outline:hover { background: rgba(250, 246, 240, 0.10); border-color: var(--ivory); }
+
+    .section { padding: clamp(56px, 6.5vw, 92px) 0; border-bottom: 1px solid var(--border-dark); }
+    .section-ivory { background: var(--ivory); color: var(--ink); border-bottom-color: var(--border-light); }
+
+    /* Thesis Pillars */
+    .thesis-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 38px;
+    }
+    .thesis-card {
+      background: var(--espresso-card);
+      border: 1px solid var(--border-dark);
+      border-radius: 18px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+    }
+    .thesis-num {
+      font-family: var(--font-display);
+      font-size: 42px;
+      line-height: 1;
+      color: var(--gold);
+      margin: 10px 0 10px;
+    }
+    .thesis-card h3 { font-size: 24px; margin-bottom: 8px; }
+    .thesis-card p { margin: 0; font-size: 14px; color: rgba(250, 246, 240, 0.76); }
+
+    /* 6 Psychology Engines */
+    .psych-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+      margin-top: 34px;
+    }
+    .psych-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: 20px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      height: 100%;
+    }
+    .psych-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .psych-badge {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      background: rgba(199, 93, 52, 0.10);
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+    .psych-card h3 { font-size: 26px; color: var(--ink); line-height: 1.15; }
+    .psych-what { font-size: 14.5px; color: var(--ink-soft); margin: 0; }
+    .psych-why {
+      margin-top: auto;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--linen);
+      font-size: 13.5px;
+      color: var(--ink);
+    }
+    .psych-why strong { color: var(--olive); }
+
+    /* Interactive Shark Tank Revenue Estimator */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 32px;
+      align-items: stretch;
+      margin-top: 34px;
+    }
+    .calc-controls {
+      background: var(--espresso-card);
+      border: 1px solid var(--border-dark);
+      border-radius: 22px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      justify-content: center;
+    }
+    .calc-row-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 8px;
+    }
+    .calc-row-head label {
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(250, 246, 240, 0.78);
+    }
+    .calc-val {
+      font-family: var(--font-display);
+      font-size: 24px;
+      color: var(--gold);
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--terracotta);
+      cursor: pointer;
+    }
+    .calc-output {
+      background: linear-gradient(150deg, #2B1D16 0%, #150F0B 100%);
+      border: 1px solid rgba(207, 168, 102, 0.42);
+      border-radius: 22px;
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 18px;
+    }
+    .calc-big {
+      font-family: var(--font-display);
+      font-size: clamp(38px, 4.4vw, 56px);
+      line-height: 1;
+      color: #A6E3A1;
+    }
+    .calc-annual {
+      font-family: var(--font-serif);
+      font-size: 26px;
+      color: var(--ivory);
+    }
+    .calc-note {
+      font-size: 12.5px;
+      color: rgba(250, 246, 240, 0.62);
+      border-top: 1px solid var(--border-dark);
+      padding-top: 14px;
+      margin: 0;
+    }
+
+    /* Rollout Stages */
+    .stages-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 32px;
+    }
+    .stage-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: 18px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .stage-tag {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+    }
+    .stage-card h3 { font-size: 25px; color: var(--ink); }
+    .stage-card p { margin: 0; font-size: 14.5px; color: var(--ink-soft); }
+
+    @media (max-width: 960px) {
+      .thesis-grid, .stages-grid, .calc-grid { grid-template-columns: 1fr; }
+      .psych-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="pitch-hero">
+    <div class="container">
+      <div class="pitch-nav">
+        <a href="./index.html" class="back-link">&larr; Back to Before / After Deck</a>
+        <span style="font-size:11.5px;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold);">Executive App Pitch · Bon Bouquet</span>
+      </div>
+
+      <p class="eyebrow">The Loyalty Multiplier · Built for Miami Beach</p>
+      <h1 class="display-xl">Turn one-time brunch guests into<br /><span class="italic-gold">weekly regulars you own.</span></h1>
+      <p class="lead">
+        Every morning, hundreds of guests walk out of Mid Beach &amp; South Beach loving your food — and then disappear until they happen to walk by again. The <strong>Bon Bouquet Premium App</strong> turns every table into a direct, commission-free relationship using the same behavioral psychology that powers Starbucks Rewards and Blank Street.
+      </p>
+      <div class="btn-row">
+        <a href="../app/index.html" class="btn btn-primary">Open Interactive App Prototype &rarr;</a>
+        <a href="#calculator" class="btn btn-outline">See Revenue Impact</a>
+      </div>
+
+      <div class="thesis-grid">
+        <div class="thesis-card">
+          <span class="eyebrow" style="margin-bottom:4px;">Direct Margin</span>
+          <div class="thesis-num">0%</div>
+          <h3>Commission on Order Ahead</h3>
+          <p>Keep 100% of your margin on morning coffee &amp; pastry pickups instead of handing 25–30% to third-party delivery apps.</p>
+        </div>
+        <div class="thesis-card">
+          <span class="eyebrow" style="margin-bottom:4px;">Habit Economics</span>
+          <div class="thesis-num">2&times;</div>
+          <h3>Faster Repeat Visits</h3>
+          <p>Built on proven loyalty psychology — an instant head start, low-friction first win, and 3-visit weekly streak.</p>
+        </div>
+        <div class="thesis-card">
+          <span class="eyebrow" style="margin-bottom:4px;">Organic Growth</span>
+          <div class="thesis-num">$0 Ad Spend</div>
+          <h3>Viral Photo Latte Referrals</h3>
+          <p>Guests gift a friend a free $2 Photo Print right from the app — bringing new paying tables into both cafés every week.</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. SIX BEHAVIORAL PSYCHOLOGY ENGINES -->
+    <section class="section section-ivory">
+      <div class="container">
+        <p class="eyebrow">Why This Isn't Just a Pretty App</p>
+        <h2 class="display-md">Six behavioral triggers engineered to <span class="italic-gold">drive repeat revenue.</span></h2>
+        <p class="lead">
+          Most restaurant apps fail because they act like boring digital punch cards. Every screen inside the Bon Bouquet Premium App is intentionally designed around how guests actually make buying decisions.
+        </p>
+
+        <div class="psych-grid">
+          <article class="psych-card">
+            <div class="psych-top">
+              <span class="psych-badge">01 · Endowed Progress Effect</span>
+            </div>
+            <h3>Guests Never Start at Zero</h3>
+            <p class="psych-what">New members open their Bouquet Club Gold card already partway toward their first reward — never staring at an empty 0/10 screen.</p>
+            <div class="psych-why"><strong>Why it wins:</strong> Consumer psychology studies prove people given an artificial head start complete loyalty goals nearly <strong>twice as fast</strong> because they already feel invested.</div>
+          </article>
+
+          <article class="psych-card">
+            <div class="psych-top">
+              <span class="psych-badge">02 · Low-Friction Dopamine Trigger</span>
+            </div>
+            <h3>First Reward at Just 150 Petals</h3>
+            <p class="psych-what">Instead of forcing 10 visits before anything happens, guests unlock a fast, high-margin win (a free Photo Latte print or espresso shot) almost immediately.</p>
+            <div class="psych-why"><strong>Why it wins:</strong> That early reward creates an instant dopamine hit — turning "I downloaded an app" into "This app actually treats me like a VIP."</div>
+          </article>
+
+          <article class="psych-card">
+            <div class="psych-top">
+              <span class="psych-badge">03 · Goal-Gradient Acceleration</span>
+            </div>
+            <h3>"80 Petals Away from a Free Photo Latte"</h3>
+            <p class="psych-what">A live gold progress bar shows the exact distance to the next treat right on the home screen.</p>
+            <div class="psych-why"><strong>Why it wins:</strong> Humans naturally speed up as they near a finish line — turning "maybe next weekend" into "let's grab coffee at Bon Bouquet tomorrow."</div>
+          </article>
+
+          <article class="psych-card">
+            <div class="psych-top">
+              <span class="psych-badge">04 · Weekly Habit Streak</span>
+            </div>
+            <h3>3 Visits in a Week = +150 Bonus Petals</h3>
+            <p class="psych-what">A visual 3-step weekly streak tracker gently nudges guests to come back on Tuesday and Thursday mornings — not just Sunday brunch.</p>
+            <div class="psych-why"><strong>Why it wins:</strong> Smooths out weekday traffic at Indian Creek &amp; South Beach without ever discounting your menu prices.</div>
+          </article>
+
+          <article class="psych-card">
+            <div class="psych-top">
+              <span class="psych-badge">05 · Three-Tier Status Ladder</span>
+            </div>
+            <h3>Blossom &rarr; Gold &rarr; Maison VIP</h3>
+            <p class="psych-what">Guests unlock status perks that feel priceless in Miami Beach: priority weekend waitlist, early access to seasonal drinks, and birthday crêpes.</p>
+            <div class="psych-why"><strong>Why it wins:</strong> Status perks cost the kitchen almost nothing, yet create emotional lock-in that competitors can't copy with coupons.</div>
+          </article>
+
+          <article class="psych-card">
+            <div class="psych-top">
+              <span class="psych-badge">06 · Viral Friend-Gift Loop</span>
+            </div>
+            <h3>"Gift a Friend a Free Photo Print"</h3>
+            <p class="psych-what">Members can send a friend a complimentary $2 Photo Latte print in one tap — plus preview their own selfie on foam inside the app.</p>
+            <div class="psych-why"><strong>Why it wins:</strong> A $0.15 cost to Bon Bouquet brings a brand-new guest through the door who orders a $25 brunch and posts their latte on Instagram.</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. INTERACTIVE SHARK TANK REVENUE ESTIMATOR -->
+    <section class="section" id="calculator">
+      <div class="container">
+        <p class="eyebrow">The Business Case · Try Your Own Numbers</p>
+        <h2 class="display-md">What one extra visit a month <span class="italic-gold">actually looks like.</span></h2>
+        <p class="lead">
+          Slide the numbers below to match your real Mid Beach &amp; South Beach traffic. Even a conservative lift in repeat visits turns this app into a high-margin revenue engine.
+        </p>
+
+        <div class="calc-grid">
+          <div class="calc-controls">
+            <div>
+              <div class="calc-row-head">
+                <label for="calcMembers">Active Bouquet Club Members</label>
+                <span class="calc-val" id="valMembers">1,500</span>
+              </div>
+              <input type="range" id="calcMembers" min="300" max="5000" step="100" value="1500" />
+            </div>
+
+            <div>
+              <div class="calc-row-head">
+                <label for="calcCheck">Average Guest Check ($)</label>
+                <span class="calc-val" id="valCheck">$26</span>
+              </div>
+              <input type="range" id="calcCheck" min="12" max="45" step="1" value="26" />
+            </div>
+
+            <div>
+              <div class="calc-row-head">
+                <label for="calcLift">Extra Visits per Member / Month</label>
+                <span class="calc-val" id="valLift">0.8&times;</span>
+              </div>
+              <input type="range" id="calcLift" min="0.3" max="2.0" step="0.1" value="0.8" />
+            </div>
+          </div>
+
+          <div class="calc-output">
+            <span class="eyebrow" style="margin:0;">Estimated Incremental Revenue</span>
+            <div class="calc-big" id="outMonthly">+$31,200 / mo</div>
+            <div class="calc-annual" id="outAnnual">+$374,400 / year across both cafés</div>
+            <p class="calc-note">
+              Illustrative model based purely on the sliders above (Members &times; Average Check &times; Extra Monthly Visits). Zero paid ads required — 100% owned guest channel.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ZERO-RISK 3-STAGE ROLLOUT -->
+    <section class="section section-ivory">
+      <div class="container">
+        <p class="eyebrow">Built to Scale With You</p>
+        <h2 class="display-md">Zero risk today. <span class="italic-gold">Full iOS &amp; Android tomorrow.</span></h2>
+
+        <div class="stages-grid">
+          <div class="stage-card">
+            <span class="stage-tag">Phase 01 · Ready Now</span>
+            <h3>Instant Table-QR Web App</h3>
+            <p>Works immediately on every iPhone &amp; Android with zero App Store download friction. Put a gold QR coaster on every table — guests save it to their home screen in 2 taps.</p>
+          </div>
+          <div class="stage-card">
+            <span class="stage-tag">Phase 02 · Native Release</span>
+            <h3>App Store &amp; Google Play</h3>
+            <p>Package the exact same experience as a native iOS &amp; Android app with Apple Wallet loyalty passes and targeted push notifications for slow weekday mornings.</p>
+          </div>
+          <div class="stage-card">
+            <span class="stage-tag">Phase 03 · Full POS Sync</span>
+            <h3>Toast / Square + Resy Integration</h3>
+            <p>Connect directly to your POS so Petals accrue automatically on every card swipe, Order Ahead prints straight to the espresso bar, and Gift Cards sell 24/7.</p>
+          </div>
+        </div>
+
+        <div style="margin-top:38px;display:flex;flex-wrap:wrap;gap:14px;">
+          <a href="../app/index.html" class="btn btn-primary">Launch Live App Prototype &rarr;</a>
+          <a href="./index.html" class="btn" style="border:1px solid var(--border-light);color:var(--ink);">Return to Before / After Deck</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer style="padding:36px 0;text-align:center;font-size:13px;color:rgba(250,246,240,0.62);">
+    <div class="container">
+      Bon Bouquet Digital Experience · Crafted by Denys &amp; <a href="https://tett.digital/" target="_blank" rel="noopener noreferrer" style="color:#CFA866;text-decoration:underline;text-underline-offset:3px;">TETT.digital</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var m = document.getElementById('calcMembers');
+      var c = document.getElementById('calcCheck');
+      var l = document.getElementById('calcLift');
+      var vm = document.getElementById('valMembers');
+      var vc = document.getElementById('valCheck');
+      var vl = document.getElementById('valLift');
+      var om = document.getElementById('outMonthly');
+      var oa = document.getElementById('outAnnual');
+
+      function update() {
+        var members = Number(m.value);
+        var check = Number(c.value);
+        var lift = Number(l.value);
+        var monthly = Math.round(members * check * lift);
+        var annual = monthly * 12;
+
+        vm.textContent = members.toLocaleString('en-US');
+        vc.textContent = '$' + check;
+        vl.textContent = lift.toFixed(1) + '×';
+        om.textContent = '+$' + monthly.toLocaleString('en-US') + ' / mo';
+        oa.textContent = '+$' + annual.toLocaleString('en-US') + ' / year across both cafés';
+      }
+
+      [m, c, l].forEach(function (el) { el.addEventListener('input', update); });
+      update();
+    })();
+  </script>
+</body>
+</html>
