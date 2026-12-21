@@ -494,31 +494,39 @@ if (openEventsBtn && eventsForm) {
   });
 }
 
-// 10. NAMI-Style Monumental Logo Reveal Veil (Safari-Safe 60fps Silk Dissolve)
+// 10. Monumental Logo Veil + Synchronized Website Materialization (Safari 60fps)
 const introVeil = document.getElementById('bbIntroVeil');
 if (introVeil) {
   let dismissed = false;
+  const finishCleanup = () => {
+    document.body.classList.remove('is-intro-active', 'is-intro-revealing');
+    if (introVeil.parentNode) introVeil.remove();
+  };
   const dismissVeil = () => {
     if (dismissed) return;
     dismissed = true;
+    document.body.classList.add('is-intro-revealing');
     introVeil.classList.add('is-dissolving');
-    const cleanup = () => { if (introVeil.parentNode) introVeil.remove(); };
     introVeil.addEventListener('transitionend', (e) => {
-      if (e.target === introVeil && e.propertyName === 'opacity') cleanup();
+      if (e.target === introVeil && e.propertyName === 'opacity') {
+        setTimeout(finishCleanup, 180);
+      }
     }, { once: true });
-    setTimeout(cleanup, 1600);
+    setTimeout(finishCleanup, 1850);
   };
   if (prefersReducedMotion) {
-    introVeil.remove();
+    finishCleanup();
   } else {
     requestAnimationFrame(() => {
       requestAnimationFrame(() => {
         introVeil.classList.add('is-ready');
       });
     });
-    setTimeout(dismissVeil, 1150);
+    setTimeout(dismissVeil, 1100);
     introVeil.addEventListener('click', dismissVeil);
   }
+} else {
+  document.body.classList.remove('is-intro-active');
 }
 
 // 11. In-Site Luxury Reservation Modal + Animated Confirmation Pass
