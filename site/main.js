@@ -135,67 +135,52 @@ if (!prefersReduced && 'IntersectionObserver' in window && storyChapters.length)
   storyChapters.forEach((c) => chapterIO.observe(c));
 }
 
-// 5. Interactive Photo Latte Studio (100% Local Canvas Processing)
+// 5. Interactive Photo Latte Studio (100% Local Photorealistic Canvas Processing)
 const canvas = document.getElementById('photoLatteCanvas');
 const ctx = canvas ? canvas.getContext('2d') : null;
 const cupImg = new Image();
 cupImg.src = '../assets/img/latte_cup_top.webp';
 
+const presetSources = {
+  portrait: '../assets/img/latte_sample_portrait.webp',
+  frenchie: '../assets/img/latte_sample_frenchie.webp',
+  crest: '../assets/real/crest_espresso.webp'
+};
+const presetImages = {};
+Object.entries(presetSources).forEach(([key, src]) => {
+  const img = new Image();
+  img.onload = () => { if (currentPreset === key) renderLatte(); };
+  img.src = src;
+  presetImages[key] = img;
+});
+
 let userImg = null;
 let userObjectUrl = null;
-let currentPreset = 'bonjour';
+let currentPreset = 'portrait';
 let currentZoom = 1;
 
-function drawPresetArtwork(targetCtx, cx, cy, r, preset) {
-  targetCtx.save();
-  targetCtx.fillStyle = '#6E462C';
-  targetCtx.strokeStyle = '#6E462C';
-  targetCtx.textAlign = 'center';
-  targetCtx.textBaseline = 'middle';
-
-  if (preset === 'bonjour') {
-    targetCtx.font = `italic 500 ${Math.round(r * 0.34)}px "Cormorant Garamond", Georgia, serif`;
-    targetCtx.fillText('Bonjour', cx, cy - r * 0.16);
-    targetCtx.font = `600 ${Math.round(r * 0.16)}px "Plus Jakarta Sans", sans-serif`;
-    targetCtx.fillText('MIAMI BEACH', cx, cy + r * 0.14);
-    targetCtx.lineWidth = 2.5;
-    targetCtx.beginPath();
-    targetCtx.arc(cx, cy, r * 0.78, 0, Math.PI * 2);
-    targetCtx.stroke();
-    targetCtx.font = `500 ${Math.round(r * 0.11)}px "Plus Jakarta Sans", sans-serif`;
-    targetCtx.fillText('✦ BON BOUQUET ✦', cx, cy + r * 0.42);
-  } else if (preset === 'rose') {
-    targetCtx.lineWidth = 3;
-    for (let i = 0; i < 8; i++) {
-      const a = (i * Math.PI) / 4;
-      targetCtx.beginPath();
-      targetCtx.ellipse(cx + Math.cos(a) * r * 0.28, cy + Math.sin(a) * r * 0.28, r * 0.22, r * 0.12, a, 0, Math.PI * 2);
-      targetCtx.stroke();
+function drawFoamPrintImage(targetCtx, img, cx, cy, r, zoom, isCrest) {
+  const aspect = img.width / img.height;
+  let drawW, drawH;
+  if (isCrest) {
+    // Fit crest gracefully inside the circular foam center
+    drawH = r * 1.48 * zoom;
+    drawW = drawH * aspect;
+    targetCtx.filter = 'sepia(80%) brightness(112%) contrast(95%)';
+    targetCtx.globalAlpha = 0.78;
+  } else {
+    // Cover-crop photorealistic portrait / French Bulldog cleanly inside foam circle
+    drawW = r * 2.04 * zoom;
+    drawH = drawW / aspect;
+    if (drawH < r * 2.04 * zoom) {
+      drawH = r * 2.04 * zoom;
+      drawW = drawH * aspect;
     }
-    targetCtx.beginPath();
-    targetCtx.arc(cx, cy, r * 0.16, 0, Math.PI * 2);
-    targetCtx.stroke();
-    targetCtx.font = `italic 500 ${Math.round(r * 0.15)}px "Cormorant Garamond", Georgia, serif`;
-    targetCtx.fillText('Bon Bouquet', cx, cy + r * 0.62);
-  } else if (preset === 'palm') {
-    targetCtx.lineWidth = 4;
-    targetCtx.beginPath();
-    targetCtx.moveTo(cx, cy + r * 0.52);
-    targetCtx.quadraticCurveTo(cx - r * 0.08, cy, cx + r * 0.02, cy - r * 0.34);
-    targetCtx.stroke();
-    [-2.5, -1.9, -1.2, -0.5, 0.2, 0.7].forEach((ang) => {
-      targetCtx.beginPath();
-      targetCtx.moveTo(cx + r * 0.02, cy - r * 0.32);
-      targetCtx.quadraticCurveTo(
-        cx + Math.cos(ang) * r * 0.32,
-        cy - r * 0.34 + Math.sin(ang) * r * 0.2,
-        cx + Math.cos(ang) * r * 0.56,
-        cy - r * 0.14 + Math.sin(ang) * r * 0.32
-      );
-      targetCtx.stroke();
-    });
+    targetCtx.filter = 'grayscale(100%) sepia(62%) contrast(116%) brightness(98%)';
+    targetCtx.globalAlpha = 0.76;
   }
-  targetCtx.restore();
+  targetCtx.globalCompositeOperation = 'multiply';
+  targetCtx.drawImage(img, cx - drawW / 2, cy - drawH / 2, drawW, drawH);
 }
 
 function renderLatte() {
@@ -215,39 +200,22 @@ function renderLatte() {
   const cy = h * 0.50;
   const r = w * 0.195;
 
-  if (!userImg && !currentPreset) return;
+  const activeImg = userImg || (currentPreset ? presetImages[currentPreset] : null);
+  if (!activeImg || !activeImg.complete || activeImg.naturalWidth === 0) return;
 
   ctx.save();
   ctx.beginPath();
   ctx.arc(cx, cy, r, 0, Math.PI * 2);
   ctx.clip();
 
-  if (userImg) {
-    const aspect = userImg.width / userImg.height;
-    let drawW = r * 2 * currentZoom;
-    let drawH = drawW / aspect;
-    if (drawH < r * 2 * currentZoom) {
-      drawH = r * 2 * currentZoom;
-      drawW = drawH * aspect;
-    }
-    ctx.filter = 'grayscale(100%) sepia(55%) contrast(112%) brightness(96%)';
-    ctx.globalAlpha = 0.74;
-    ctx.globalCompositeOperation = 'multiply';
-    ctx.drawImage(userImg, cx - drawW / 2, cy - drawH / 2, drawW, drawH);
-  } else if (currentPreset) {
-    ctx.globalAlpha = 0.78;
-    ctx.globalCompositeOperation = 'multiply';
-    ctx.translate(cx, cy);
-    ctx.scale(currentZoom, currentZoom);
-    ctx.translate(-cx, -cy);
-    drawPresetArtwork(ctx, cx, cy, r, currentPreset);
-  }
+  drawFoamPrintImage(ctx, activeImg, cx, cy, r, currentZoom, !userImg && currentPreset === 'crest');
 
+  // Natural radial milk-foam feathering around crema rim
   ctx.globalCompositeOperation = 'source-over';
   ctx.filter = 'none';
   const grad = ctx.createRadialGradient(cx, cy, r * 0.72, cx, cy, r);
   grad.addColorStop(0, 'rgba(246, 240, 228, 0)');
-  grad.addColorStop(1, 'rgba(242, 232, 214, 0.55)');
+  grad.addColorStop(1, 'rgba(242, 232, 214, 0.58)');
   ctx.fillStyle = grad;
   ctx.fillRect(cx - r, cy - r, r * 2, r * 2);
   ctx.restore();
@@ -378,7 +346,134 @@ locButtons.forEach((btn) => {
   btn.addEventListener('click', () => updateLocation(btn.dataset.loc));
 });
 
-// 8. Safe-Mock Private Events Inquiry Handler (Preview Only — No External Send)
+// 8. Custom Styled Location Dropdown & Mini Calendar Date Picker (Zero Native OS Chrome)
+const locTrigger = document.getElementById('bbLocTrigger');
+const locMenu = document.getElementById('bbLocMenu');
+const locDisplay = document.getElementById('bbLocDisplay');
+const locHidden = document.getElementById('bbLocValue');
+
+const dateTrigger = document.getElementById('bbDateTrigger');
+const calPop = document.getElementById('bbCalPopover');
+const dateDisplay = document.getElementById('bbDateDisplay');
+const dateHidden = document.getElementById('bbDateValue');
+const calTitle = document.getElementById('bbCalTitle');
+const calDays = document.getElementById('bbCalDays');
+
+function closeAllPopovers() {
+  locMenu?.classList.remove('is-open');
+  locTrigger?.setAttribute('aria-expanded', 'false');
+  calPop?.classList.remove('is-open');
+  dateTrigger?.setAttribute('aria-expanded', 'false');
+}
+
+if (locTrigger && locMenu) {
+  locTrigger.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const willOpen = !locMenu.classList.contains('is-open');
+    closeAllPopovers();
+    if (willOpen) {
+      locMenu.classList.add('is-open');
+      locTrigger.setAttribute('aria-expanded', 'true');
+    }
+  });
+  locMenu.querySelectorAll('.bb-opt').forEach((opt) => {
+    opt.addEventListener('click', () => {
+      const val = opt.dataset.val;
+      locDisplay.textContent = val;
+      locHidden.value = val;
+      locMenu.querySelectorAll('.bb-opt').forEach((o) => {
+        const sel = o === opt;
+        o.classList.toggle('is-selected', sel);
+        o.setAttribute('aria-selected', String(sel));
+      });
+      closeAllPopovers();
+    });
+  });
+}
+
+if (dateTrigger && calPop && calDays && calTitle) {
+  const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const now = new Date();
+  let viewYear = now.getFullYear();
+  let viewMonth = now.getMonth();
+  let selectedDate = null;
+
+  function formatPrettyDate(d) {
+    return `${MONTHS[d.getMonth()].slice(0, 3)} ${d.getDate()}, ${d.getFullYear()}`;
+  }
+
+  function renderCalendar() {
+    calTitle.textContent = `${MONTHS[viewMonth]} ${viewYear}`;
+    const firstDay = new Date(viewYear, viewMonth, 1);
+    const startOffset = (firstDay.getDay() + 6) % 7; // Monday-first
+    const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+    const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+
+    let html = '';
+    for (let i = 0; i < startOffset; i++) {
+      html += `<button type="button" class="bb-cal-day" disabled></button>`;
+    }
+    for (let day = 1; day <= daysInMonth; day++) {
+      const d = new Date(viewYear, viewMonth, day);
+      const isPast = d < todayStart;
+      const isToday = d.getTime() === todayStart.getTime();
+      const isSel = selectedDate && d.getTime() === selectedDate.getTime();
+      html += `<button type="button" class="bb-cal-day ${isToday ? 'is-today' : ''} ${isSel ? 'is-selected' : ''}" data-day="${day}" ${isPast ? 'disabled' : ''}>${day}</button>`;
+    }
+    calDays.innerHTML = html;
+    calDays.querySelectorAll('.bb-cal-day[data-day]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectedDate = new Date(viewYear, viewMonth, Number(btn.dataset.day));
+        dateDisplay.textContent = formatPrettyDate(selectedDate);
+        dateDisplay.classList.remove('bb-placeholder');
+        dateHidden.value = selectedDate.toISOString().slice(0, 10);
+        renderCalendar();
+        closeAllPopovers();
+      });
+    });
+  }
+
+  dateTrigger.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const willOpen = !calPop.classList.contains('is-open');
+    closeAllPopovers();
+    if (willOpen) {
+      renderCalendar();
+      calPop.classList.add('is-open');
+      dateTrigger.setAttribute('aria-expanded', 'true');
+    }
+  });
+  calPop.addEventListener('click', (e) => e.stopPropagation());
+  document.getElementById('bbCalPrev')?.addEventListener('click', () => {
+    viewMonth--; if (viewMonth < 0) { viewMonth = 11; viewYear--; } renderCalendar();
+  });
+  document.getElementById('bbCalNext')?.addEventListener('click', () => {
+    viewMonth++; if (viewMonth > 11) { viewMonth = 0; viewYear++; } renderCalendar();
+  });
+  document.getElementById('bbCalClear')?.addEventListener('click', () => {
+    selectedDate = null;
+    dateDisplay.textContent = 'Preferred Date';
+    dateDisplay.classList.add('bb-placeholder');
+    dateHidden.value = '';
+    renderCalendar();
+    closeAllPopovers();
+  });
+  document.getElementById('bbCalToday')?.addEventListener('click', () => {
+    selectedDate = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    viewYear = selectedDate.getFullYear();
+    viewMonth = selectedDate.getMonth();
+    dateDisplay.textContent = formatPrettyDate(selectedDate);
+    dateDisplay.classList.remove('bb-placeholder');
+    dateHidden.value = selectedDate.toISOString().slice(0, 10);
+    renderCalendar();
+    closeAllPopovers();
+  });
+}
+
+document.addEventListener('click', closeAllPopovers);
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeAllPopovers(); });
+
+// 9. Safe-Mock Private Events Inquiry Handler (Preview Only — No External Send)
 const eventsForm = document.getElementById('eventsQuickForm');
 const eventsStatus = document.getElementById('eventsFormStatus');
 if (eventsForm && eventsStatus) {
@@ -386,12 +481,16 @@ if (eventsForm && eventsStatus) {
     e.preventDefault();
     eventsStatus.textContent = 'Preview confirmed — in production this routes directly to hello@bbcafemiami.com.';
     eventsForm.reset();
+    if (dateDisplay) {
+      dateDisplay.textContent = 'Preferred Date';
+      dateDisplay.classList.add('bb-placeholder');
+    }
   });
 }
 const openEventsBtn = document.getElementById('openEventsModalBtn');
 if (openEventsBtn && eventsForm) {
   openEventsBtn.addEventListener('click', () => {
-    eventsForm.querySelector('input')?.focus();
+    eventsForm.querySelector('input[type="text"]')?.focus();
   });
 }
 

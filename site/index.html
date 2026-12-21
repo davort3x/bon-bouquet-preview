@@ -313,11 +313,11 @@
           </p>
 
           <div>
-            <div style="font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--ink-muted);margin-bottom:8px;">Try an Instant Foam Print</div>
+            <div style="font-size:11.5px;font-weight:500;text-transform:uppercase;letter-spacing:.16em;color:var(--ink-muted);margin-bottom:8px;">Try a Photorealistic Foam Print</div>
             <div class="latte-presets" role="group" aria-label="Sample Photo Latte prints">
-              <button type="button" class="chip-btn is-active" data-preset="bonjour">Bonjour Miami</button>
-              <button type="button" class="chip-btn" data-preset="rose">Parisian Rose</button>
-              <button type="button" class="chip-btn" data-preset="palm">Miami Palm</button>
+              <button type="button" class="chip-btn is-active" data-preset="portrait">Miami Portrait</button>
+              <button type="button" class="chip-btn" data-preset="frenchie">French Bulldog</button>
+              <button type="button" class="chip-btn" data-preset="crest">Bon Bouquet Crest</button>
               <button type="button" class="chip-btn" id="latteResetBtn">Clear Foam</button>
             </div>
           </div>
@@ -332,7 +332,7 @@
           </label>
 
           <div style="display:flex;align-items:center;gap:14px;">
-            <label for="latteZoom" style="font-size:13px;font-weight:600;color:var(--ink-soft);">Print Scale</label>
+            <label for="latteZoom" style="font-size:13px;font-weight:500;color:var(--ink-soft);">Print Scale</label>
             <input type="range" id="latteZoom" min="0.7" max="1.6" step="0.05" value="1" style="flex:1;accent-color:var(--terracotta);" />
           </div>
 
@@ -353,10 +353,10 @@
       <div class="container">
         <div class="section-head reveal">
           <div>
-            <p class="eyebrow">Real Menu · Verified Prices</p>
-            <h2 class="display-lg">Readable in one thumb,<br /><span class="italic-accent">not pinched on a PNG.</span></h2>
+            <p class="eyebrow">All-Day Brunch &amp; Espresso</p>
+            <h2 class="display-lg">From first espresso to<br /><span class="italic-accent">bottomless mimosas.</span></h2>
           </div>
-          <a href="./menu/index.html" class="btn btn-dark">Open Full Searchable Menu</a>
+          <a href="./menu/index.html" class="btn btn-dark">Open Full Menu</a>
         </div>
 
         <div class="menu-tabs" id="homeMenuTabs" role="tablist" aria-label="Menu Categories">
@@ -431,7 +431,6 @@
             <div style="display:flex;flex-wrap:wrap;gap:12px;">
               <a id="locReserveBtn" href="https://resy.com/cities/miami-fl/venues/bon-bouquet-cafe" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Reserve a Table</a>
               <a id="locMapsBtn" href="https://www.google.com/maps/search/?api=1&query=Bon+Bouquet+Cafe+3865+Indian+Creek+Dr+Miami+Beach+FL+33140" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Get Directions</a>
-              <a href="./locations/index.html" class="btn btn-outline">All Details</a>
             </div>
           </div>
         </div>
@@ -510,19 +509,57 @@
           </div>
         </div>
         <div class="reveal" style="background:var(--card);border:1px solid var(--border);border-radius:var(--r-lg);padding:28px;box-shadow:var(--shadow-sm);">
-          <p class="eyebrow" style="margin-bottom:10px;">Quick Concept Inquiry (Preview Only)</p>
+          <p class="eyebrow" style="margin-bottom:12px;">Quick Concept Inquiry (Preview Only)</p>
           <form id="eventsQuickForm" class="events-form">
             <div class="form-row-2">
               <input type="text" required placeholder="Your Name" aria-label="Your Name" />
-              <select aria-label="Preferred Location">
-                <option value="mid-beach">Mid Beach (Indian Creek)</option>
-                <option value="south-beach">South Beach (Upsun Hotel)</option>
-              </select>
+
+              <!-- Custom Styled Location Dropdown (Zero System Select) -->
+              <div class="bb-field" id="bbLocSelect">
+                <input type="hidden" name="location" id="bbLocValue" value="Mid Beach (Indian Creek)" />
+                <button type="button" class="bb-control-btn" id="bbLocTrigger" aria-haspopup="listbox" aria-expanded="false">
+                  <span id="bbLocDisplay">Mid Beach (Indian Creek)</span>
+                  <span class="bb-chevron" aria-hidden="true">▾</span>
+                </button>
+                <div class="bb-popover" id="bbLocMenu" role="listbox" aria-label="Preferred Location">
+                  <button type="button" class="bb-opt is-selected" role="option" aria-selected="true" data-val="Mid Beach (Indian Creek)">
+                    <span>Mid Beach (Indian Creek)</span><span class="bb-check">✓</span>
+                  </button>
+                  <button type="button" class="bb-opt" role="option" aria-selected="false" data-val="South Beach (Upsun Hotel)">
+                    <span>South Beach (Upsun Hotel)</span><span class="bb-check">✓</span>
+                  </button>
+                </div>
+              </div>
             </div>
+
             <div class="form-row-2">
               <input type="number" min="8" max="120" placeholder="Estimated Guests (8+)" aria-label="Estimated Guests" />
-              <input type="date" aria-label="Preferred Date" />
+
+              <!-- Custom Styled Mini Calendar Date Picker (Zero System Calendar) -->
+              <div class="bb-field" id="bbDateField">
+                <input type="hidden" name="date" id="bbDateValue" value="" />
+                <button type="button" class="bb-control-btn" id="bbDateTrigger" aria-haspopup="dialog" aria-expanded="false">
+                  <span id="bbDateDisplay" class="bb-placeholder">Preferred Date</span>
+                  <span class="bb-chevron" aria-hidden="true">◷</span>
+                </button>
+                <div class="bb-popover bb-cal-pop" id="bbCalPopover" role="dialog" aria-label="Choose Preferred Date">
+                  <div class="bb-cal-head">
+                    <button type="button" class="bb-cal-nav" id="bbCalPrev" aria-label="Previous month">&lsaquo;</button>
+                    <span class="bb-cal-title" id="bbCalTitle">December 2026</span>
+                    <button type="button" class="bb-cal-nav" id="bbCalNext" aria-label="Next month">&rsaquo;</button>
+                  </div>
+                  <div class="bb-cal-weekdays">
+                    <span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span>
+                  </div>
+                  <div class="bb-cal-days" id="bbCalDays"></div>
+                  <div class="bb-cal-foot">
+                    <button type="button" class="bb-cal-link" id="bbCalClear">Clear</button>
+                    <button type="button" class="bb-cal-link" id="bbCalToday">Today</button>
+                  </div>
+                </div>
+              </div>
             </div>
+
             <button type="submit" class="btn btn-primary" style="width:100%;">Preview Inquiry Submission</button>
             <p id="eventsFormStatus" style="margin:2px 0 0;font-size:12.5px;color:var(--olive);min-height:18px;"></p>
           </form>
@@ -594,7 +631,7 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <span>&copy; 2026 Bon Bouquet Café · Flagship Concept by TETT.digital</span>
+        <span>&copy; 2026 Bon Bouquet Café · Crafted by <a href="https://tett.digital/" target="_blank" rel="noopener noreferrer" class="tett-credit">TETT.digital</a></span>
         <span>Built with 100% authentic Bon Bouquet photography &amp; verified menu data.</span>
       </div>
     </div>

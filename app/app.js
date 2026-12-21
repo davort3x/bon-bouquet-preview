@@ -17,10 +17,10 @@ const state = {
 };
 
 const REWARDS = [
-  { id: 'r-espresso', title: 'Any Specialty Espresso', desc: 'Flat White, Cortado, or Cappuccino', cost: 250 },
-  { id: 'r-latte', title: 'Complimentary Photo Latte', desc: 'Includes $2 custom edible foam print', cost: 500 },
-  { id: 'r-crepe', title: 'Signature Sweet Crepe', desc: 'Strawberry & Nutella or Triple Berry', cost: 900 },
-  { id: 'r-deluxe', title: 'Crepe Deluxe for Two', desc: 'Our famous pistachio & Belgian chocolate crepe', cost: 1400 }
+  { id: 'r-print', title: 'Free Photo Latte Print or Oat Milk', desc: 'Fast 2nd-visit reward · $2 value', cost: 150 },
+  { id: 'r-espresso', title: 'Any Specialty Coffee or Matcha', desc: 'Rose Latte, Matcha, or Flat White', cost: 300 },
+  { id: 'r-crepe', title: 'Signature Sweet Crepe or French Toast', desc: 'Strawberry & Nutella Crepe or Classic Brioche', cost: 650 },
+  { id: 'r-deluxe', title: 'Crepe Deluxe for Two', desc: 'Our famous pistachio & Belgian chocolate crepe', cost: 1200 }
 ];
 
 // Helpers
@@ -367,12 +367,23 @@ $('bagBar').addEventListener('click', () => {
   });
 });
 
-// 7. In-App Photo Latte Studio (Local Canvas)
+// 7. In-App Photo Latte Studio (Local Photorealistic Canvas)
 const appCanvas = $('appLatteCanvas');
 const appCtx = appCanvas.getContext('2d');
 const cupImg = new Image();
 cupImg.src = '../assets/img/latte_cup_top.webp';
-let appLattePreset = 'bonjour';
+const appPresetImgs = {};
+Object.entries({
+  portrait: '../assets/img/latte_sample_portrait.webp',
+  frenchie: '../assets/img/latte_sample_frenchie.webp',
+  crest: '../assets/real/crest_espresso.webp'
+}).forEach(([k, src]) => {
+  const im = new Image();
+  im.onload = () => { if (appLattePreset === k) renderAppLatte(); };
+  im.src = src;
+  appPresetImgs[k] = im;
+});
+let appLattePreset = 'portrait';
 let appUserImg = null;
 let appObjUrl = null;
 
@@ -386,56 +397,35 @@ function renderAppLatte() {
   const cx = w * 0.495;
   const cy = h * 0.50;
   const r = w * 0.195;
+  const img = appUserImg || appPresetImgs[appLattePreset];
+  if (!img || !img.complete || img.naturalWidth === 0) return;
+
   appCtx.save();
   appCtx.beginPath();
   appCtx.arc(cx, cy, r, 0, Math.PI * 2);
   appCtx.clip();
 
-  if (appUserImg) {
-    const aspect = appUserImg.width / appUserImg.height;
-    let dw = r * 2, dh = dw / aspect;
-    if (dh < r * 2) { dh = r * 2; dw = dh * aspect; }
-    appCtx.filter = 'grayscale(100%) sepia(55%) contrast(112%)';
-    appCtx.globalAlpha = 0.74;
-    appCtx.globalCompositeOperation = 'multiply';
-    appCtx.drawImage(appUserImg, cx - dw / 2, cy - dh / 2, dw, dh);
-  } else {
+  const aspect = img.width / img.height;
+  let dw, dh;
+  if (!appUserImg && appLattePreset === 'crest') {
+    dh = r * 1.48; dw = dh * aspect;
+    appCtx.filter = 'sepia(80%) brightness(112%) contrast(95%)';
     appCtx.globalAlpha = 0.78;
-    appCtx.globalCompositeOperation = 'multiply';
-    appCtx.fillStyle = '#6E462C';
-    appCtx.strokeStyle = '#6E462C';
-    appCtx.textAlign = 'center';
-    appCtx.textBaseline = 'middle';
-    if (appLattePreset === 'bonjour') {
-      appCtx.font = `italic 500 ${Math.round(r * 0.36)}px "Cormorant Garamond", serif`;
-      appCtx.fillText('Bonjour', cx, cy - r * 0.14);
-      appCtx.font = `600 ${Math.round(r * 0.16)}px "Plus Jakarta Sans", sans-serif`;
-      appCtx.fillText('MIAMI BEACH', cx, cy + r * 0.18);
-    } else if (appLattePreset === 'rose') {
-      appCtx.lineWidth = 2.5;
-      for (let i = 0; i < 8; i++) {
-        const a = (i * Math.PI) / 4;
-        appCtx.beginPath();
-        appCtx.ellipse(cx + Math.cos(a) * r * 0.28, cy + Math.sin(a) * r * 0.28, r * 0.22, r * 0.12, a, 0, Math.PI * 2);
-        appCtx.stroke();
-      }
-    } else {
-      appCtx.lineWidth = 3.5;
-      appCtx.beginPath();
-      appCtx.moveTo(cx, cy + r * 0.5);
-      appCtx.quadraticCurveTo(cx - r * 0.08, cy, cx + r * 0.02, cy - r * 0.34);
-      appCtx.stroke();
-      [-2.4, -1.7, -1.0, -0.3, 0.4].forEach((ang) => {
-        appCtx.beginPath();
-        appCtx.moveTo(cx + r * 0.02, cy - r * 0.32);
-        appCtx.quadraticCurveTo(cx + Math.cos(ang) * r * 0.3, cy - r * 0.3 + Math.sin(ang) * r * 0.2, cx + Math.cos(ang) * r * 0.54, cy - r * 0.12 + Math.sin(ang) * r * 0.3);
-        appCtx.stroke();
-      });
-    }
+  } else {
+    dw = r * 2.04; dh = dw / aspect;
+    if (dh < r * 2.04) { dh = r * 2.04; dw = dh * aspect; }
+    appCtx.filter = 'grayscale(100%) sepia(62%) contrast(116%) brightness(98%)';
+    appCtx.globalAlpha = 0.76;
   }
+  appCtx.globalCompositeOperation = 'multiply';
+  appCtx.drawImage(img, cx - dw / 2, cy - dh / 2, dw, dh);
   appCtx.restore();
 }
 cupImg.onload = renderAppLatte;
+
+$('shareInviteBtn')?.addEventListener('click', () => {
+  showToast('Demo invite link copied — friend gets a free $2 Photo Print!');
+});
 
 document.querySelectorAll('.app-latte-preset').forEach((btn) => {
   btn.addEventListener('click', () => {

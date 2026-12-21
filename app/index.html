@@ -176,9 +176,9 @@
           </div>
 
           <div class="pill-row" style="justify-content:center;margin-bottom:8px;">
-            <button type="button" class="cat-pill is-active app-latte-preset" data-preset="bonjour">Bonjour</button>
-            <button type="button" class="cat-pill app-latte-preset" data-preset="rose">Rose</button>
-            <button type="button" class="cat-pill app-latte-preset" data-preset="palm">Miami Palm</button>
+            <button type="button" class="cat-pill is-active app-latte-preset" data-preset="portrait">Portrait</button>
+            <button type="button" class="cat-pill app-latte-preset" data-preset="frenchie">Frenchie</button>
+            <button type="button" class="cat-pill app-latte-preset" data-preset="crest">Crest</button>
           </div>
 
           <div style="display:flex;gap:8px;margin-bottom:12px;">
@@ -194,20 +194,57 @@
           </p>
         </section>
 
-        <!-- TAB 4: REWARDS & GIFT CARDS -->
+        <!-- TAB 4: REWARDS & BEHAVIORAL HABIT LOOPS -->
         <section class="view" id="view-rewards" aria-label="Rewards">
           <h2 class="view-title">Bouquet Rewards</h2>
-          <p class="view-sub">Available Demo Balance: <strong id="rewardsBalanceText">420 Petals</strong></p>
+          <p class="view-sub">Balance: <strong id="rewardsBalanceText">420 Petals</strong> · <span style="color:var(--terracotta);font-weight:600;">Gold Bouquet (7×/$1)</span></p>
+
+          <!-- Habit Loop: 3-Visit Morning Streak -->
+          <div class="reorder-card" style="flex-direction:column;align-items:stretch;gap:10px;margin-bottom:14px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <div>
+                <span class="offer-badge">Weekly Habit Streak</span>
+                <div style="font-weight:700;font-size:14px;margin-top:4px;">2 of 3 Morning Visits This Week</div>
+              </div>
+              <span style="font-weight:700;font-size:13px;color:var(--terracotta);">+100 Petals</span>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
+              <div style="background:var(--terracotta);color:#FFF;border-radius:10px;padding:7px;text-align:center;font-size:11.5px;font-weight:600;">✓ Visit 1</div>
+              <div style="background:var(--terracotta);color:#FFF;border-radius:10px;padding:7px;text-align:center;font-size:11.5px;font-weight:600;">✓ Visit 2</div>
+              <div style="background:var(--linen);color:var(--ink-muted);border:1px dashed var(--border-strong);border-radius:10px;padding:7px;text-align:center;font-size:11.5px;font-weight:600;">1 More → +100</div>
+            </div>
+          </div>
+
+          <!-- Status Tier Ladder (Blossom -> Gold Bouquet -> Maison VIP) -->
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:16px;font-size:11px;text-align:center;">
+            <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:8px 4px;">
+              <div style="font-weight:700;">Blossom</div><div style="color:var(--ink-muted);">5× / $1</div>
+            </div>
+            <div style="background:var(--ink);color:#FAF6F0;border-radius:12px;padding:8px 4px;">
+              <div style="font-weight:700;color:var(--gold);">★ Gold</div><div style="opacity:.8;">7× / $1</div>
+            </div>
+            <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:8px 4px;">
+              <div style="font-weight:700;">Maison VIP</div><div style="color:var(--ink-muted);">10× / $1</div>
+            </div>
+          </div>
 
           <div id="rewardsList"></div>
 
-          <div class="sec-row" style="margin-top:22px;">
-            <h2>Digital Gift Cards</h2>
+          <!-- Social Viral Loop: Gift a Free Photo Print -->
+          <div class="sec-row" style="margin-top:20px;">
+            <h2>Share the Ritual</h2>
+          </div>
+          <div class="reorder-card" style="justify-content:space-between;margin-bottom:10px;">
+            <div>
+              <div style="font-weight:700;font-size:14px;">Gift a Friend a Free Photo Print</div>
+              <div style="font-size:12px;color:var(--ink-muted);">They get a $2 foam print · You earn +100 Petals</div>
+            </div>
+            <button type="button" class="p-btn p-btn-primary p-btn-sm" id="shareInviteBtn">Share</button>
           </div>
           <div class="reorder-card" style="justify-content:space-between;">
             <div>
-              <div style="font-weight:700;font-size:14.5px;">Send a Bon Bouquet Gift Card</div>
-              <div style="font-size:12px;color:var(--ink-muted);">Choose Parisian artwork · $25 to $100 (Demo)</div>
+              <div style="font-weight:700;font-size:14px;">Send a Bon Bouquet Gift Card</div>
+              <div style="font-size:12px;color:var(--ink-muted);">Parisian artwork · $25 to $100 (Demo)</div>
             </div>
             <button type="button" class="p-btn p-btn-dark p-btn-sm" id="openGiftFromRewards">Design</button>
           </div>
