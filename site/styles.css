@@ -1185,7 +1185,7 @@ h1, h2, h3 {
 .tett-credit:hover { color: #FFFDF9; }
 
 /* ==========================================================================
-   NAMI-STYLE EDITORIAL LOGO REVEAL VEIL (Smooth Dissolve Into Hero)
+   NAMI-STYLE EDITORIAL LOGO REVEAL VEIL (Safari-Safe 60fps GPU Dissolve)
    ========================================================================== */
 .bb-intro-veil {
   position: fixed;
@@ -1196,31 +1196,47 @@ h1, h2, h3 {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 14px;
+  gap: 16px;
   cursor: pointer;
-  transition: opacity 0.85s var(--ease), visibility 0.85s var(--ease);
+  opacity: 1;
+  will-change: opacity;
+  transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .bb-intro-veil img {
-  height: clamp(86px, 14vw, 128px);
+  height: clamp(92px, 14vw, 134px);
   width: auto;
   opacity: 0;
-  transform: scale(0.94);
-  animation: veilLogoIn 0.75s var(--ease) 0.08s forwards;
+  transform: scale(0.95);
+  will-change: opacity, transform;
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .bb-intro-veil .veil-line {
-  width: 44px;
+  width: 52px;
   height: 1px;
   background: linear-gradient(90deg, transparent, var(--gold), transparent);
   opacity: 0;
-  animation: veilLogoIn 0.6s var(--ease) 0.22s forwards;
+  transform: scaleX(0.3);
+  transition: opacity 0.6s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.bb-intro-veil.is-ready img {
+  opacity: 1;
+  transform: scale(1);
+}
+.bb-intro-veil.is-ready .veil-line {
+  opacity: 1;
+  transform: scaleX(1);
 }
 .bb-intro-veil.is-dissolving {
   opacity: 0;
-  visibility: hidden;
   pointer-events: none;
 }
-@keyframes veilLogoIn {
-  to { opacity: 1; transform: scale(1); }
+.bb-intro-veil.is-dissolving img {
+  opacity: 0;
+  transform: scale(1.06);
+}
+.bb-intro-veil.is-dissolving .veil-line {
+  opacity: 0;
+  transform: scaleX(1.6);
 }
 
 /* ==========================================================================

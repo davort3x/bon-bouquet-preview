@@ -494,17 +494,29 @@ if (openEventsBtn && eventsForm) {
   });
 }
 
-// 10. NAMI-Style Editorial Logo Reveal Veil (Dissolves gracefully into Hero)
+// 10. NAMI-Style Editorial Logo Reveal Veil (Safari-Safe 60fps GPU Dissolve)
 const introVeil = document.getElementById('bbIntroVeil');
 if (introVeil) {
+  let dismissed = false;
   const dismissVeil = () => {
+    if (dismissed) return;
+    dismissed = true;
     introVeil.classList.add('is-dissolving');
-    setTimeout(() => introVeil.remove(), 900);
+    const cleanup = () => { if (introVeil.parentNode) introVeil.remove(); };
+    introVeil.addEventListener('transitionend', (e) => {
+      if (e.target === introVeil && e.propertyName === 'opacity') cleanup();
+    }, { once: true });
+    setTimeout(cleanup, 1250);
   };
   if (prefersReducedMotion) {
     introVeil.remove();
   } else {
-    setTimeout(dismissVeil, 920);
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        introVeil.classList.add('is-ready');
+      });
+    });
+    setTimeout(dismissVeil, 1050);
     introVeil.addEventListener('click', dismissVeil);
   }
 }
