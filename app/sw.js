@@ -1,9 +1,9 @@
-/* Bon Bouquet Premium App — Offline-Safe Read-Only Shell Service Worker */
-const CACHE_NAME = 'bon-bouquet-pwa-v2';
+/* Bon Bouquet Premium App — Offline-Safe Network-First Shell Service Worker */
+const CACHE_NAME = 'bon-bouquet-pwa-v4';
 const SHELL_ASSETS = [
   './index.html',
-  './app.css',
-  './app.js',
+  './app.css?v=4',
+  './app.js?v=4',
   './manifest.webmanifest',
   '../data/bon-bouquet-data.js',
   '../assets/real/logo_white.webp',
@@ -13,7 +13,7 @@ const SHELL_ASSETS = [
   '../assets/real/ig_blueberry_pancakes.webp',
   '../assets/real/ig_salmon_bagel.webp',
   '../assets/real/ig_nutella_french_toast_fork.webp',
-  '../assets/img/latte_cup_top.webp'
+  '../assets/img/latte_cup_top.webp?v=4'
 ];
 
 self.addEventListener('install', (event) => {
@@ -33,17 +33,14 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   event.respondWith(
-    caches.match(event.request).then((cached) => {
-      const networkFetch = fetch(event.request)
-        .then((res) => {
-          if (res && res.status === 200 && res.type === 'basic') {
-            const copy = res.clone();
-            caches.open(CACHE_NAME).then((c) => c.put(event.request, copy));
-          }
-          return res;
-        })
-        .catch(() => cached);
-      return cached || networkFetch;
-    })
+    fetch(event.request)
+      .then((res) => {
+        if (res && res.status === 200 && res.type === 'basic') {
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then((c) => c.put(event.request, copy));
+        }
+        return res;
+      })
+      .catch(() => caches.match(event.request))
   );
 });
