@@ -62,6 +62,17 @@
   </script>
 </head>
 <body class="is-intro-active">
+  <script>
+    (function () {
+      var forceIntro = /[?&]intro=1(?:&|$)/.test(location.search);
+      try {
+        if (!forceIntro && sessionStorage.getItem('bb_intro_seen') === '1') {
+          document.body.classList.remove('is-intro-active');
+          document.documentElement.classList.add('skip-bb-intro');
+        }
+      } catch (e) {}
+    })();
+  </script>
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
   <!-- Botanical Growing-Logo Preloader (83 KB Full HD, Zero TBT) -->
@@ -463,22 +474,24 @@
           </p>
         </div>
         <div class="proof-grid">
-          <div class="proof-card reveal">
+          <a class="proof-card reveal" href="https://www.google.com/maps/search/?api=1&query=Bon+Bouquet+Cafe+3865+Indian+Creek+Dr+Miami+Beach+FL+33140" target="_blank" rel="noopener noreferrer" aria-label="Read 9,661 Google reviews for Bon Bouquet Mid Beach">
             <p class="eyebrow">Mid Beach · 3865 Indian Creek Dr</p>
             <div style="display:flex;align-items:baseline;gap:14px;margin:10px 0;">
               <span class="proof-score">4.9</span>
               <span style="color:var(--gold);font-size:20px;" aria-label="4.9 out of 5 stars">★★★★★</span>
             </div>
             <p style="margin:0;color:var(--ink-soft);"><strong>9,661 Google reviews</strong> · Original Faena District café · Resy &amp; OpenTable partner.</p>
-          </div>
-          <div class="proof-card reveal">
+            <span class="proof-link-cue">Read on Google Maps &rarr;</span>
+          </a>
+          <a class="proof-card reveal" href="https://www.google.com/maps/search/?api=1&query=Bon+Bouquet+Cafe+803+5th+St+Miami+Beach+FL+33139" target="_blank" rel="noopener noreferrer" aria-label="Read 2,225 Google reviews for Bon Bouquet South Beach">
             <p class="eyebrow">South Beach · 803 5th St (Upsun Hotel)</p>
             <div style="display:flex;align-items:baseline;gap:14px;margin:10px 0;">
               <span class="proof-score">4.9</span>
               <span style="color:var(--gold);font-size:20px;" aria-label="4.9 out of 5 stars">★★★★★</span>
             </div>
             <p style="margin:0;color:var(--ink-soft);"><strong>2,225 Google reviews</strong> · Bright South Beach café inside Upsun Hotel, 8 minutes from the sand.</p>
-          </div>
+            <span class="proof-link-cue">Read on Google Maps &rarr;</span>
+          </a>
         </div>
       </div>
     </section>

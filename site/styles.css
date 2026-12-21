@@ -851,7 +851,23 @@ h1, h2, h3 {
   display: flex;
   flex-direction: column;
   height: 100%;
+  transition: transform 0.35s var(--ease), border-color 0.3s, box-shadow 0.35s var(--ease);
 }
+a.proof-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--terracotta);
+  box-shadow: var(--shadow-md);
+}
+.proof-link-cue {
+  margin-top: auto;
+  padding-top: 16px;
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--terracotta);
+}
+.skip-bb-intro .bb-intro-veil { display: none !important; }
 .proof-score {
   font-family: var(--font-display);
   font-size: 52px;

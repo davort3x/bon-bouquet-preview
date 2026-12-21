@@ -512,13 +512,18 @@ if (openEventsBtn && eventsForm) {
   });
 }
 
-// 10. Botanical Growing-Logo Preloader + Smooth Website Materialization
+// 10. Botanical Growing-Logo Preloader + Smooth Website Materialization (Once per session, ?intro=1 to replay)
 const introVeil = document.getElementById('bbIntroVeil');
 const veilVideo = document.getElementById('bbVeilVideo');
 
 if (introVeil && veilVideo) {
   let dissolving = false;
   let finished = false;
+  const forceIntro = new URLSearchParams(window.location.search).get('intro') === '1';
+  let alreadySeen = false;
+  try {
+    alreadySeen = !forceIntro && sessionStorage.getItem('bb_intro_seen') === '1';
+  } catch {}
 
   const finishCleanup = () => {
     if (finished) return;
@@ -535,9 +540,10 @@ if (introVeil && veilVideo) {
     setTimeout(finishCleanup, 1750);
   };
 
-  if (prefersReducedMotion || isSaveData) {
+  if (alreadySeen || prefersReducedMotion || isSaveData) {
     finishCleanup();
   } else {
+    try { sessionStorage.setItem('bb_intro_seen', '1'); } catch {}
     veilVideo.playbackRate = 1.35;
     veilVideo.addEventListener('ended', triggerDissolve, { once: true });
     veilVideo.addEventListener('timeupdate', () => {
@@ -549,7 +555,6 @@ if (introVeil && veilVideo) {
     const playPromise = veilVideo.play();
     if (playPromise && typeof playPromise.catch === 'function') {
       playPromise.catch(() => {
-        // Fallback if strict autoplay policy blocks video
         setTimeout(triggerDissolve, 600);
       });
     }
