@@ -494,7 +494,7 @@ if (openEventsBtn && eventsForm) {
   });
 }
 
-// 10. NAMI-Style Editorial Logo Reveal Veil (Safari-Safe 60fps GPU Dissolve)
+// 10. NAMI-Style Monumental Logo Reveal Veil (Safari-Safe 60fps Silk Dissolve)
 const introVeil = document.getElementById('bbIntroVeil');
 if (introVeil) {
   let dismissed = false;
@@ -506,7 +506,7 @@ if (introVeil) {
     introVeil.addEventListener('transitionend', (e) => {
       if (e.target === introVeil && e.propertyName === 'opacity') cleanup();
     }, { once: true });
-    setTimeout(cleanup, 1250);
+    setTimeout(cleanup, 1600);
   };
   if (prefersReducedMotion) {
     introVeil.remove();
@@ -516,7 +516,7 @@ if (introVeil) {
         introVeil.classList.add('is-ready');
       });
     });
-    setTimeout(dismissVeil, 1050);
+    setTimeout(dismissVeil, 1150);
     introVeil.addEventListener('click', dismissVeil);
   }
 }
