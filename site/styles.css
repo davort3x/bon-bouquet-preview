@@ -1184,6 +1184,198 @@ h1, h2, h3 {
 }
 .tett-credit:hover { color: #FFFDF9; }
 
+/* ==========================================================================
+   NAMI-STYLE EDITORIAL LOGO REVEAL VEIL (Smooth Dissolve Into Hero)
+   ========================================================================== */
+.bb-intro-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background: radial-gradient(circle at 50% 45%, #271A13 0%, #140E0B 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  cursor: pointer;
+  transition: opacity 0.85s var(--ease), visibility 0.85s var(--ease);
+}
+.bb-intro-veil img {
+  height: clamp(86px, 14vw, 128px);
+  width: auto;
+  opacity: 0;
+  transform: scale(0.94);
+  animation: veilLogoIn 0.75s var(--ease) 0.08s forwards;
+}
+.bb-intro-veil .veil-line {
+  width: 44px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  opacity: 0;
+  animation: veilLogoIn 0.6s var(--ease) 0.22s forwards;
+}
+.bb-intro-veil.is-dissolving {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+@keyframes veilLogoIn {
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* ==========================================================================
+   IN-SITE LUXURY RESERVATION MODAL + ANIMATED CONFIRMATION
+   ========================================================================== */
+.bb-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 250;
+  background: rgba(18, 12, 9, 0.72);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s var(--ease), visibility 0.3s var(--ease);
+}
+.bb-modal-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+.bb-modal {
+  width: 100%;
+  max-width: 540px;
+  max-height: 92dvh;
+  overflow-y: auto;
+  background: var(--ivory);
+  color: var(--ink);
+  border: 1px solid rgba(200, 161, 94, 0.36);
+  border-radius: 24px;
+  padding: clamp(22px, 4vw, 34px);
+  box-shadow: 0 32px 80px rgba(10, 6, 4, 0.45);
+  transform: translateY(18px) scale(0.98);
+  transition: transform 0.38s var(--ease);
+  position: relative;
+}
+.bb-modal-backdrop.is-open .bb-modal {
+  transform: translateY(0) scale(1);
+}
+.bb-modal-close {
+  position: absolute;
+  top: 18px; right: 18px;
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  background: var(--card);
+  color: var(--ink);
+  font-size: 16px;
+  cursor: pointer;
+  display: grid; place-items: center;
+}
+.bb-modal-close:hover { border-color: var(--terracotta); color: var(--terracotta); }
+
+.res-seg {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.res-seg-btn {
+  padding: 11px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border-strong);
+  background: var(--card);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.2s;
+}
+.res-seg-btn.is-active {
+  background: var(--espresso);
+  color: var(--ivory);
+  border-color: var(--espresso);
+}
+
+.res-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.res-pill {
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--card);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.res-pill:hover { border-color: var(--terracotta); }
+.res-pill.is-active {
+  background: var(--terracotta);
+  border-color: var(--terracotta);
+  color: #FFFDF9;
+}
+
+.res-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin: 0 0 7px;
+}
+
+/* Confirmation Animation */
+.res-confirm-view {
+  text-align: center;
+  padding: 10px 4px 4px;
+  animation: viewPop 0.45s var(--ease);
+}
+@keyframes viewPop {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+.res-check-ring {
+  width: 78px; height: 78px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  background: var(--espresso);
+  border: 1px solid rgba(200, 161, 94, 0.55);
+  outline: 1px solid rgba(200, 161, 94, 0.22);
+  outline-offset: 5px;
+  display: grid; place-items: center;
+  box-shadow: 0 14px 32px rgba(27, 19, 15, 0.22);
+}
+.res-check-path {
+  stroke-dasharray: 48;
+  stroke-dashoffset: 48;
+  animation: drawCheck 0.65s var(--ease) 0.18s forwards;
+}
+@keyframes drawCheck {
+  to { stroke-dashoffset: 0; }
+}
+.res-pass-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px 18px;
+  margin: 18px 0;
+  text-align: left;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.res-pass-card strong { display: block; font-size: 14px; color: var(--ink); }
+.res-pass-card span { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-muted); }
+
 @media (max-width: 760px) {
   .form-row-2 { grid-template-columns: 1fr; }
   .bb-cal-pop { left: 0; right: 0; min-width: 0; }
@@ -1191,6 +1383,7 @@ h1, h2, h3 {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .bb-intro-veil { display: none; }
   .hero-bg img { animation: none; transform: none; }
   .reveal { opacity: 1; transform: none; transition: none; }
   .story-layer, .spread-card, .btn { transition: none; }

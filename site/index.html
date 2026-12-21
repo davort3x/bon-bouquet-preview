@@ -64,6 +64,12 @@
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
+  <!-- NAMI-Style Editorial Logo Reveal Veil (Smoothly dissolves into Hero) -->
+  <div class="bb-intro-veil" id="bbIntroVeil" aria-hidden="true">
+    <img src="../assets/real/logo_white.webp" alt="Bon Bouquet Miami" width="160" height="108" />
+    <span class="veil-line"></span>
+  </div>
+
   <!-- Floating Editorial Header with Large Crisp Crest + Wordmark Lockup -->
   <header class="site-header is-over-hero" id="siteHeader">
     <div class="container header-inner">
@@ -85,7 +91,7 @@
       </nav>
 
       <div class="header-actions">
-        <a href="#locations" class="btn btn-primary btn-sm">Reserve</a>
+        <button type="button" class="btn btn-primary btn-sm" data-open-reserve>Reserve</button>
         <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="siteNav">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/>
@@ -114,7 +120,7 @@
             French-inspired brunch, Belgian chocolate crêpes, and personalized Photo Lattes — rooted in over two decades of Turkish family bakery craft.
           </p>
           <div class="hero-actions">
-            <a href="#locations" class="btn btn-primary">Reserve a Table</a>
+            <button type="button" class="btn btn-primary" data-open-reserve>Reserve a Table</button>
             <a href="./menu/index.html" class="btn btn-glass">Explore Full Menu</a>
           </div>
         </div>
@@ -341,7 +347,7 @@
           </p>
 
           <div style="display:flex;flex-wrap:wrap;gap:12px;">
-            <a href="#locations" class="btn btn-primary">Reserve a Table</a>
+            <button type="button" class="btn btn-primary" data-open-reserve>Reserve a Table</button>
             <a href="../app/index.html#latte" class="btn btn-outline">Open in Premium App &rarr;</a>
           </div>
         </div>
@@ -640,9 +646,99 @@
   <!-- Mobile Sticky Conversion Bar -->
   <nav class="mobile-bar" aria-label="Quick Actions">
     <a href="./menu/index.html">Menu</a>
-    <a href="#locations" class="bar-primary">Reserve</a>
+    <a href="#reserve" class="bar-primary" data-open-reserve>Reserve</a>
     <a href="https://www.google.com/maps/search/?api=1&query=Bon+Bouquet+Cafe+Miami+Beach" target="_blank" rel="noopener noreferrer">Directions</a>
   </nav>
+
+  <!-- In-Site Luxury Reservation Modal (Zero Redirects + Animated Confirmation) -->
+  <div class="bb-modal-backdrop" id="reserveModal" aria-hidden="true">
+    <div class="bb-modal" role="dialog" aria-modal="true" aria-labelledby="resModalTitle">
+      <button type="button" class="bb-modal-close" id="resModalClose" aria-label="Close reservation dialog">&times;</button>
+
+      <!-- Step 1: Booking Form -->
+      <div id="resFormStep">
+        <p class="eyebrow" style="margin-bottom:6px;">Instant Table Request · Stay on Site</p>
+        <h2 class="display-md" id="resModalTitle" style="margin-bottom:16px;">Reserve Your Table</h2>
+
+        <form id="bbReserveForm" class="events-form">
+          <div>
+            <span class="res-label">1. Select Café</span>
+            <div class="res-seg" role="group" aria-label="Choose Café Location">
+              <button type="button" class="res-seg-btn is-active" data-res-loc="mid-beach">Mid Beach · Indian Creek</button>
+              <button type="button" class="res-seg-btn" data-res-loc="south-beach">South Beach · Upsun</button>
+            </div>
+          </div>
+
+          <div>
+            <span class="res-label">2. Party Size</span>
+            <div class="res-pills" role="group" aria-label="Party Size">
+              <button type="button" class="res-pill is-active" data-res-guests="2 Guests">2 Guests</button>
+              <button type="button" class="res-pill" data-res-guests="4 Guests">4 Guests</button>
+              <button type="button" class="res-pill" data-res-guests="6 Guests">6 Guests</button>
+              <button type="button" class="res-pill" data-res-guests="8+ Group">8+ Group</button>
+            </div>
+          </div>
+
+          <div>
+            <span class="res-label">3. Brunch Time (Daily 7 AM – 5 PM)</span>
+            <div class="res-pills" role="group" aria-label="Time Slot">
+              <button type="button" class="res-pill" data-res-time="8:30 AM">8:30 AM</button>
+              <button type="button" class="res-pill is-active" data-res-time="10:00 AM">10:00 AM</button>
+              <button type="button" class="res-pill" data-res-time="11:30 AM">11:30 AM</button>
+              <button type="button" class="res-pill" data-res-time="1:00 PM">1:00 PM</button>
+              <button type="button" class="res-pill" data-res-time="2:30 PM">2:30 PM</button>
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div>
+              <label class="res-label" for="resGuestName">4. Your Name</label>
+              <input type="text" id="resGuestName" required placeholder="Camille Laurent" />
+            </div>
+            <div>
+              <label class="res-label" for="resGuestPhone">Mobile (SMS Confirm)</label>
+              <input type="tel" id="resGuestPhone" required placeholder="(305) 555-0194" />
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width:100%;margin-top:6px;">Confirm Reservation (Demo)</button>
+          <p style="margin:2px 0 0;font-size:12px;color:var(--ink-muted);text-align:center;">
+            Concept preview — no live table is booked. <a id="resExternalFallback" href="https://resy.com/cities/miami-fl/venues/bon-bouquet-cafe" target="_blank" rel="noopener noreferrer" style="color:var(--terracotta);text-decoration:underline;">Book live on Resy / OpenTable &rarr;</a>
+          </p>
+        </form>
+      </div>
+
+      <!-- Step 2: Animated Confirmation Pass -->
+      <div id="resConfirmStep" class="res-confirm-view" hidden>
+        <div class="res-check-ring" aria-hidden="true">
+          <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
+            <path class="res-check-path" d="M8 18.5L15 25.5L28 11.5" stroke="#C8A15E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <p class="eyebrow" style="margin-bottom:4px;">Table Confirmed · Demo Preview</p>
+        <h2 class="display-md">We're ready for you, <span id="confName">Guest</span>.</h2>
+        <p style="font-size:14px;color:var(--ink-soft);margin:8px 0 0;">
+          Your reservation pass has been prepared right here on Bon Bouquet — zero external redirects.
+        </p>
+
+        <div class="res-pass-card">
+          <div><span>Confirmation</span><strong id="confCode">#BB-2026</strong></div>
+          <div><span>Location</span><strong id="confLoc">Mid Beach</strong></div>
+          <div><span>Party &amp; Time</span><strong id="confSlot">2 Guests · 10:00 AM</strong></div>
+          <div><span>Address</span><strong id="confAddr">3865 Indian Creek Dr</strong></div>
+        </div>
+
+        <p style="font-size:12px;color:var(--ink-muted);margin:0 0 18px;">
+          In production, this confirmation syncs directly to the Bon Bouquet host stand (Resy / OpenTable widget or Toast Tables API) with instant SMS confirmation.
+        </p>
+
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+          <button type="button" class="btn btn-dark btn-sm" id="resDoneBtn">Done</button>
+          <button type="button" class="btn btn-outline btn-sm" id="resAnotherBtn">Modify Time</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <script type="module" src="./main.js"></script>
 </body>

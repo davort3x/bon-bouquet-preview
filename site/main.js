@@ -494,3 +494,130 @@ if (openEventsBtn && eventsForm) {
   });
 }
 
+// 10. NAMI-Style Editorial Logo Reveal Veil (Dissolves gracefully into Hero)
+const introVeil = document.getElementById('bbIntroVeil');
+if (introVeil) {
+  const dismissVeil = () => {
+    introVeil.classList.add('is-dissolving');
+    setTimeout(() => introVeil.remove(), 900);
+  };
+  if (prefersReducedMotion) {
+    introVeil.remove();
+  } else {
+    setTimeout(dismissVeil, 920);
+    introVeil.addEventListener('click', dismissVeil);
+  }
+}
+
+// 11. In-Site Luxury Reservation Modal + Animated Confirmation Pass
+const reserveModal = document.getElementById('reserveModal');
+const resFormStep = document.getElementById('resFormStep');
+const resConfirmStep = document.getElementById('resConfirmStep');
+const resForm = document.getElementById('bbReserveForm');
+const resExternalFallback = document.getElementById('resExternalFallback');
+
+const resState = {
+  locId: 'mid-beach',
+  guests: '2 Guests',
+  time: '10:00 AM'
+};
+
+function syncReserveModalLoc(locId) {
+  resState.locId = locId;
+  const loc = LOCATIONS.find((l) => l.id === locId) || LOCATIONS[0];
+  document.querySelectorAll('[data-res-loc]').forEach((b) => {
+    b.classList.toggle('is-active', b.dataset.resLoc === loc.id);
+  });
+  if (resExternalFallback) {
+    resExternalFallback.href = loc.bookingUrl;
+    resExternalFallback.textContent = `Book live on ${loc.bookingProvider} →`;
+  }
+}
+
+function openReserveModal(preferredLoc) {
+  if (!reserveModal) return;
+  if (preferredLoc) syncReserveModalLoc(preferredLoc);
+  resFormStep.hidden = false;
+  resConfirmStep.hidden = true;
+  reserveModal.classList.add('is-open');
+  reserveModal.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeReserveModal() {
+  if (!reserveModal) return;
+  reserveModal.classList.remove('is-open');
+  reserveModal.setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
+}
+
+document.querySelectorAll('[data-open-reserve]').forEach((btn) => {
+  btn.addEventListener('click', (e) => {
+    e.preventDefault();
+    const activeLocBtn = document.querySelector('.loc-btn.is-active');
+    openReserveModal(activeLocBtn?.dataset.loc || 'mid-beach');
+  });
+});
+
+// Also intercept the main Locations "Reserve a Table" button so guests stay on-site
+const locReserveBtn = document.getElementById('locReserveBtn');
+if (locReserveBtn) {
+  locReserveBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    const activeLocBtn = document.querySelector('.loc-btn.is-active');
+    openReserveModal(activeLocBtn?.dataset.loc || 'mid-beach');
+  });
+}
+
+document.querySelectorAll('[data-res-loc]').forEach((b) => {
+  b.addEventListener('click', () => syncReserveModalLoc(b.dataset.resLoc));
+});
+document.querySelectorAll('[data-res-guests]').forEach((b) => {
+  b.addEventListener('click', () => {
+    resState.guests = b.dataset.resGuests;
+    document.querySelectorAll('[data-res-guests]').forEach((x) => x.classList.toggle('is-active', x === b));
+  });
+});
+document.querySelectorAll('[data-res-time]').forEach((b) => {
+  b.addEventListener('click', () => {
+    resState.time = b.dataset.resTime;
+    document.querySelectorAll('[data-res-time]').forEach((x) => x.classList.toggle('is-active', x === b));
+  });
+});
+
+document.getElementById('resModalClose')?.addEventListener('click', closeReserveModal);
+document.getElementById('resDoneBtn')?.addEventListener('click', closeReserveModal);
+document.getElementById('resAnotherBtn')?.addEventListener('click', () => {
+  resConfirmStep.hidden = true;
+  resFormStep.hidden = false;
+});
+reserveModal?.addEventListener('click', (e) => {
+  if (e.target === reserveModal) closeReserveModal();
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && reserveModal?.classList.contains('is-open')) closeReserveModal();
+});
+
+if (resForm) {
+  resForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const loc = LOCATIONS.find((l) => l.id === resState.locId) || LOCATIONS[0];
+    const guestName = (document.getElementById('resGuestName')?.value || 'Guest').trim().split(' ')[0];
+    document.getElementById('confName').textContent = guestName;
+    document.getElementById('confCode').textContent = `#BB-${Math.floor(1000 + Math.random() * 8999)}`;
+    document.getElementById('confLoc').textContent = loc.shortName;
+    document.getElementById('confSlot').textContent = `${resState.guests} · ${resState.time}`;
+    document.getElementById('confAddr').textContent = loc.street;
+
+    // Retrigger SVG checkmark draw animation cleanly
+    const checkPath = resConfirmStep.querySelector('.res-check-path');
+    if (checkPath) {
+      checkPath.style.animation = 'none';
+      checkPath.getBoundingClientRect();
+      checkPath.style.animation = '';
+    }
+    resFormStep.hidden = true;
+    resConfirmStep.hidden = false;
+  });
+}
+
