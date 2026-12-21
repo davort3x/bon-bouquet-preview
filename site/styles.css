@@ -746,7 +746,6 @@ h1, h2, h3 {
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   border: 1px solid rgba(48, 30, 23, 0.12);
-  border-left: 3px solid var(--olive);
   padding: 11px 16px;
   border-radius: var(--r-md);
   margin: 0;
