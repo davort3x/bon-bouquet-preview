@@ -371,7 +371,7 @@ $('bagBar').addEventListener('click', () => {
 const appCanvas = $('appLatteCanvas');
 const appCtx = appCanvas.getContext('2d');
 const cupImg = new Image();
-cupImg.src = '../assets/img/latte_cup_top.webp?v=4';
+cupImg.src = '../assets/img/latte_cup_app.webp?v=5';
 const appPresetImgs = {};
 Object.entries({
   portrait: '../assets/img/latte_sample_portrait.webp',
@@ -394,9 +394,9 @@ function renderAppLatte() {
   if (cupImg.complete && cupImg.naturalWidth > 0) {
     appCtx.drawImage(cupImg, 0, 0, w, h);
   }
-  const cx = w * 0.615;
-  const cy = h * 0.443;
-  const r = w * 0.116;
+  const cx = w * 0.50;
+  const cy = h * 0.50;
+  const r = w * 0.206;
   const img = appUserImg || appPresetImgs[appLattePreset];
   if (!img || !img.complete || img.naturalWidth === 0) return;
 
