@@ -512,147 +512,51 @@ if (openEventsBtn && eventsForm) {
   });
 }
 
-// 10. Monumental Logo Particle Dissipation + Slow Website Materialization (60fps Canvas)
+// 10. Botanical Growing-Logo Preloader + Smooth Website Materialization
 const introVeil = document.getElementById('bbIntroVeil');
-const veilLogo = document.getElementById('bbVeilLogo');
-const veilCanvas = document.getElementById('bbVeilCanvas');
+const veilVideo = document.getElementById('bbVeilVideo');
 
-if (introVeil && veilLogo && veilCanvas) {
+if (introVeil && veilVideo) {
+  let dissolving = false;
   let finished = false;
-  let rafId = null;
 
   const finishCleanup = () => {
     if (finished) return;
     finished = true;
-    if (rafId) cancelAnimationFrame(rafId);
     document.body.classList.remove('is-intro-active', 'is-intro-revealing');
     if (introVeil.parentNode) introVeil.remove();
   };
 
-  if (prefersReducedMotion) {
+  const triggerDissolve = () => {
+    if (dissolving || finished) return;
+    dissolving = true;
+    document.body.classList.add('is-intro-revealing');
+    introVeil.classList.add('is-dissolving');
+    setTimeout(finishCleanup, 1750);
+  };
+
+  if (prefersReducedMotion || isSaveData) {
     finishCleanup();
   } else {
-    const startDissipation = () => {
-      if (finished || introVeil.classList.contains('is-dissipating')) return;
-      const rect = veilLogo.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const vw = window.innerWidth;
-      const vh = window.innerHeight;
-      veilCanvas.width = Math.round(vw * dpr);
-      veilCanvas.height = Math.round(vh * dpr);
-      const vctx = veilCanvas.getContext('2d');
-      vctx.scale(dpr, dpr);
-
-      // Sample actual Bon Bouquet logo pixels into fine luminous particles
-      const particles = [];
-      if (veilLogo.complete && veilLogo.naturalWidth > 0 && rect.width > 20) {
-        const sampleW = Math.min(240, Math.round(rect.width * 0.65));
-        const sampleH = Math.max(1, Math.round(sampleW * (rect.height / rect.width)));
-        const off = document.createElement('canvas');
-        off.width = sampleW;
-        off.height = sampleH;
-        const octx = off.getContext('2d');
-        octx.drawImage(veilLogo, 0, 0, sampleW, sampleH);
-        const imgData = octx.getImageData(0, 0, sampleW, sampleH).data;
-
-        const step = vw < 600 ? 3 : 2;
-        const scaleX = rect.width / sampleW;
-        const scaleY = rect.height / sampleH;
-
-        for (let y = 0; y < sampleH; y += step) {
-          for (let x = 0; x < sampleW; x += step) {
-            const alpha = imgData[(y * sampleW + x) * 4 + 3];
-            if (alpha > 85) {
-              const px = rect.left + x * scaleX;
-              const py = rect.top + y * scaleY;
-              // Wave delay: sweeps gracefully from left/bottom to right/top
-              const nx = x / sampleW;
-              const ny = 1 - (y / sampleH);
-              const delay = (nx * 0.55 + ny * 0.35 + Math.random() * 0.25) * 900;
-              const isGold = Math.random() < 0.28;
-              particles.push({
-                x: px,
-                y: py,
-                vx: 0.35 + Math.random() * 1.15,
-                vy: -(0.35 + Math.random() * 1.35),
-                swirl: (Math.random() - 0.5) * 0.04,
-                size: (1.1 + Math.random() * 1.6),
-                delay,
-                life: 1450 + Math.random() * 950,
-                color: isGold ? '208, 168, 102' : '250, 246, 240',
-                baseAlpha: Math.min(1, alpha / 255)
-              });
-            }
-          }
-        }
+    veilVideo.playbackRate = 1.35;
+    veilVideo.addEventListener('ended', triggerDissolve, { once: true });
+    veilVideo.addEventListener('timeupdate', () => {
+      if (veilVideo.duration && veilVideo.currentTime >= veilVideo.duration - 0.18) {
+        triggerDissolve();
       }
+    });
 
-      // Trigger synchronized dissipation & slow background website materialization
-      introVeil.classList.add('is-dissipating');
-      document.body.classList.add('is-intro-revealing');
-      setTimeout(() => introVeil.classList.add('is-dissolving'), 260);
-
-      const startTime = performance.now();
-      const totalDuration = 2750;
-
-      const tick = (now) => {
-        if (finished) return;
-        const elapsed = now - startTime;
-        vctx.clearRect(0, 0, vw, vh);
-
-        let alive = 0;
-        for (let i = 0; i < particles.length; i++) {
-          const p = particles[i];
-          if (elapsed < p.delay) {
-            // Hold particle crisp in logo shape before wave reaches it
-            const preFade = Math.max(0, 1 - elapsed / 650);
-            vctx.fillStyle = `rgba(${p.color}, ${p.baseAlpha * (0.85 + preFade * 0.15)})`;
-            vctx.fillRect(p.x, p.y, p.size, p.size);
-            alive++;
-            continue;
-          }
-          const age = elapsed - p.delay;
-          const t = age / p.life;
-          if (t >= 1) continue;
-          alive++;
-
-          // Gentle upward/rightward warm steam drift
-          p.x += p.vx + Math.sin(age * 0.004 + i) * 0.45;
-          p.y += p.vy;
-          p.vx += p.swirl;
-          p.vy -= 0.006;
-
-          const easeAlpha = p.baseAlpha * Math.pow(1 - t, 1.55);
-          const radius = p.size * (1 + t * 0.6);
-          vctx.fillStyle = `rgba(${p.color}, ${easeAlpha.toFixed(3)})`;
-          vctx.beginPath();
-          vctx.arc(p.x, p.y, radius * 0.65, 0, Math.PI * 2);
-          vctx.fill();
-        }
-
-        if (elapsed < totalDuration && alive > 0) {
-          rafId = requestAnimationFrame(tick);
-        } else {
-          finishCleanup();
-        }
-      };
-
-      rafId = requestAnimationFrame(tick);
-    };
-
-    const begin = () => {
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          introVeil.classList.add('is-ready');
-        });
+    const playPromise = veilVideo.play();
+    if (playPromise && typeof playPromise.catch === 'function') {
+      playPromise.catch(() => {
+        // Fallback if strict autoplay policy blocks video
+        setTimeout(triggerDissolve, 600);
       });
-      setTimeout(startDissipation, 1050);
-    };
+    }
 
-    if (veilLogo.complete) begin();
-    else veilLogo.addEventListener('load', begin, { once: true });
-
-    introVeil.addEventListener('click', finishCleanup);
+    // Safety fallback so visitor is never held longer than 5.2s
+    setTimeout(triggerDissolve, 5200);
+    introVeil.addEventListener('click', triggerDissolve);
   }
 } else {
   document.body.classList.remove('is-intro-active');
