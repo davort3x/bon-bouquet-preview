@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Beyond the website — private preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#F6F1E9;--esp:#2B1B14;--leather:#593424;--terra:#B5603E;--gold:#B8935A;--mut:#6B574B;--card:#FBF8F2;--line:#E3D8C8}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--cream);color:var(--esp);font:400 17px/1.55 "Jost",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.1;margin:0 0 .5em}
+h1{font-size:clamp(2.4rem,7vw,5rem)}h2{font-size:clamp(1.9rem,4.6vw,3.2rem)}h3{font-size:1.35rem}
+a{color:inherit}
+.scene{min-height:100vh;min-height:100svh;padding:88px max(20px,5vw) 64px;display:flex;flex-direction:column;justify-content:center;position:relative}
+.wrap{width:100%;max-width:1120px;margin:0 auto}
+.eyebrow{font:500 .75rem/1 "Jost",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--terra);margin-bottom:18px}
+.lead{font-size:clamp(1.05rem,2vw,1.3rem);color:var(--mut);max-width:60ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 28px;border-radius:999px;background:var(--leather);color:var(--cream);text-decoration:none;font-weight:500;letter-spacing:.04em;border:0;cursor:pointer;font-size:1rem;font-family:inherit}
+.btn:hover{background:var(--esp)}
+.btn.ghost{background:transparent;color:var(--leather);border:1px solid var(--leather)}
+:focus-visible{outline:3px solid var(--terra);outline-offset:3px}
+nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:14px max(20px,5vw);background:rgba(246,241,233,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);font-size:.8rem;letter-spacing:.14em;text-transform:uppercase}
+nav .chap a{text-decoration:none;margin-left:20px;color:var(--mut);min-height:44px;display:inline-flex;align-items:center}
+nav .chap a[aria-current=true]{color:var(--esp);border-bottom:1px solid var(--terra)}
+.dark{background:var(--esp);color:var(--cream)}.dark .lead,.dark .eyebrow+h2+.lead{color:#D8CBB9}.dark .eyebrow{color:var(--gold)}
+.dark .btn{background:var(--cream);color:var(--esp)}
+.sep{display:inline-block;padding:4px 12px;border:1px solid var(--gold);color:var(--gold);border-radius:99px;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase}
+.grid{display:grid;gap:22px}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:1fr 1fr}.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
+.dark .card{background:#3A271E;border-color:#5a4234}
+.card small{display:block;color:var(--terra);letter-spacing:.14em;text-transform:uppercase;font-size:.7rem;margin-bottom:8px}
+.pic{width:100%;display:block;border-radius:12px;border:1px solid var(--line);background:#fff0}
+.cap{font-size:.78rem;color:var(--mut);margin-top:8px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 20px}
+.tabs button{min-height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--line);background:var(--card);cursor:pointer;font:inherit;font-size:.9rem;color:var(--esp)}
+.tabs button[aria-selected=true]{background:var(--leather);color:var(--cream);border-color:var(--leather)}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:8px}
+.ba figure{margin:0}.ba b{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;display:block;margin-bottom:6px;color:var(--mut)}
+.wwm{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}
+.wwm div{border-top:2px solid var(--terra);padding-top:10px}.wwm b{display:block;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--terra)}
+.phone{width:min(100%,340px);aspect-ratio:9/18.5;border-radius:38px;border:8px solid var(--esp);overflow:hidden;background:#fff;margin:0 auto;box-shadow:0 30px 60px rgba(43,27,20,.25)}
+.phone iframe{width:100%;height:100%;border:0}
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.steps li button{width:100%;text-align:left;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--card);cursor:pointer;font:inherit;color:var(--esp);min-height:56px}
+.steps li button[aria-pressed=true]{border-color:var(--terra);box-shadow:inset 3px 0 0 var(--terra)}
+.steps b{display:block}.steps span{font-size:.85rem;color:var(--mut)}
+.tag{display:inline-block;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;padding:3px 10px;border-radius:99px;background:#EADFCF;color:var(--leather);margin-right:6px}
+.tag.sim{background:#F3D9CC;color:#8A3E1F}
+.wallet{background:#1d1410;color:var(--cream);border-radius:18px;padding:18px;margin:14px 0;border:1px dashed var(--gold)}
+.loop{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:28px}
+.loop span{padding:10px 20px;border-radius:99px;border:1px solid var(--gold);font-size:.95rem}.loop i{color:var(--gold);font-style:normal}
+label{display:block;font-size:.82rem;color:var(--mut);margin-bottom:4px}
+input[type=number]{width:100%;min-height:48px;border-radius:10px;border:1px solid var(--line);padding:0 12px;font:inherit;background:#fff0;color:var(--esp)}
+.out{font-family:"Cormorant Garamond",Georgia,serif;font-size:2rem}
+.pilot{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:28px 0}
+.sig{position:absolute;bottom:20px;right:max(20px,5vw);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;opacity:.6}
+.nojs-note{display:none}
+@media (max-width:860px){.g3,.g2,.g4,.pilot,.wwm,.ba{grid-template-columns:1fr}nav .chap a{margin-left:12px}.scene{padding-top:80px}}
+@media (max-width:520px){nav>span:first-child{display:none}nav{justify-content:center}nav .chap a{white-space:nowrap}}
+@media (max-width:420px){body{font-size:16px}nav{font-size:.68rem}nav .chap a{margin-left:8px}}
+#sens{display:block;overflow-x:auto;max-width:100%}#sens th,#sens td{padding:8px 10px;font-size:14px}</style>
+<style>
+.frame{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card);box-shadow:0 20px 50px rgba(43,27,20,.12)}
+.frame iframe{width:100%;border:0;display:block}
+.phone2{width:min(100%,300px);aspect-ratio:9/18;border-radius:34px;border:7px solid var(--esp);overflow:hidden;margin:0 auto;box-shadow:0 20px 50px rgba(43,27,20,.2)}
+.phone2 iframe{width:100%;height:100%;border:0}
+table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}th{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);font-weight:500}
+.big{font:400 clamp(2rem,5vw,3.2rem)/1.1 "Jost",sans-serif;letter-spacing:-.02em;font-variant-numeric:lining-nums}
+.help{font-size:.82rem;color:var(--mut)}.warn{color:#8A3E1F}
+select{min-height:44px;border-radius:10px;border:1px solid var(--line);background:transparent;padding:0 10px;font:inherit;color:var(--esp)}
+</style>
+</head><body>
+<nav aria-label="Presentation"><span>Bon Bouquet <span style="opacity:.5">×</span> TETT</span><span class="chap"><a href="#p3">Demo</a><a href="#p4">Economics</a><a href="#p6">Pilot</a></span></nav>
+<main>
+
+<section class="scene dark" id="p1"><div class="wrap">
+<div class="eyebrow">Beyond the website</div>
+<h1>Turn first-time guests<br>into regulars.</h1>
+<p class="lead" style="color:var(--cream);font-size:clamp(1.15rem,2.4vw,1.6rem)">The website is a gift. This is an optional, separately scoped product for your business; implementation and ongoing service would be paid.</p>
+<p style="margin-top:28px"><a class="btn" href="#p2">Continue</a></p>
+</div></section>
+
+<section class="scene" id="p2"><div class="wrap">
+<div class="eyebrow">A question first</div>
+<h2>Do you know how many guests come back — and what brings them back?</h2>
+<p class="lead">I’d like to hear how you see it today, what you already use, and what you wish you could see.</p>
+<p style="margin-top:28px"><a class="btn" href="#p3">Show what an owner would see</a></p>
+</div></section>
+
+<section class="scene" id="p3"><div class="wrap">
+<span class="tag">Interactive preview · demo · sample data · no real writes</span>
+<h2 style="margin-top:14px">Start with what you’d see — then how it gets there.</h2>
+<p class="lead">Open the <b>Owner</b> view first. Then play a guest: join, get identified at the counter, earn Petals, redeem — and watch the numbers respond. The staff screen is a concept; nothing here is a real transaction.</p>
+<div class="frame" style="margin-top:18px"><iframe title="Owner dashboard, guest and staff demo" src="../demo/" style="height:min(1100px,170vh)" loading="lazy"></iframe></div>
+<p class="cap">Demo state lives only in this browser tab. Revenue stays “Not connected” until receipts or a POS link exist, and is never presented as incremental.</p>
+</div></section>
+
+<section class="scene dark" id="p4"><div class="wrap">
+<span class="tag" style="background:#3A271E;color:var(--gold)">Illustrative scenario · not Bon Bouquet data or a forecast</span>
+<h2 style="margin-top:14px">How many extra visits would it take?</h2>
+<p class="lead">Enter your own numbers — nothing is stored or sent. Costs are your assumptions, not a quote.</p>
+<div class="tabs" role="tablist" aria-label="Mode" id="modes" style="margin-top:18px"><button role="tab" aria-selected="true" data-m="v">Additional visits</button><button role="tab" aria-selected="false" data-m="u">Turnover uplift</button></div>
+<div class="grid g3" id="calc" style="margin-top:6px">
+<div id="fv"><label for="iv">Genuinely additional visits / month</label><input id="iv" type="number" min="0" max="100000" step="1" value="60"></div>
+<div id="ft"><label for="it">Average net ticket per visit ($)</label><input id="it" type="number" min="0" max="1000" step="0.5" value="18"></div>
+<div id="fb" hidden><label for="ib">Baseline monthly net sales ($)</label><input id="ib" type="number" min="0" max="100000000" step="1000" value="100000"></div>
+<div id="fu" hidden><label for="iu">Assumed uplift (%)</label><input id="iu" type="number" min="0" max="100" step="0.5" value="2"></div>
+<div><label for="im">Contribution margin on that revenue (%)<br><span class="help">after variable costs, rewards and fees</span></label><input id="im" type="number" min="0" max="100" step="1" value="60"></div>
+<div><label for="ic">Added monthly program &amp; operating cost ($)<br><span class="help">your assumption</span></label><input id="ic" type="number" min="0" max="1000000" step="1" placeholder="enter"></div>
+<div><label for="io">One-time cost ($)<br><span class="help">your assumption</span></label><input id="io" type="number" min="0" max="10000000" step="1" placeholder="enter"></div>
+<div><button class="btn" id="rs" style="margin-top:34px;background:var(--cream);color:var(--esp)">Reset</button></div>
+</div>
+<div class="card" style="margin-top:20px" aria-live="polite"><small id="hlq">Break-even</small><div class="big" id="hl">—</div><div class="d" id="hld" style="color:#D8CBB9"></div></div>
+<div class="grid g4" style="margin-top:14px" aria-live="polite">
+<div class="card"><small>Incremental net revenue</small><div class="big" style="font-size:1.8rem" id="r1">—</div></div>
+<div class="card"><small>Incremental contribution</small><div class="big" style="font-size:1.8rem" id="r2">—</div></div>
+<div class="card"><small>Net monthly contribution</small><div class="big" style="font-size:1.8rem" id="r3">—</div></div>
+<div class="card"><small>Payback of one-time cost</small><div class="big" style="font-size:1.8rem" id="r4">—</div></div></div>
+<div class="card" style="margin-top:14px"><small>Sensitivity · what-if, not a ladder of promises</small><table id="sens"></table></div>
+<p class="cap" id="r5" style="color:#D8CBB9"></p>
+<details style="margin-top:8px"><summary style="min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--gold)">How this is calculated</summary><div class="help" style="color:#D8CBB9">Incremental revenue = additional visits × net ticket (or baseline × uplift). Contribution = revenue × margin; the margin already includes variable costs, rewards and fees, so they are not deducted again. Net monthly contribution = contribution − added monthly cost. Break-even visits = ceil(monthly cost ÷ contribution per visit); break-even uplift = monthly cost ÷ (baseline × margin). Payback = one-time cost ÷ positive net monthly contribution. Turnover is not profit, member revenue is not incremental revenue, and a visit counts only if it would not have happened anyway.</div></details>
+</div></section>
+
+<section class="scene" id="p5"><div class="wrap">
+<div class="eyebrow">From hypothesis to result</div>
+<h2>How we’d find out if it works.</h2>
+<div class="grid g3" style="margin-top:14px">
+<div class="card"><small>Before launch</small>Agree the baseline period, what counts as an eligible visit, your current loyalty and systems, and what you’d call success.</div>
+<div class="card"><small>Day 30</small>Is it easy for the team? Are guests joining? Are visits being recorded reliably? Coverage of scans, and early sign-ups.</div>
+<div class="card"><small>Day 60–90</small>Return visits, redemptions and — where the evidence supports it — contribution after reward and operating costs.</div></div>
+<p class="lead" style="margin-top:18px">You choose reasonable success criteria after we see the baseline. If the evidence isn’t strong enough, we say so — and decide together whether to continue, expand, revise or stop.</p>
+</div></section>
+
+<section class="scene dark" id="p6"><div class="wrap">
+<div class="eyebrow">A possible next step</div>
+<h2>Let’s test it in one café first.</h2>
+<p class="lead">A small, separately paid pilot at one location you choose, with a review at day 30 and an easy way out.</p>
+<div class="pilot">
+<div class="card"><small>Scope</small>One café, one simple reward, the counter routine, how we’ll measure.</div>
+<div class="card"><small>Build</small>Branded guest experience, staff screen, a reliable record of visits, and your owner dashboard.</div>
+<div class="card"><small>Review</small>Day 30 check-in. Then continue, expand, revise or stop — together.</div></div>
+<p class="help" style="color:#D8CBB9">Later, if it makes sense: Wallet passes, Photo Latte, point-of-sale links. Not part of a first scope.</p>
+<p style="margin-top:14px"><a class="btn" href="#p6" id="disc">Discuss a pilot</a></p>
+<p class="cap" id="discmsg" style="color:#D8CBB9" hidden>Let’s talk it through together.</p>
+<div class="sig">Bon Bouquet × TETT</div>
+</div></section>
+
+</main>
+<script>
+
+const $=id=>document.getElementById(id);let mode='v';
+const num=id=>{let v=parseFloat($(id).value);if(!isFinite(v))return 0;const mn=+$(id).min,mx=+$(id).max;return Math.min(mx,Math.max(mn,v))};
+const hasInput=id=>$(id).value!=='';
+const f=(n,d=0)=>(n<0?'−$':'$')+Math.abs(n).toLocaleString('en-US',{maximumFractionDigits:d,minimumFractionDigits:d});
+function scen(revBase,m,cost,one){/* returns rev, contrib, net */const rev=revBase,c=rev*m,net=c-cost;return{rev,c,net}}
+function calc(){
+const m=num('im')/100,cost=num('ic'),one=num('io'),costSet=hasInput('ic');
+let rev,per=0,base=0,uplift=0,visits=0,tk=0;
+if(mode==='v'){visits=num('iv');tk=num('it');rev=visits*tk;per=tk*m}else{base=num('ib');uplift=num('iu')/100;rev=base*uplift}
+const c=rev*m,net=c-cost;
+$('r1').textContent=f(rev);$('r2').textContent=f(c);
+$('r3').textContent=costSet?f(net):'Enter a monthly cost';$('r3').style.fontSize=costSet?'1.8rem':'1rem';
+// headline
+let hl,hld,hlq;
+if(m<=0||(mode==='v'&&tk<=0)||(mode==='u'&&base<=0)){hlq='Break-even';hl='Not meaningful';hld='With zero margin, no ticket or no baseline sales there is nothing to break even on.'}
+else if(!costSet||cost===0){hlq=mode==='v'?'Contribution created':'Contribution created';hl=f(c)+' / month';hld='Enter a monthly program cost to see break-even.'}
+else if(mode==='v'){const be=Math.ceil(cost/per);hlq='How many genuinely additional visits cover the program?';hl=be.toLocaleString('en-US')+' visits / month';hld=`${f(cost)} monthly cost ÷ ${f(per,2)} contribution per visit. Your scenario assumes ${visits.toLocaleString('en-US')}.`}
+else{const be=cost/(base*m)*100;hlq='What uplift covers the program?';hl=(be<0.01?'<0.01':be.toFixed(2))+'% uplift';hld=`${f(cost)} monthly cost ÷ (${f(base)} baseline × ${Math.round(m*100)}% margin). Your scenario assumes ${(uplift*100).toFixed(1)}%.`}
+$('hlq').textContent=hlq;$('hl').textContent=hl;$('hld').textContent=hld;
+// payback
+let pb='—';if(one>0){if(costSet&&net>0)pb=(one/net).toFixed(1)+' months';else pb=costSet?'Not yet reached':'Enter a monthly cost'}else pb=hasInput('io')?'No one-time cost':'—';
+$('r4').textContent=pb;$('r4').style.fontSize=pb.length>12?'1rem':'1.8rem';
+// sensitivity
+const rows=mode==='v'?[['No additional visits',0],['Conservative (½ of scenario)',.5],['Scenario',1],['Upside (1½×)',1.5]]:[['No uplift',0],['Conservative (½ of scenario)',.5],['Scenario',1],['Upside (1½×)',1.5]];
+let h='<tr><th>Case</th><th>Net revenue</th><th>Contribution</th><th>After monthly cost</th></tr>';
+rows.forEach(([n,k],i)=>{let r;if(mode==='v')r=visits*k*tk;else r=base*uplift*k
+const cc=r*m;h+=`<tr><td>${n}</td><td>${f(r)}</td><td>${f(cc)}</td><td>${costSet?f(cc-cost):'—'}</td></tr>`});
+$('sens').innerHTML=h;
+// first period vs ongoing
+$('r5').textContent=costSet?`Ongoing monthly return: ${f(net)}. First 3 months including the one-time cost: ${f(3*net-one)}. First 12 months, if assumptions hold: ${f(12*net-one)}. Scenario assumptions, not a forecast.`:'Add your assumed costs to see ongoing and first-period results. Scenario, not a forecast.'}
+document.querySelectorAll('#calc input').forEach(i=>i.addEventListener('input',calc));
+document.querySelectorAll('#modes button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;document.querySelectorAll('#modes button').forEach(x=>x.setAttribute('aria-selected',x===b));$('fv').hidden=$('ft').hidden=mode!=='v';$('fb').hidden=$('fu').hidden=mode!=='u';calc()});
+$('rs').onclick=()=>{$('iv').value=60;$('it').value=18;$('ib').value=100000;$('iu').value=2;$('im').value=60;$('ic').value='';$('io').value='';calc()};
+$('disc').onclick=e=>{e.preventDefault();$('discmsg').hidden=false};
+calc();
+
+</script>
+</body></html>

@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Bouquet Club · Guest → Staff → Owner (private demo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#F6F1E9;--esp:#2B1B14;--leather:#593424;--terra:#B5603E;--gold:#B8935A;--mut:#6B574B;--card:#FBF8F2;--line:#E3D8C8;--ok:#3F6B3A;--err:#9C2F1F}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--esp);font:400 16px/1.5 "Jost",system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:lining-nums}
+h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;margin:0}
+.wrap{max-width:1280px;margin:0 auto;padding:0 max(16px,3vw)}
+header{border-bottom:1px solid var(--line);background:rgba(246,241,233,.95);position:sticky;top:0;z-index:5}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 0}
+.brand b{font:500 1.1rem "Cormorant Garamond",Georgia,serif;letter-spacing:.16em;text-transform:uppercase;display:block;line-height:1.1}
+.brand span{font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--terra)}
+button,input,select{font:inherit;color:inherit}
+.btn{min-height:44px;padding:0 20px;border-radius:99px;border:0;background:var(--leather);color:var(--cream);cursor:pointer;font-weight:500}
+.btn:hover{background:var(--esp)}.btn[disabled]{opacity:.4;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--leather);border:1px solid var(--leather)}.btn.sm{min-height:44px;padding:0 14px;font-size:.85rem}
+:focus-visible{outline:3px solid var(--terra);outline-offset:2px}
+.flag{display:inline-block;padding:3px 12px;border-radius:99px;background:#F3D9CC;color:#8A3E1F;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase}
+.tabs{display:none;gap:4px;padding:10px 0}.tabs button{flex:1;min-height:44px;border-radius:99px;border:1px solid var(--line);background:var(--card);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--leather);color:var(--cream);border-color:var(--leather)}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:14px 0}
+.panels{display:grid;gap:18px;grid-template-columns:1fr 1fr 1.5fr;align-items:start;padding-bottom:50px}
+.pn{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;min-width:0}
+.pn>.t{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--terra);font-weight:500;margin-bottom:4px}
+.pn h2{font-size:1.6rem;margin-bottom:10px}
+.sub{font-size:.82rem;color:var(--mut)}
+label{display:block;font-size:.8rem;color:var(--mut);margin:10px 0 4px}
+input,select{width:100%;min-height:46px;border-radius:12px;border:1px solid var(--line);background:#fff0;padding:0 12px}
+.pass{background:linear-gradient(160deg,#3A271E,#2B1B14);color:var(--cream);border-radius:18px;padding:18px;margin:12px 0}
+.pass small{letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-size:.66rem}
+.pass .code{font:500 1.5rem "Jost";letter-spacing:.14em;margin:6px 0}
+.pb{height:8px;border-radius:99px;background:#5a4234;margin:12px 0 6px;overflow:hidden}.pb i{display:block;height:100%;background:var(--gold);border-radius:99px;transition:width .6s}
+@media(prefers-reduced-motion:reduce){.pb i{transition:none}}
+.msg{border-radius:12px;padding:12px 14px;margin-top:12px;font-size:.92rem}
+.msg.ok{background:#E3EBDD;color:var(--ok)}.msg.err{background:#F4DDD6;color:var(--err)}.msg.info{background:#EFE6D8;color:var(--leather)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.chips button{min-height:44px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:#fff0;cursor:pointer;font-size:.85rem}
+.chk{display:flex;gap:10px;align-items:center;margin:12px 0;min-height:44px}.chk input{width:22px;min-height:22px;height:22px}
+.seg{display:inline-flex;gap:3px;background:var(--cream);border:1px solid var(--line);border-radius:99px;padding:3px;flex-wrap:wrap}
+.seg button{min-height:44px;padding:0 14px;border:0;border-radius:99px;background:transparent;cursor:pointer;font-size:.85rem;color:var(--mut)}
+.seg button[aria-pressed=true]{background:var(--leather);color:var(--cream)}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 12px}
+.hero{border-radius:18px;background:var(--esp);color:var(--cream);padding:20px}
+.hero .l{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.hero .n{font:400 clamp(2.6rem,5vw,3.6rem)/1 "Jost";letter-spacing:-.03em;margin:6px 0}
+.hero .d{font-size:.84rem;color:#D8CBB9}
+.kpis{display:grid;gap:12px;grid-template-columns:repeat(3,1fr);margin-top:12px}
+.k{border:1px solid var(--line);border-radius:16px;padding:14px}
+.k .l{font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:var(--terra)}
+.k .n{font:400 1.8rem/1.1 "Jost";letter-spacing:-.02em;margin-top:4px}
+.k .d{font-size:.74rem;color:var(--mut)}
+svg{display:block;width:100%;height:auto}
+.log div{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:.86rem}.log div:last-child{border:0}
+.nr{border:1px dashed var(--gold);border-radius:14px;padding:14px;margin-top:12px;font-size:.9rem}.nr ol{margin:6px 0 0;padding-left:20px}.nr li{margin:4px 0}
+details summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--leather);font-size:.88rem}
+@media(max-width:1100px){.panels{grid-template-columns:1fr}.tabs{display:flex}.pn[hidden]{display:none}}
+@media(max-width:520px){.kpis{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap hd">
+<div class="brand"><b>Bon Bouquet</b><span>Bouquet Club · private demo</span></div>
+<span class="flag">Demo · sample data · no real writes · not production</span>
+</div></header>
+<main class="wrap">
+<div class="bar">
+<button class="btn ghost sm" id="camille">Start scenario: Camille, 420 Petals</button>
+<button class="btn ghost sm" id="seed">Load invented sample history</button>
+<button class="btn ghost sm" id="adv">Advance demo clock +1 day</button>
+<button class="btn ghost sm" id="reset">Reset to empty</button>
+<span class="sub" id="state" role="status"></span>
+</div>
+<div class="tabs" role="tablist" aria-label="View"><button role="tab" data-p="g" aria-selected="true">Guest</button><button role="tab" data-p="s" aria-selected="false">Staff</button><button role="tab" data-p="o" aria-selected="false">Owner</button></div>
+
+<div class="panels">
+<section class="pn" id="pg" aria-labelledby="hg"><div class="t">1 · Guest</div><h2 id="hg">Join the club</h2>
+<div class="sub">Guest flow concept in demo state. The real browser prototype lives at <a href="../../app/" target="_blank" rel="noopener">/app/</a> (separate data).</div>
+<div id="gjoin"><label for="gname">First name</label><input id="gname" autocomplete="off" placeholder="e.g. Camille"><p><button class="btn" id="join" style="margin-top:12px">Join via demo QR</button></p></div>
+<div id="gcard" hidden>
+<label for="gsel">Showing the pass of</label><select id="gsel"></select>
+<div class="pass"><small>Bouquet Club</small><div class="code" id="gcode"></div><div id="gname2"></div><div class="pb"><i id="gbar" style="width:0"></i></div><div class="sub" style="color:#D8CBB9" id="gprog"></div></div>
+<div class="sub">In a pilot this code is a QR shown at the counter.</div>
+<p><button class="btn ghost sm" id="newg">Add another guest</button></p></div>
+</section>
+
+<section class="pn" id="ps" aria-labelledby="hs"><div class="t">2 · Staff terminal · concept</div><h2 id="hs">At the counter</h2>
+<div class="sub">Target of ≤ 5 seconds per action is a hypothesis to test in the pilot, not a promise.</div>
+<label for="sloc">This terminal is at</label><select id="sloc"><option value="mid">Mid Beach</option><option value="south">South Beach</option></select>
+<label for="scode">Guest code</label><input id="scode" autocomplete="off" placeholder="BB-1234">
+<div class="chips" id="schips" aria-label="Simulate scan (demo only)"></div>
+<p><button class="btn" id="find" style="margin-top:12px">Identify guest</button></p>
+<div id="sres" hidden>
+<div class="pass" style="margin-top:14px"><small>Guest</small><div id="snm" style="font:500 1.25rem 'Jost',sans-serif;margin-top:4px"></div><div class="sub" style="color:#D8CBB9" id="sst"></div></div>
+<div class="chk"><input type="checkbox" id="elig"><label for="elig" style="margin:0;color:var(--esp);font-size:.95rem">Eligible purchase confirmed</label></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="rec" disabled>Accept visit · +80 Petals</button><button class="btn ghost" id="red" disabled>Redeem reward</button></div>
+<div class="chk" style="margin-bottom:0"><input type="checkbox" id="fail"><label for="fail" style="margin:0;font-size:.85rem">Simulate a connection error</label></div>
+</div>
+<div id="smsg" role="status" aria-live="polite"></div>
+</section>
+
+<section class="pn" id="po" aria-labelledby="ho"><div class="t">3 · Owner dashboard</div><h2 id="ho">Bon Bouquet</h2>
+<div class="filters">
+<div class="seg" role="group" aria-label="Location"><button data-f="loc" data-v="all" aria-pressed="true">Both</button><button data-f="loc" data-v="mid" aria-pressed="false">Mid Beach</button><button data-f="loc" data-v="south" aria-pressed="false">South Beach</button></div>
+<div class="seg" role="group" aria-label="Period"><button data-f="per" data-v="7" aria-pressed="false">7 days</button><button data-f="per" data-v="30" aria-pressed="true">30 days</button><button data-f="per" data-v="90" aria-pressed="false">90 days</button></div>
+</div>
+<div class="hero"><div class="l" id="hl">Members who returned</div><div class="n" id="oret">0</div><div class="d" id="oretd"></div></div>
+<div class="kpis">
+<div class="k"><div class="l">Enrolled</div><div class="n" id="oenr">0</div><div class="d">identified members</div></div>
+<div class="k"><div class="l">Active</div><div class="n" id="oact">0</div><div class="d" id="oactd"></div></div>
+<div class="k"><div class="l">Repeat rate</div><div class="n" id="orep">—</div><div class="d" id="orepd"></div></div>
+<div class="k"><div class="l">Redemptions</div><div class="n" id="ored">0</div><div class="d" id="ored2"></div></div>
+<div class="k"><div class="l">Reward cost</div><div class="n" id="ocost">—</div><div class="d"><label for="ucost" style="display:inline;margin:0">Cost per reward $</label> <input id="ucost" type="number" min="0" max="999" step="0.1" style="width:76px;min-height:44px" placeholder="enter"></div></div>
+</div>
+<p class="sub" style="margin:10px 0 0">Recorded member revenue: <b>Not connected</b> — needs matched receipts or a POS link. Never shown as incremental.</p>
+<div style="margin-top:14px"><div class="sub" id="ochartt"></div><svg id="ochart" viewBox="0 0 640 190" role="img" aria-label="Recorded visits"></svg></div>
+<div id="onext" class="nr" hidden></div>
+<div class="log" id="olog"></div>
+<details><summary>Definitions and coverage</summary><div class="sub"><b>Returned:</b> a member with a recorded visit in the period that was not their first recorded visit. <b>Active:</b> at least one recorded visit in the period. <b>Repeat rate:</b> members with 2+ recorded visits ÷ members with 1+, among members observed by the system. <b>Coverage:</b> only visits recorded at the staff terminal are counted; unscanned visits are not. The previous period is shown only when it has data.</div></details>
+</section>
+</div>
+</main>
+<script>
+const $=id=>document.getElementById(id),DAY=864e5,GOAL=500,EARN=80,DUP=10*60e3,KEY='bbdemo-v4';
+let OFF=0,S={members:[],events:[],sample:false,cost:null},F={loc:'all',per:30},cur=null,selG=null;
+const now=()=>Date.now()+OFF;
+function save(){try{sessionStorage.setItem(KEY,JSON.stringify({S,OFF,F,selG}))}catch(e){}}
+try{const d=JSON.parse(sessionStorage.getItem(KEY)||'null');if(d){S=d.S;OFF=d.OFF;F=d.F;selG=d.selG}}catch(e){}
+const gen=()=>{let c;do{c='BB-'+String(1000+Math.floor(Math.random()*9000))}while(S.members.some(m=>m.code===c));return c};
+const LOC={mid:'Mid Beach',south:'South Beach'};
+function addM(name,loc,t,code){const m={name,code:code||gen(),loc,joined:t||now()};S.members.push(m);S.events.push({code:m.code,name,type:'join',t:m.joined,loc,pts:0});return m}
+function ev(m,type,loc,t,pts){S.events.push({code:m.code,name:m.name,type,t:t||now(),loc,pts:pts||0})}
+const mv=c=>S.events.filter(e=>e.code===c&&e.type==='visit');
+const bal=c=>S.events.filter(e=>e.code===c).reduce((a,e)=>a+(e.type==='redeem'?-GOAL:e.pts),0);
+function seed(){const NOW=now();S.members=[];S.events=[];S.sample=true;let r=11;const rnd=()=>(r=(r*9301+49297)%233280)/233280;
+const names=['Camille','Noah','Sofia','Liam','Ava','Ethan','Mia','Lucas','Zoe','Oliver','Emma','Leo','Isla','Max','Nora','Ivan','Lena','Theo','Maya','Jack'];
+for(let i=0;i<54;i++){const loc=rnd()<.6?'mid':'south';const j=NOW-Math.floor(rnd()*85)*DAY;const m=addM(names[i%20],loc,j,'BB-'+(2000+i*7));
+const q=rnd(),n=q<.2?0:q<.55?1:2+Math.floor(rnd()*rnd()*9);let t=j;for(let k=0;k<n;k++){t+=Math.floor(2+rnd()*10)*DAY;if(t>NOW)break;ev(m,'visit',rnd()<.85?loc:(loc==='mid'?'south':'mid'),t,EARN)}
+while(bal(m.code)>=GOAL&&rnd()>.25)ev(m,'redeem',loc,Math.min(NOW,t+DAY),0)}
+S.events.sort((a,b)=>a.t-b.t)}
+function msg(h,c){$('smsg').innerHTML=`<div class="msg ${c}">${h}</div>`}
+$('join').onclick=()=>{const n=$('gname').value.trim();if(!n){$('gname').focus();return}const m=addM(n,$('sloc').value);selG=m.code;$('gname').value='';delete $('gjoin').dataset.open;render()};
+$('camille').onclick=()=>{S.sample=false;const m=addM('Camille',$('sloc').value);ev(m,'open',$('sloc').value,now(),420);selG=m.code;$('scode').value=m.code;msg('Demo guest Camille joined with a demo opening balance of 420 Petals. Identify her at the terminal.','info');render()};
+$('newg').onclick=()=>{$('gjoin').dataset.open=1;$('gjoin').hidden=false;$('gname').focus()};
+$('gsel').onchange=e=>{selG=e.target.value;render()};
+function find(code){code=(code||$('scode').value).trim().toUpperCase();$('scode').value=code;const m=S.members.find(x=>x.code===code);
+if(!m){cur=null;$('sres').hidden=true;msg('Code not found. Check the code and try again.','err');return}
+cur=m;$('sres').hidden=false;$('elig').checked=false;$('smsg').innerHTML='';render()}
+$('find').onclick=()=>find();$('scode').addEventListener('keydown',e=>{if(e.key==='Enter')find()});$('elig').onchange=render;
+function offline(){if($('fail').checked){msg('Could not save — no connection. Nothing was recorded. <button class="btn sm" id="retry" style="margin-left:8px">Retry</button>','err');$('retry').onclick=()=>{$('fail').checked=false;msg('Connection restored. Tap the action again.','info')};return true}return false}
+$('rec').onclick=()=>{if(!cur||offline())return;const loc=$('sloc').value;const last=mv(cur.code).slice(-1)[0];
+if(last&&now()-last.t<DUP){msg(`Already recorded ${Math.max(1,Math.round((now()-last.t)/60000))} min ago. Not counted twice.`,'info');return}
+const before=bal(cur.code);ev(cur,'visit',loc,now(),EARN);$('elig').checked=false;const b=bal(cur.code);
+msg(b>=GOAL&&before<GOAL?`Visit recorded. ${b} Petals — reward unlocked.`:`Visit recorded · ${b} Petals.`,'ok');render()};
+$('red').onclick=()=>{if(!cur||offline())return;if(bal(cur.code)<GOAL){msg('No reward available. It may already have been redeemed.','err');return}
+ev(cur,'redeem',$('sloc').value,now(),0);msg(`Reward redeemed for ${cur.name}. It can’t be redeemed again.`,'ok');render()};
+$('seed').onclick=()=>{seed();cur=null;$('sres').hidden=true;selG=S.members[0].code;render()};
+$('adv').onclick=()=>{OFF+=DAY;msg('Demo clock moved forward one day.','info');render()};
+$('reset').onclick=()=>{S={members:[],events:[],sample:false,cost:S.cost};OFF=0;cur=null;selG=null;$('sres').hidden=true;$('smsg').innerHTML='';render()};
+$('ucost').oninput=e=>{S.cost=e.target.value===''?null:Math.min(999,Math.max(0,+e.target.value));render()};
+document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{F[b.dataset.f]=b.dataset.v==='all'||b.dataset.f==='loc'?b.dataset.v:+b.dataset.v;render()});
+const D=t=>new Date(t).toLocaleDateString('en-US',{month:'short',day:'numeric'});
+function metrics(from,to){const L=e=>F.loc==='all'||e.loc===F.loc;const E=S.events.filter(L);const mem=S.members.filter(m=>F.loc==='all'||m.loc===F.loc);
+const V=E.filter(e=>e.type==='visit'),inW=V.filter(e=>e.t>=from&&e.t<to);const act=new Set(inW.map(e=>e.code));
+const firstVisit={};S.events.filter(e=>e.type==='visit').forEach(e=>{if(!(e.code in firstVisit)||e.t<firstVisit[e.code])firstVisit[e.code]=e.t});
+const ret=[...act].filter(c=>inW.some(e=>e.code===c&&e.t>firstVisit[c]));
+const joined=mem.filter(m=>m.joined<to).length;
+const obs=new Set(V.filter(e=>e.t<to).map(e=>e.code));const rep=[...obs].filter(c=>V.filter(e=>e.code===c&&e.t<to).length>=2).length;
+const rd=E.filter(e=>e.type==='redeem'&&e.t>=from&&e.t<to).length;
+return{ret:ret.length,act:act.size,joined,obs:obs.size,rep,rd,vis:inW.length,has:E.some(e=>e.t>=from&&e.t<to)}}
+function render(){const NOW=now();
+$('gsel').innerHTML=S.members.map(m=>`<option value="${m.code}">${m.name} · ${m.code}</option>`).join('');
+if(!S.members.find(m=>m.code===selG))selG=S.members.length?S.members[S.members.length-1].code:null;$('gsel').value=selG||'';
+const g=S.members.find(m=>m.code===selG);$('gcard').hidden=!g;$('gjoin').hidden=!!g&&!$('gjoin').dataset.open;
+if(g){const b=Math.max(0,bal(g.code));$('gcode').textContent=g.code;$('gname2').textContent=g.name;$('gbar').style.width=Math.min(100,b/GOAL*100)+'%';
+$('gprog').textContent=b>=GOAL?'Reward unlocked — show this at the counter':`${b} / ${GOAL} Petals · ${GOAL-b} to your Rose Latte`}
+$('schips').innerHTML=S.members.slice(-4).reverse().map(m=>`<button data-c="${m.code}" aria-label="Simulate scanning ${m.name}, ${m.code}">Scan ${m.code}</button>`).join('');
+document.querySelectorAll('#schips button').forEach(b=>b.onclick=()=>find(b.dataset.c));
+if(cur){const b=Math.max(0,bal(cur.code));$('snm').textContent=cur.name+' · '+cur.code;$('sst').textContent=b>=GOAL?`${b} Petals · reward ready`:`${b} / ${GOAL} Petals`;$('rec').disabled=!$('elig').checked;$('red').disabled=b<GOAL}
+document.querySelectorAll('[data-f]').forEach(b=>b.setAttribute('aria-pressed',String(F[b.dataset.f]==b.dataset.v)));
+const P=F.per,from=NOW-P*DAY,m=metrics(from,NOW+1),pm=metrics(from-P*DAY,from);
+$('hl').textContent=`Members who returned · last ${P} days`;$('oret').textContent=m.ret;
+$('oretd').textContent=S.events.length?`${D(from)} – ${D(NOW)} · ${F.loc==='all'?'both locations':LOC[F.loc]}`+(pm.has?` · previous ${P} days: ${pm.ret}`:''):'No recorded visits yet.';
+$('oenr').textContent=m.joined;$('oact').textContent=m.act;$('oactd').textContent=`≥1 visit, ${P} days`;
+$('orep').textContent=m.obs?Math.round(m.rep/m.obs*100)+'%':'—';$('orepd').textContent=m.obs?`${m.rep} of ${m.obs} observed members`:'2+ visits ÷ 1+ visits';
+$('ored').textContent=m.rd;$('ored2').textContent=`${P} days`;$('ocost').textContent=S.cost==null?'—':'$'+(m.rd*S.cost).toFixed(2).replace(/\.00$/,'');
+$('ucost').value=S.cost==null?'':S.cost;
+$('state').textContent=S.sample?'Invented sample history loaded.':(S.events.length?'Your demo actions only.':'Empty — how a real pilot starts.');
+// chart
+const weekly=P===90,step=weekly?7*DAY:DAY,n=weekly?13:P;const bins=Array.from({length:n},(_,i)=>NOW-(n-i)*step);
+const L=e=>F.loc==='all'||e.loc===F.loc;const Vs=S.events.filter(e=>e.type==='visit'&&L(e));
+const cnt=bins.map(b=>Vs.filter(e=>e.t>=b&&e.t<b+step).length);const top=Math.max(4,Math.ceil(Math.max(...cnt)/2)*2);
+$('ochartt').textContent=`Recorded visits per ${weekly?'week':'day'} · last ${P} days`;
+let sv='';[0,top/2,top].forEach(t=>{const y=150-t/top*120;sv+=`<line x1="40" x2="630" y1="${y}" y2="${y}" stroke="#E3D8C8"/><text x="32" y="${y+4}" text-anchor="end" font-size="12" fill="#6B574B">${t}</text>`});
+const bw=Math.max(4,(590/n)*.65);sv+=cnt.map((c,i)=>{const x=46+i*(590/n),h=c/top*120;return `<rect x="${x}" y="${150-h}" width="${bw}" height="${Math.max(h,c?2:0)}" rx="3" fill="#B5603E"/>`+(i%Math.ceil(n/6)===0?`<text x="${x+bw/2}" y="172" text-anchor="middle" font-size="11" fill="#6B574B">${D(bins[i])}</text>`:'')}).join('');
+$('ochart').innerHTML=sv;
+const nx=$('onext');nx.hidden=S.events.length>0;nx.innerHTML='<b>Zero data — next steps to start measuring</b><ol><li>Agree the baseline and the meaning of “returned”</li><li>Choose one simple reward and the eligible-purchase rule</li><li>Walk the team through the counter screen</li><li>Choose success thresholds together after the baseline</li></ol>';
+const lg=S.events.filter(e=>L(e)&&e.type!=='open').slice(-5).reverse();$('olog').innerHTML=lg.length?'<div class="sub" style="padding-top:8px"><b>Recent activity</b></div>'+lg.map(e=>`<div><span>${e.name} · ${e.code} · ${LOC[e.loc]}</span><span>${{join:'Joined',visit:'Visit recorded (+'+EARN+')',redeem:'Reward redeemed'}[e.type]} · ${D(e.t)} ${new Date(e.t).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})}</span></div>`).join(''):'';
+save()}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));ap=b.dataset.p;tabs()});
+let ap='g';function tabs(){const wide=innerWidth>1100;[['g','pg'],['s','ps'],['o','po']].forEach(([k,id])=>$(id).hidden=!wide&&k!==ap)}
+addEventListener('resize',tabs);tabs();render();
+</script>
+<noscript><p class="wrap">This demo needs JavaScript.</p></noscript>
+</body></html>

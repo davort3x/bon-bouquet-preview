@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>A Christmas gift for Bon Bouquet — private preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#F6F1E9;--esp:#2B1B14;--leather:#593424;--terra:#B5603E;--gold:#B8935A;--mut:#6B574B;--card:#FBF8F2;--line:#E3D8C8}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--cream);color:var(--esp);font:400 17px/1.55 "Jost",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.1;margin:0 0 .5em}
+h1{font-size:clamp(2.4rem,7vw,5rem)}h2{font-size:clamp(1.9rem,4.6vw,3.2rem)}h3{font-size:1.35rem}
+a{color:inherit}
+.scene{min-height:100vh;min-height:100svh;padding:88px max(20px,5vw) 64px;display:flex;flex-direction:column;justify-content:center;position:relative}
+.wrap{width:100%;max-width:1120px;margin:0 auto}
+.eyebrow{font:500 .75rem/1 "Jost",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--terra);margin-bottom:18px}
+.lead{font-size:clamp(1.05rem,2vw,1.3rem);color:var(--mut);max-width:60ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 28px;border-radius:999px;background:var(--leather);color:var(--cream);text-decoration:none;font-weight:500;letter-spacing:.04em;border:0;cursor:pointer;font-size:1rem;font-family:inherit}
+.btn:hover{background:var(--esp)}
+.btn.ghost{background:transparent;color:var(--leather);border:1px solid var(--leather)}
+:focus-visible{outline:3px solid var(--terra);outline-offset:3px}
+nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:14px max(20px,5vw);background:rgba(246,241,233,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);font-size:.8rem;letter-spacing:.14em;text-transform:uppercase}
+nav .chap a{text-decoration:none;margin-left:20px;color:var(--mut);min-height:44px;display:inline-flex;align-items:center}
+nav .chap a[aria-current=true]{color:var(--esp);border-bottom:1px solid var(--terra)}
+.dark{background:var(--esp);color:var(--cream)}.dark .lead,.dark .eyebrow+h2+.lead{color:#D8CBB9}.dark .eyebrow{color:var(--gold)}
+.dark .btn{background:var(--cream);color:var(--esp)}
+.sep{display:inline-block;padding:4px 12px;border:1px solid var(--gold);color:var(--gold);border-radius:99px;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase}
+.grid{display:grid;gap:22px}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:1fr 1fr}.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
+.dark .card{background:#3A271E;border-color:#5a4234}
+.card small{display:block;color:var(--terra);letter-spacing:.14em;text-transform:uppercase;font-size:.7rem;margin-bottom:8px}
+.pic{width:100%;display:block;border-radius:12px;border:1px solid var(--line);background:#fff0}
+.cap{font-size:.78rem;color:var(--mut);margin-top:8px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 20px}
+.tabs button{min-height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--line);background:var(--card);cursor:pointer;font:inherit;font-size:.9rem;color:var(--esp)}
+.tabs button[aria-selected=true]{background:var(--leather);color:var(--cream);border-color:var(--leather)}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:8px}
+.ba figure{margin:0}.ba b{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;display:block;margin-bottom:6px;color:var(--mut)}
+.wwm{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}
+.wwm div{border-top:2px solid var(--terra);padding-top:10px}.wwm b{display:block;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--terra)}
+.phone{width:min(100%,340px);aspect-ratio:9/18.5;border-radius:38px;border:8px solid var(--esp);overflow:hidden;background:#fff;margin:0 auto;box-shadow:0 30px 60px rgba(43,27,20,.25)}
+.phone iframe{width:100%;height:100%;border:0}
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.steps li button{width:100%;text-align:left;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--card);cursor:pointer;font:inherit;color:var(--esp);min-height:56px}
+.steps li button[aria-pressed=true]{border-color:var(--terra);box-shadow:inset 3px 0 0 var(--terra)}
+.steps b{display:block}.steps span{font-size:.85rem;color:var(--mut)}
+.tag{display:inline-block;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;padding:3px 10px;border-radius:99px;background:#EADFCF;color:var(--leather);margin-right:6px}
+.tag.sim{background:#F3D9CC;color:#8A3E1F}
+.wallet{background:#1d1410;color:var(--cream);border-radius:18px;padding:18px;margin:14px 0;border:1px dashed var(--gold)}
+.loop{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:28px}
+.loop span{padding:10px 20px;border-radius:99px;border:1px solid var(--gold);font-size:.95rem}.loop i{color:var(--gold);font-style:normal}
+label{display:block;font-size:.82rem;color:var(--mut);margin-bottom:4px}
+input[type=number]{width:100%;min-height:48px;border-radius:10px;border:1px solid var(--line);padding:0 12px;font:inherit;background:#fff0;color:var(--esp)}
+.out{font-family:"Cormorant Garamond",Georgia,serif;font-size:2rem}
+.pilot{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:28px 0}
+.sig{position:absolute;bottom:20px;right:max(20px,5vw);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;opacity:.6}
+.nojs-note{display:none}
+@media (max-width:860px){.g3,.g2,.g4,.pilot,.wwm,.ba{grid-template-columns:1fr}nav .chap a{margin-left:12px}.scene{padding-top:80px}}
+@media (max-width:520px){nav>span:first-child{display:none}nav{justify-content:center}nav .chap a{white-space:nowrap}}
+@media (max-width:420px){body{font-size:16px}nav{font-size:.68rem}nav .chap a{margin-left:8px}}
+</style>
+<style>
+.frame{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card);box-shadow:0 20px 50px rgba(43,27,20,.12)}
+.frame iframe{width:100%;border:0;display:block}
+.phone2{width:min(100%,300px);aspect-ratio:9/18;border-radius:34px;border:7px solid var(--esp);overflow:hidden;margin:0 auto;box-shadow:0 20px 50px rgba(43,27,20,.2)}
+.phone2 iframe{width:100%;height:100%;border:0}
+table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}th{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);font-weight:500}
+.big{font:400 clamp(2rem,5vw,3.2rem)/1.1 "Jost",sans-serif;letter-spacing:-.02em;font-variant-numeric:lining-nums}
+.help{font-size:.82rem;color:var(--mut)}.warn{color:#8A3E1F}
+select{min-height:44px;border-radius:10px;border:1px solid var(--line);background:transparent;padding:0 10px;font:inherit;color:var(--esp)}
+</style>
+</head><body>
+<nav aria-label="Presentation"><span>Bon Bouquet <span style="opacity:.5">·</span> a Christmas gift</span><span class="chap"><a href="#g2">Improvements</a><a href="#g3">Experience</a></span></nav>
+<main>
+
+<section class="scene" id="g1"><div class="wrap">
+<div class="eyebrow">TETT.web</div>
+<h1>A Christmas gift<br>for Bon Bouquet.</h1>
+<p class="lead">Mark, I built you a new website. It’s yours — no strings attached.</p>
+<div class="grid g2" style="margin-top:30px;align-items:center">
+<div class="frame"><iframe title="Your new website, preview" src="../../site/" style="height:min(520px,60vh)" loading="lazy"></iframe></div>
+<div><div class="phone2"><iframe title="Your new website on a phone, preview" src="../../site/" loading="lazy"></iframe></div></div></div>
+<p style="margin-top:26px"><a class="btn" href="../../site/" target="_blank" rel="noopener">Explore your new website</a> <span class="help" style="margin-left:10px">Preview build · not the live domain</span></p>
+</div></section>
+
+<section class="scene" id="g2"><div class="wrap">
+<div class="eyebrow">What we noticed</div>
+<h2>Four things we made better.</h2>
+<div class="tabs" role="tablist" aria-label="Improvements" id="optabs">
+<button role="tab" aria-selected="true" data-i="0">First impression</button><button role="tab" aria-selected="false" data-i="1">Menu</button><button role="tab" aria-selected="false" data-i="2">Locations</button><button role="tab" aria-selected="false" data-i="3">Speed</button></div>
+<div id="opbody" aria-live="polite"></div>
+<noscript><div class="wwm" style="grid-template-columns:1fr;margin-top:20px"><div><b>First impression</b>The home screen now shows the café, with real pour footage and your crest.</div><div><b>Menu</b>Four flat images became readable, searchable text.</div><div><b>Locations</b>Each location has its own address, phone and directions.</div><div><b>Speed</b>Baseline captured Dec 19, 2026; new-build figures are in the “Speed” tab with JavaScript on.</div></div></noscript>
+</div></section>
+
+<section class="scene dark" id="g3"><div class="wrap">
+<span class="sep">Preview</span>
+<h2 style="margin-top:18px">Try it yourself.</h2>
+<p class="lead">Open it on your laptop, then on your phone. Nothing here takes a booking or an order — it’s a preview.</p>
+<p style="margin-top:28px"><a class="btn" href="../../site/" target="_blank" rel="noopener">Open the new website</a></p>
+</div></section>
+
+<section class="scene" id="g4"><div class="wrap">
+<div class="eyebrow">Handoff</div>
+<h2>When you’re ready, we’ll set it up together.</h2>
+<p class="lead">The website is yours. To put it on your domain we’d agree a few practical things — there’s no clock on any of it:</p>
+<ul class="lead" style="line-height:1.9">
+<li>Hosting and your domain, plus redirects from the old pages</li>
+<li>A backup of your current site</li>
+<li>The right booking link for each location</li>
+<li>Any third-party charges, and who looks after what at the start</li>
+</ul>
+<p class="help">Happy to do this whenever suits you.</p>
+</div></section>
+
+</main>
+<script>window.LHTEXT='Mobile Lighthouse, local test, 3 runs, Dec 22: performance 97 / 100 / 100 · LCP 1.2 s · CLS 0.003 · TBT 80–180 ms · 1.5 MB. Live site baseline (PageSpeed, Dec 19): LCP 4.1 s. Different tools, so treat as an estimate.';
+
+const LH=window.LH||{};
+const OPS=[
+{t:"First impression",w:["The first screen should feel like the café, not a template."],c:["Real pour footage, your crest and two clear actions."],y:["Guests decide in seconds whether a place feels like brunch or a chain."],b:"../../assets/compare/before_home.webp",a:"../../assets/compare/after_home.webp"},
+{t:"Menu",w:["The menu was four flat images — hard to read on a phone and invisible to search."],c:["Readable sections, with each dish as real text."],y:["Guests read it standing in line; Google can read it too."],b:"../../assets/compare/before_menu.webp",a:"../../assets/compare/after_menu.webp"},
+{t:"Locations",w:["Two cafés, one path from ‘where’ to ‘go’."],c:["Each location has its own address, phone number and directions: Mid Beach, 3865 Indian Creek Dr · South Beach, 803 5th St (Upsun Hotel)."],y:["A guest should land on the right café’s details.","Booking links will be confirmed with you for each location."],n:"New section — no like-for-like ‘before’ screen, so none is shown."},
+{t:"Speed",w:["The previous site was slow to show its main content on a phone."],c:["Lighter pages and modern image formats."],y:["Fewer guests leave before they read a word."],n:"Baseline: Google PageSpeed on the live site, Dec 19, 2026 — mobile score 66, main content after 4.1 s. New build: three local Lighthouse mobile runs on Dec 22 — see below. Different setups, so treat the comparison as indicative; we’ll re-measure on your live domain.",x:true}];
+const ob=document.getElementById('opbody');
+function li(a){return a.map(x=>`<li>${x}</li>`).join('')}
+function showOp(i){const o=OPS[i];let pics=o.b?`<div class="ba"><figure><b>Before · live site</b><img class="pic" src="${o.b}" alt="${o.t} before" loading="lazy"></figure><figure><b>After · new build</b><img class="pic" src="${o.a}" alt="${o.t} after" loading="lazy"></figure></div>`:'';
+let sp=o.x?`<div class="card" style="margin-top:16px"><small>New build · local Lighthouse mobile, 3 runs</small><div class="big" id="lhv">…</div></div>`:'';
+ob.innerHTML=`<div class="wwm"><div><b>What we wanted to improve</b><ul style="margin:6px 0 0;padding-left:18px">${li(o.w)}</ul></div><div><b>What we changed</b><ul style="margin:6px 0 0;padding-left:18px">${li(o.c)}</ul></div><div><b>Why it matters</b><ul style="margin:6px 0 0;padding-left:18px">${li(o.y)}</ul></div></div>${pics}${sp}<p class="cap">${o.n||'Screenshots dated Dec 21, 2026 · same 1440×900 desktop view · current live site vs. preview build.'}</p>`;
+document.querySelectorAll('#optabs button').forEach((b,k)=>b.setAttribute('aria-selected',k==i));
+if(o.x)document.getElementById('lhv').textContent=window.LHTEXT||'—'}
+document.querySelectorAll('#optabs button').forEach(b=>b.onclick=()=>showOp(+b.dataset.i));showOp(0);
+
+</script>
+</body></html>
