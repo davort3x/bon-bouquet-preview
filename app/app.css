@@ -5,18 +5,19 @@
 
 :root {
   --bg: #FAF6F0;
-  --surface: #FFFFFF;
+  --surface: #F6F1E9;
   --linen: #F2EAE0;
   --stone: #E7DDD0;
-  --ink: #231A15;
+  --ink: #2E1D17;
+  --leather: #593424;
   --ink-soft: #5D4E45;
   --ink-muted: #847469;
-  --terracotta: #B95F45;
-  --terracotta-deep: #964731;
+  --terracotta: #C75D34;
+  --terracotta-deep: #A44723;
   --olive: #4E5E47;
-  --gold: #C49E62;
-  --border: rgba(35, 26, 21, 0.09);
-  --border-strong: rgba(35, 26, 21, 0.16);
+  --gold: #C8A15E;
+  --border: rgba(46, 29, 23, 0.10);
+  --border-strong: rgba(46, 29, 23, 0.17);
 
   --font-serif: 'Cormorant Garamond', Georgia, serif;
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -528,14 +529,43 @@ img { display: block; max-width: 100%; }
 }
 .bag-bar.is-hidden { opacity: 0; transform: translateY(16px); pointer-events: none; }
 
-/* Photo Latte Mini Studio */
+/* Photo Latte Mini Studio — Frameless Unified Tabletop Blend */
+#view-latte {
+  background: linear-gradient(180deg, #DBD2C5 0%, #D2C7B7 55%, #CBC0AF 100%);
+  margin: -18px -18px 0;
+  padding: 18px 18px 28px;
+  min-height: calc(100% + 18px);
+}
+#view-latte .cat-pill {
+  background: rgba(246, 240, 231, 0.62);
+  border-color: rgba(46, 29, 23, 0.16);
+  color: var(--ink);
+}
+#view-latte .cat-pill.is-active {
+  background: var(--leather);
+  border-color: var(--leather);
+  color: #FAF6F0;
+}
+#view-latte .p-btn-soft {
+  background: rgba(246, 240, 231, 0.66);
+  border: 1px solid rgba(46, 29, 23, 0.14);
+}
 .app-latte-box {
-  width: 248px;
-  height: 248px;
-  margin: 0 auto 14px;
-  border-radius: 22px;
+  width: 284px;
+  height: 284px;
+  margin: 0 auto 10px;
+  border-radius: 0;
   overflow: hidden;
-  box-shadow: 0 14px 32px rgba(35, 26, 21, 0.14);
+  box-shadow: none;
+  background: transparent;
+  -webkit-mask-image:
+    linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%),
+    linear-gradient(180deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%),
+    linear-gradient(180deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+  mask-composite: intersect;
 }
 #appLatteCanvas { width: 100%; height: 100%; display: block; }
 
