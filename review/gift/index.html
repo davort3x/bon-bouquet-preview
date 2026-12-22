@@ -1,134 +1,151 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><title>A Christmas gift for Bon Bouquet — private preview</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>A Christmas gift for Bon Bouquet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<script>try{sessionStorage.setItem('bb_intro_seen','1')}catch(e){}</script>
 <style>
-:root{--cream:#F6F1E9;--esp:#2B1B14;--leather:#593424;--terra:#B5603E;--gold:#B8935A;--mut:#6B574B;--card:#FBF8F2;--line:#E3D8C8}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
-body{margin:0;background:var(--cream);color:var(--esp);font:400 17px/1.55 "Jost",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}
-h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.1;margin:0 0 .5em}
-h1{font-size:clamp(2.4rem,7vw,5rem)}h2{font-size:clamp(1.9rem,4.6vw,3.2rem)}h3{font-size:1.35rem}
-a{color:inherit}
-.scene{min-height:100vh;min-height:100svh;padding:88px max(20px,5vw) 64px;display:flex;flex-direction:column;justify-content:center;position:relative}
-.wrap{width:100%;max-width:1120px;margin:0 auto}
-.eyebrow{font:500 .75rem/1 "Jost",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--terra);margin-bottom:18px}
-.lead{font-size:clamp(1.05rem,2vw,1.3rem);color:var(--mut);max-width:60ch}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 28px;border-radius:999px;background:var(--leather);color:var(--cream);text-decoration:none;font-weight:500;letter-spacing:.04em;border:0;cursor:pointer;font-size:1rem;font-family:inherit}
-.btn:hover{background:var(--esp)}
-.btn.ghost{background:transparent;color:var(--leather);border:1px solid var(--leather)}
-:focus-visible{outline:3px solid var(--terra);outline-offset:3px}
-nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:14px max(20px,5vw);background:rgba(246,241,233,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);font-size:.8rem;letter-spacing:.14em;text-transform:uppercase}
-nav .chap a{text-decoration:none;margin-left:20px;color:var(--mut);min-height:44px;display:inline-flex;align-items:center}
-nav .chap a[aria-current=true]{color:var(--esp);border-bottom:1px solid var(--terra)}
-.dark{background:var(--esp);color:var(--cream)}.dark .lead,.dark .eyebrow+h2+.lead{color:#D8CBB9}.dark .eyebrow{color:var(--gold)}
-.dark .btn{background:var(--cream);color:var(--esp)}
-.sep{display:inline-block;padding:4px 12px;border:1px solid var(--gold);color:var(--gold);border-radius:99px;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase}
-.grid{display:grid;gap:22px}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:1fr 1fr}.g4{grid-template-columns:repeat(4,1fr)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
-.dark .card{background:#3A271E;border-color:#5a4234}
-.card small{display:block;color:var(--terra);letter-spacing:.14em;text-transform:uppercase;font-size:.7rem;margin-bottom:8px}
-.pic{width:100%;display:block;border-radius:12px;border:1px solid var(--line);background:#fff0}
-.cap{font-size:.78rem;color:var(--mut);margin-top:8px}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 20px}
-.tabs button{min-height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--line);background:var(--card);cursor:pointer;font:inherit;font-size:.9rem;color:var(--esp)}
-.tabs button[aria-selected=true]{background:var(--leather);color:var(--cream);border-color:var(--leather)}
-.ba{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:8px}
-.ba figure{margin:0}.ba b{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;display:block;margin-bottom:6px;color:var(--mut)}
-.wwm{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}
-.wwm div{border-top:2px solid var(--terra);padding-top:10px}.wwm b{display:block;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--terra)}
-.phone{width:min(100%,340px);aspect-ratio:9/18.5;border-radius:38px;border:8px solid var(--esp);overflow:hidden;background:#fff;margin:0 auto;box-shadow:0 30px 60px rgba(43,27,20,.25)}
-.phone iframe{width:100%;height:100%;border:0}
-.steps{list-style:none;padding:0;margin:0;display:grid;gap:10px}
-.steps li button{width:100%;text-align:left;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--card);cursor:pointer;font:inherit;color:var(--esp);min-height:56px}
-.steps li button[aria-pressed=true]{border-color:var(--terra);box-shadow:inset 3px 0 0 var(--terra)}
-.steps b{display:block}.steps span{font-size:.85rem;color:var(--mut)}
-.tag{display:inline-block;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;padding:3px 10px;border-radius:99px;background:#EADFCF;color:var(--leather);margin-right:6px}
-.tag.sim{background:#F3D9CC;color:#8A3E1F}
-.wallet{background:#1d1410;color:var(--cream);border-radius:18px;padding:18px;margin:14px 0;border:1px dashed var(--gold)}
-.loop{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:28px}
-.loop span{padding:10px 20px;border-radius:99px;border:1px solid var(--gold);font-size:.95rem}.loop i{color:var(--gold);font-style:normal}
-label{display:block;font-size:.82rem;color:var(--mut);margin-bottom:4px}
-input[type=number]{width:100%;min-height:48px;border-radius:10px;border:1px solid var(--line);padding:0 12px;font:inherit;background:#fff0;color:var(--esp)}
-.out{font-family:"Cormorant Garamond",Georgia,serif;font-size:2rem}
-.pilot{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:28px 0}
-.sig{position:absolute;bottom:20px;right:max(20px,5vw);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;opacity:.6}
-.nojs-note{display:none}
-@media (max-width:860px){.g3,.g2,.g4,.pilot,.wwm,.ba{grid-template-columns:1fr}nav .chap a{margin-left:12px}.scene{padding-top:80px}}
-@media (max-width:520px){nav>span:first-child{display:none}nav{justify-content:center}nav .chap a{white-space:nowrap}}
-@media (max-width:420px){body{font-size:16px}nav{font-size:.68rem}nav .chap a{margin-left:8px}}
+:root{--espresso:#150F0B;--card:#1F1611;--ivory:#FAF6F0;--terracotta:#C75D34;--terracotta-deep:#A44723;--gold:#CFA866;--line:rgba(207,168,102,.28);--ease:cubic-bezier(.22,1,.36,1)}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(circle at 82% 0%,rgba(199,93,52,.18),transparent 48%) no-repeat,var(--espresso);color:var(--ivory);font-family:'Jost',-apple-system,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(20px,4.2vw,56px)}
+h1,h2{margin:0;font-family:'Cinzel',Georgia,serif;font-weight:400;text-transform:uppercase;letter-spacing:.05em;line-height:1.1}
+h1{font-size:clamp(32px,4.6vw,60px)}
+h2{font-size:clamp(24px,2.8vw,38px)}
+.it{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;text-transform:none;letter-spacing:.01em;color:#F2AE80;font-size:1.12em}
+.hero{padding:clamp(56px,8vw,112px) 0 clamp(28px,4vw,48px);text-align:center;}
+.rule{width:64px;height:1px;background:var(--gold);margin:28px auto 0;opacity:.8}
+
+/* devices */
+.stage{display:flex;justify-content:center;align-items:flex-end;gap:clamp(20px,3.4vw,56px);padding:clamp(24px,4vw,56px) 0 20px}
+.laptop{flex:1 1 auto;max-width:860px;min-width:0}
+.lid{border:1px solid var(--line);border-radius:16px 16px 6px 6px;background:#0c0806;padding:clamp(8px,1vw,14px);box-shadow:0 36px 90px rgba(0,0,0,.55)}
+.base{height:12px;margin:0 -4%;background:linear-gradient(#2a1d15,#1a120d);border:1px solid var(--line);border-top:0;border-radius:0 0 22px 22px}
+.phone{flex:0 0 clamp(190px,19vw,250px)}
+.pbody{border:1px solid var(--line);border-radius:38px;background:#0c0806;padding:10px;box-shadow:0 36px 90px rgba(0,0,0,.55)}
+.screen{position:relative;overflow:hidden;background:var(--espresso)}
+.lid .screen{border-radius:6px}
+.pbody .screen{border-radius:28px}
+.screen iframe{position:absolute;top:0;left:0;border:0;transform-origin:0 0;background:var(--espresso)}
+.cap{text-align:center;font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:rgba(250,246,240,.6);margin:22px 0 0}
+.btns{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:13px 28px;border-radius:999px;font-size:12.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;border:1px solid transparent;transition:transform .25s var(--ease),background .25s,border-color .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn-p{background:var(--terracotta);color:#FFFDF9;box-shadow:0 10px 26px rgba(199,93,52,.28)}
+.btn-p:hover{background:var(--terracotta-deep)}
+.btn-o{border-color:rgba(250,246,240,.34);color:var(--ivory)}
+.btn-o:hover{background:rgba(250,246,240,.10);border-color:var(--ivory)}
+
+/* slider */
+.sec{padding:clamp(64px,8vw,112px) 0 clamp(56px,7vw,96px);border-top:1px solid rgba(250,246,240,.10);margin-top:clamp(40px,6vw,80px)}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:20px;margin-bottom:28px}
+.tabs{display:inline-flex;background:rgba(250,246,240,.06);border:1px solid rgba(250,246,240,.12);border-radius:999px;padding:4px;gap:4px}
+.tab{border:0;background:transparent;color:rgba(250,246,240,.74);font:500 12px 'Jost',sans-serif;letter-spacing:.12em;text-transform:uppercase;min-height:44px;padding:0 22px;border-radius:999px;cursor:pointer;transition:background .25s,color .25s}
+.tab.on{background:var(--terracotta);color:#FFFDF9}
+.cmp{position:relative;width:100%;aspect-ratio:16/10;border-radius:22px;overflow:hidden;border:1px solid var(--line);box-shadow:0 28px 72px rgba(0,0,0,.48);background:#100B08;user-select:none;-webkit-user-select:none;touch-action:pan-y;cursor:ew-resize}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;pointer-events:none}
+.aw{position:absolute;inset:0;clip-path:inset(0 0 0 var(--pos,50%))}
+.dv{position:absolute;top:0;bottom:0;left:var(--pos,50%);width:2px;background:var(--gold);transform:translateX(-50%);pointer-events:none;box-shadow:0 0 18px rgba(0,0,0,.65)}
+.hd{position:absolute;top:50%;left:var(--pos,50%);transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;background:var(--espresso);border:2px solid var(--gold);display:grid;place-items:center;font-size:16px;letter-spacing:-1px;box-shadow:0 10px 28px rgba(0,0,0,.55);pointer-events:none}
+.bd{position:absolute;top:16px;padding:6px 14px;border-radius:999px;font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);pointer-events:none}
+.bd.b{left:16px;background:rgba(21,15,11,.78);border:1px solid rgba(250,246,240,.22);color:rgba(250,246,240,.85)}
+.bd.a{right:16px;background:rgba(199,93,52,.9);border:1px solid rgba(255,253,249,.3);color:#FFFDF9}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;z-index:4}
+.cmp:has(input:focus-visible){outline:2px solid var(--gold);outline-offset:3px}
+.hint{text-align:center;margin:16px 0 0;font-size:13px;color:rgba(250,246,240,.62)}
+
+footer{padding:44px 0 56px;border-top:1px solid rgba(250,246,240,.10);text-align:center;font-size:13px;color:rgba(250,246,240,.6);line-height:1.8}
+footer b{font-weight:500;color:var(--gold);letter-spacing:.14em;text-transform:uppercase;font-size:11.5px}
+
+@media(max-width:820px){
+  .laptop{display:none}
+  .stage{padding-top:20px}
+  .phone{flex-basis:min(260px,72vw)}
+  .btn{width:100%;max-width:340px}
+  .bd{font-size:9.5px;padding:5px 10px;top:10px}.bd.b{left:10px}.bd.a{right:10px}
+  .hd{width:44px;height:44px;font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
-<style>
-.frame{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card);box-shadow:0 20px 50px rgba(43,27,20,.12)}
-.frame iframe{width:100%;border:0;display:block}
-.phone2{width:min(100%,300px);aspect-ratio:9/18;border-radius:34px;border:7px solid var(--esp);overflow:hidden;margin:0 auto;box-shadow:0 20px 50px rgba(43,27,20,.2)}
-.phone2 iframe{width:100%;height:100%;border:0}
-table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}th{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);font-weight:500}
-.big{font:400 clamp(2rem,5vw,3.2rem)/1.1 "Jost",sans-serif;letter-spacing:-.02em;font-variant-numeric:lining-nums}
-.help{font-size:.82rem;color:var(--mut)}.warn{color:#8A3E1F}
-select{min-height:44px;border-radius:10px;border:1px solid var(--line);background:transparent;padding:0 10px;font:inherit;color:var(--esp)}
-</style>
-</head><body>
-<nav aria-label="Presentation"><span>Bon Bouquet <span style="opacity:.5">·</span> a Christmas gift</span><span class="chap"><a href="#g2">Improvements</a><a href="#g3">Experience</a></span></nav>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <h1>A Christmas gift<br>for <span class="it">Bon Bouquet.</span></h1>
+  <div class="rule" aria-hidden="true"></div>
+</div></header>
+
 <main>
+<section class="wrap" aria-label="Preview of the new website">
+  <div class="stage">
+    <div class="laptop"><div class="lid"><div class="screen" id="lscreen" role="img" aria-label="Laptop preview of the new Bon Bouquet website"></div></div><div class="base" aria-hidden="true"></div></div>
+    <div class="phone"><div class="pbody"><div class="screen" id="pscreen" role="img" aria-label="Phone preview of the new Bon Bouquet website"></div></div></div>
+  </div>
+  <p class="cap">Preview · Live and scrollable</p>
+  <div class="btns">
+    <a class="btn btn-p" href="../../site/?intro=1">Open the new website</a>
+    <a class="btn btn-o" href="../../site/menu/index.html">Browse menu</a>
+  </div>
+  <noscript><p class="hint">The preview needs JavaScript. Use the buttons above to open the website directly.</p></noscript>
+</section>
 
-<section class="scene" id="g1"><div class="wrap">
-<div class="eyebrow">TETT.web</div>
-<h1>A Christmas gift<br>for Bon Bouquet.</h1>
-<p class="lead">Mark, I built you a new website. It’s yours — no strings attached.</p>
-<div class="grid g2" style="margin-top:30px;align-items:center">
-<div class="frame"><iframe title="Your new website, preview" src="../../site/" style="height:min(520px,60vh)" loading="lazy"></iframe></div>
-<div><div class="phone2"><iframe title="Your new website on a phone, preview" src="../../site/" loading="lazy"></iframe></div></div></div>
-<p style="margin-top:26px"><a class="btn" href="../../site/" target="_blank" rel="noopener">Explore your new website</a> <span class="help" style="margin-left:10px">Preview build · not the live domain</span></p>
+<section class="sec" id="before-after"><div class="wrap">
+  <div class="sh">
+    <h2>Drag to compare<br><span class="it">Before &amp; After.</span></h2>
+    <div class="tabs" role="tablist" aria-label="Choose page to compare">
+      <button type="button" class="tab on" role="tab" aria-selected="true" data-p="home">Homepage</button>
+      <button type="button" class="tab" role="tab" aria-selected="false" data-p="menu">The Menu</button>
+    </div>
+  </div>
+  <div class="cmp" id="cmp" style="--pos:50%">
+    <img id="ib" src="../../assets/compare/before_home.webp" alt="Current Bon Bouquet website" width="1440" height="900">
+    <div class="aw"><img id="ia" src="../../assets/compare/after_home.webp" alt="New Bon Bouquet website" width="1440" height="900"></div>
+    <span class="bd b">Before · Current site</span><span class="bd a">After · New website</span>
+    <div class="dv" aria-hidden="true"></div><div class="hd" aria-hidden="true">&#8592;&#8594;</div>
+    <input id="rg" type="range" min="2" max="98" value="50" step="0.5" aria-label="Slide to compare the current website and the new website">
+  </div>
+  <p class="hint">Drag the gold handle — or switch to The Menu.</p>
 </div></section>
-
-<section class="scene" id="g2"><div class="wrap">
-<div class="eyebrow">What we noticed</div>
-<h2>Four things we made better.</h2>
-<div class="tabs" role="tablist" aria-label="Improvements" id="optabs">
-<button role="tab" aria-selected="true" data-i="0">First impression</button><button role="tab" aria-selected="false" data-i="1">Menu</button><button role="tab" aria-selected="false" data-i="2">Locations</button><button role="tab" aria-selected="false" data-i="3">Speed</button></div>
-<div id="opbody" aria-live="polite"></div>
-<noscript><div class="wwm" style="grid-template-columns:1fr;margin-top:20px"><div><b>First impression</b>The home screen now shows the café, with real pour footage and your crest.</div><div><b>Menu</b>Four flat images became readable, searchable text.</div><div><b>Locations</b>Each location has its own address, phone and directions.</div><div><b>Speed</b>Baseline captured Dec 19, 2026; new-build figures are in the “Speed” tab with JavaScript on.</div></div></noscript>
-</div></section>
-
-<section class="scene dark" id="g3"><div class="wrap">
-<span class="sep">Preview</span>
-<h2 style="margin-top:18px">Try it yourself.</h2>
-<p class="lead">Open it on your laptop, then on your phone. Nothing here takes a booking or an order — it’s a preview.</p>
-<p style="margin-top:28px"><a class="btn" href="../../site/" target="_blank" rel="noopener">Open the new website</a></p>
-</div></section>
-
-<section class="scene" id="g4"><div class="wrap">
-<div class="eyebrow">Handoff</div>
-<h2>When you’re ready, we’ll set it up together.</h2>
-<p class="lead">The website is yours. To put it on your domain we’d agree a few practical things — there’s no clock on any of it:</p>
-<ul class="lead" style="line-height:1.9">
-<li>Hosting and your domain, plus redirects from the old pages</li>
-<li>A backup of your current site</li>
-<li>The right booking link for each location</li>
-<li>Any third-party charges, and who looks after what at the start</li>
-</ul>
-<p class="help">Happy to do this whenever suits you.</p>
-</div></section>
-
 </main>
-<script>window.LHTEXT='Mobile Lighthouse, local test, 3 runs, Dec 22: performance 97 / 100 / 100 · LCP 1.2 s · CLS 0.003 · TBT 80–180 ms · 1.5 MB. Live site baseline (PageSpeed, Dec 19): LCP 4.1 s. Different tools, so treat as an estimate.';
 
-const LH=window.LH||{};
-const OPS=[
-{t:"First impression",w:["The first screen should feel like the café, not a template."],c:["Real pour footage, your crest and two clear actions."],y:["Guests decide in seconds whether a place feels like brunch or a chain."],b:"../../assets/compare/before_home.webp",a:"../../assets/compare/after_home.webp"},
-{t:"Menu",w:["The menu was four flat images — hard to read on a phone and invisible to search."],c:["Readable sections, with each dish as real text."],y:["Guests read it standing in line; Google can read it too."],b:"../../assets/compare/before_menu.webp",a:"../../assets/compare/after_menu.webp"},
-{t:"Locations",w:["Two cafés, one path from ‘where’ to ‘go’."],c:["Each location has its own address, phone number and directions: Mid Beach, 3865 Indian Creek Dr · South Beach, 803 5th St (Upsun Hotel)."],y:["A guest should land on the right café’s details.","Booking links will be confirmed with you for each location."],n:"New section — no like-for-like ‘before’ screen, so none is shown."},
-{t:"Speed",w:["The previous site was slow to show its main content on a phone."],c:["Lighter pages and modern image formats."],y:["Fewer guests leave before they read a word."],n:"Baseline: Google PageSpeed on the live site, Dec 19, 2026 — mobile score 66, main content after 4.1 s. New build: three local Lighthouse mobile runs on Dec 22 — see below. Different setups, so treat the comparison as indicative; we’ll re-measure on your live domain.",x:true}];
-const ob=document.getElementById('opbody');
-function li(a){return a.map(x=>`<li>${x}</li>`).join('')}
-function showOp(i){const o=OPS[i];let pics=o.b?`<div class="ba"><figure><b>Before · live site</b><img class="pic" src="${o.b}" alt="${o.t} before" loading="lazy"></figure><figure><b>After · new build</b><img class="pic" src="${o.a}" alt="${o.t} after" loading="lazy"></figure></div>`:'';
-let sp=o.x?`<div class="card" style="margin-top:16px"><small>New build · local Lighthouse mobile, 3 runs</small><div class="big" id="lhv">…</div></div>`:'';
-ob.innerHTML=`<div class="wwm"><div><b>What we wanted to improve</b><ul style="margin:6px 0 0;padding-left:18px">${li(o.w)}</ul></div><div><b>What we changed</b><ul style="margin:6px 0 0;padding-left:18px">${li(o.c)}</ul></div><div><b>Why it matters</b><ul style="margin:6px 0 0;padding-left:18px">${li(o.y)}</ul></div></div>${pics}${sp}<p class="cap">${o.n||'Screenshots dated Dec 21, 2026 · same 1440×900 desktop view · current live site vs. preview build.'}</p>`;
-document.querySelectorAll('#optabs button').forEach((b,k)=>b.setAttribute('aria-selected',k==i));
-if(o.x)document.getElementById('lhv').textContent=window.LHTEXT||'—'}
-document.querySelectorAll('#optabs button').forEach(b=>b.onclick=()=>showOp(+b.dataset.i));showOp(0);
+<footer><div class="wrap">
+  <b>Mid Beach</b> · 3865 Indian Creek Dr<br>
+  <b>South Beach</b> · 803 5th St, Upsun Hotel
+</div></footer>
 
+<script>
+(function(){
+  var URL_='../../site/';
+  function quiet(f){try{var d=f.contentDocument;if(!d)return;var s=d.createElement('style');s.textContent='html{scrollbar-width:none}::-webkit-scrollbar{display:none}';d.head.appendChild(s)}catch(e){}}
+  function build(box,W,H,title){
+    if(!box||box.dataset.ready)return;box.dataset.ready='1';
+    var f=document.createElement('iframe');f.src=URL_;f.title=title;f.width=W;f.height=H;f.loading='lazy';f.style.width=W+'px';f.style.height=H+'px';
+    f.addEventListener('load',function(){quiet(f)});
+    box.appendChild(f);
+    function fit(){var s=box.clientWidth/W;f.style.transform='scale('+s+')';box.style.height=(H*s)+'px'}
+    fit();if(window.ResizeObserver)new ResizeObserver(fit).observe(box);else addEventListener('resize',fit);
+  }
+  var mq=matchMedia('(max-width:820px)');
+  function init(){
+    build(document.getElementById('pscreen'),390,844,'New website on a phone');
+    if(!mq.matches)build(document.getElementById('lscreen'),1440,900,'New website on a laptop');
+  }
+  init();mq.addEventListener&&mq.addEventListener('change',init);
+
+  var cmp=document.getElementById('cmp'),rg=document.getElementById('rg'),ib=document.getElementById('ib'),ia=document.getElementById('ia');
+  var P={home:['before_home','after_home','Current Bon Bouquet homepage','New Bon Bouquet homepage'],menu:['before_menu','after_menu','Current Bon Bouquet menu','New Bon Bouquet menu']};
+  function setPos(v){v=Math.max(2,Math.min(98,+v));cmp.style.setProperty('--pos',v+'%');rg.value=v}
+  rg.addEventListener('input',function(e){setPos(e.target.value)});
+  document.querySelectorAll('.tab').forEach(function(t){t.addEventListener('click',function(){
+    var p=P[t.dataset.p];document.querySelectorAll('.tab').forEach(function(x){var on=x===t;x.classList.toggle('on',on);x.setAttribute('aria-selected',on)});
+    ib.src='../../assets/compare/'+p[0]+'.webp';ia.src='../../assets/compare/'+p[1]+'.webp';ib.alt=p[2];ia.alt=p[3];setPos(50)})});
+})();
 </script>
-</body></html>
+</body>
+</html>

@@ -6,9 +6,9 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Bouquet Club · Guest → Staff → Owner (private demo)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600&family=Jost:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--cream:#F6F1E9;--esp:#2B1B14;--leather:#593424;--terra:#B5603E;--gold:#B8935A;--mut:#6B574B;--card:#FBF8F2;--line:#E3D8C8;--ok:#3F6B3A;--err:#9C2F1F}
+:root{--cream:#F6F1E9;--esp:#2B1B14;--leather:#593424;--terra:#B5603E;--gold:#B8935A;--mut:#6B574B;--card:#FBF8F2;--line:rgba(250,246,240,.14);--ok:#3F6B3A;--err:#9C2F1F}
 *{box-sizing:border-box}
 body{margin:0;background:var(--cream);color:var(--esp);font:400 16px/1.5 "Jost",system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:lining-nums}
 h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;margin:0}
@@ -62,6 +62,7 @@ details summary{min-height:44px;display:flex;align-items:center;cursor:pointer;c
 @media(max-width:1100px){.panels{grid-template-columns:1fr}.tabs{display:flex}.pn[hidden]{display:none}}
 @media(max-width:520px){.kpis{grid-template-columns:1fr 1fr}}
 </style>
+<link rel="stylesheet" href="../dark.css">
 </head>
 <body>
 <header><div class="wrap hd">
@@ -196,8 +197,8 @@ const weekly=P===90,step=weekly?7*DAY:DAY,n=weekly?13:P;const bins=Array.from({l
 const L=e=>F.loc==='all'||e.loc===F.loc;const Vs=S.events.filter(e=>e.type==='visit'&&L(e));
 const cnt=bins.map(b=>Vs.filter(e=>e.t>=b&&e.t<b+step).length);const top=Math.max(4,Math.ceil(Math.max(...cnt)/2)*2);
 $('ochartt').textContent=`Recorded visits per ${weekly?'week':'day'} · last ${P} days`;
-let sv='';[0,top/2,top].forEach(t=>{const y=150-t/top*120;sv+=`<line x1="40" x2="630" y1="${y}" y2="${y}" stroke="#E3D8C8"/><text x="32" y="${y+4}" text-anchor="end" font-size="12" fill="#6B574B">${t}</text>`});
-const bw=Math.max(4,(590/n)*.65);sv+=cnt.map((c,i)=>{const x=46+i*(590/n),h=c/top*120;return `<rect x="${x}" y="${150-h}" width="${bw}" height="${Math.max(h,c?2:0)}" rx="3" fill="#B5603E"/>`+(i%Math.ceil(n/6)===0?`<text x="${x+bw/2}" y="172" text-anchor="middle" font-size="11" fill="#6B574B">${D(bins[i])}</text>`:'')}).join('');
+let sv='';[0,top/2,top].forEach(t=>{const y=150-t/top*120;sv+=`<line x1="40" x2="630" y1="${y}" y2="${y}" stroke="rgba(250,246,240,.14)"/><text x="32" y="${y+4}" text-anchor="end" font-size="12" fill="rgba(250,246,240,.62)">${t}</text>`});
+const bw=Math.max(4,(590/n)*.65);sv+=cnt.map((c,i)=>{const x=46+i*(590/n),h=c/top*120;return `<rect x="${x}" y="${150-h}" width="${bw}" height="${Math.max(h,c?2:0)}" rx="3" fill="#C75D34"/>`+(i%Math.ceil(n/6)===0?`<text x="${x+bw/2}" y="172" text-anchor="middle" font-size="11" fill="rgba(250,246,240,.62)">${D(bins[i])}</text>`:'')}).join('');
 $('ochart').innerHTML=sv;
 const nx=$('onext');nx.hidden=S.events.length>0;nx.innerHTML='<b>Zero data — next steps to start measuring</b><ol><li>Agree the baseline and the meaning of “returned”</li><li>Choose one simple reward and the eligible-purchase rule</li><li>Walk the team through the counter screen</li><li>Choose success thresholds together after the baseline</li></ol>';
 const lg=S.events.filter(e=>L(e)&&e.type!=='open').slice(-5).reverse();$('olog').innerHTML=lg.length?'<div class="sub" style="padding-top:8px"><b>Recent activity</b></div>'+lg.map(e=>`<div><span>${e.name} · ${e.code} · ${LOC[e.loc]}</span><span>${{join:'Joined',visit:'Visit recorded (+'+EARN+')',redeem:'Reward redeemed'}[e.type]} · ${D(e.t)} ${new Date(e.t).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})}</span></div>`).join(''):'';
