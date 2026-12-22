@@ -14,10 +14,83 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%231B130F'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='18' fill='%23C8A15E' font-family='Georgia,serif'%3EB%3C/text%3E%3C/svg%3E" />
   <link rel="stylesheet" href="../styles.css" />
   <style>
-    .menu-hero { padding: 124px 0 34px; border-bottom: 1px solid var(--border); }
+    .menu-hero { padding: 112px 0 34px; border-bottom: 1px solid var(--border); }
+    .brasserie-masthead {
+      border-top: 1px solid rgba(199, 93, 52, 0.55);
+      border-bottom: 1px solid rgba(199, 93, 52, 0.55);
+      padding: 22px 0 26px;
+      margin-bottom: 28px;
+      color: #A9603E;
+    }
+    .bm-top-rule {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      margin-bottom: 20px;
+      font-family: var(--font-display);
+      font-size: clamp(13px, 1.5vw, 18px);
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+    }
+    .bm-top-rule::before,
+    .bm-top-rule::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: rgba(199, 93, 52, 0.45);
+    }
+    .bm-grid {
+      display: grid;
+      grid-template-columns: 190px 1fr 220px;
+      align-items: center;
+      text-align: center;
+    }
+    .bm-crest {
+      display: flex;
+      justify-content: center;
+      padding: 4px 20px;
+      border-right: 1px solid rgba(199, 93, 52, 0.45);
+    }
+    .bm-crest img { height: 108px; width: auto; object-fit: contain; }
+    .bm-center {
+      padding: 6px 28px;
+    }
+    .bm-center h1 {
+      font-family: var(--font-display);
+      font-size: clamp(26px, 3.5vw, 46px);
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      line-height: 1.1;
+      color: #A9603E;
+      margin: 0;
+    }
+    .bm-cats {
+      margin: 12px 0 0;
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: #B47252;
+    }
+    .bm-welcome {
+      padding: 4px 20px;
+      border-left: 1px solid rgba(199, 93, 52, 0.45);
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      letter-spacing: 0.20em;
+      line-height: 1.7;
+      text-transform: uppercase;
+      color: #A9603E;
+    }
+    @media (max-width: 820px) {
+      .bm-grid { grid-template-columns: 1fr; gap: 16px; }
+      .bm-crest { border-right: none; border-bottom: 1px solid rgba(199, 93, 52, 0.30); padding-bottom: 16px; }
+      .bm-crest img { height: 86px; }
+      .bm-welcome { border-left: none; border-top: 1px solid rgba(199, 93, 52, 0.30); padding-top: 14px; }
+    }
     .menu-toolbar {
       display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between;
-      margin: 26px 0 18px;
+      margin: 22px 0 18px;
     }
     .menu-search {
       flex: 1; min-width: 220px; max-width: 400px;
@@ -61,10 +134,24 @@
 
   <main id="main-content" class="container">
     <section class="menu-hero">
-      <p class="eyebrow">Mid Beach &amp; South Beach · Served Daily 7 AM – 5 PM</p>
-      <h1 class="display-lg">All-Day Brunch &amp; Coffee</h1>
-      <p class="lead" style="margin-top:12px;">
-        Every plate crafted to order — from Callebaut Belgian chocolate crêpes and poached Benedicts to double-shot espresso and $2 Photo Lattes.
+      <div class="brasserie-masthead">
+        <div class="bm-top-rule"><span>Bonjour Miami</span></div>
+        <div class="bm-grid">
+          <div class="bm-crest">
+            <img src="../../assets/real/crest_terracotta.webp" alt="Bon Bouquet Coffee and Kitchen Est 2023" width="246" height="354" />
+          </div>
+          <div class="bm-center">
+            <h1>BON BOUQUET CAFE</h1>
+            <p class="bm-cats">Coffee &nbsp;|&nbsp; Breakfast &nbsp;|&nbsp; Lunch &nbsp;|&nbsp; Brunch</p>
+          </div>
+          <div class="bm-welcome">
+            Welcome to<br />Miami Beach's<br />Favorite<br />French Cafe
+          </div>
+        </div>
+      </div>
+
+      <p class="lead" style="margin-top:0;max-width:64ch;">
+        Served daily 7:00 AM – 5:00 PM in Mid Beach &amp; South Beach. Every plate crafted to order — from Callebaut Belgian chocolate crêpes and poached Benedicts to double-shot espresso and $2 Photo Lattes.
       </p>
       <div class="menu-toolbar">
         <input type="search" id="menuSearch" class="menu-search" placeholder="Search crepes, benedict, matcha, pistachio..." aria-label="Search menu items" />

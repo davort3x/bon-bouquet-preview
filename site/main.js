@@ -175,7 +175,7 @@ if (!prefersReduced && storyChapters.length) {
 const canvas = document.getElementById('photoLatteCanvas');
 const ctx = canvas ? canvas.getContext('2d') : null;
 const cupImg = new Image();
-cupImg.src = '../assets/img/latte_cup_top.webp?v=9';
+cupImg.src = '../assets/img/latte_cup_top.webp?v=10';
 
 const presetSources = {
   portrait: '../assets/img/latte_sample_portrait.webp',
