@@ -300,8 +300,54 @@
     .stage-card h3 { font-size: 25px; color: var(--ink); }
     .stage-card p { margin: 0; font-size: 14.5px; color: var(--ink-soft); }
 
+    /* Branded Table QR Showcase */
+    .qr-showcase {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: clamp(28px, 4.5vw, 56px);
+      align-items: center;
+      margin-top: 32px;
+      background: rgba(250, 246, 240, 0.04);
+      border: 1px solid var(--border-dark);
+      border-radius: 24px;
+      padding: clamp(24px, 4vw, 44px);
+    }
+    .qr-card-frame {
+      background: #F6F1E9;
+      border-radius: 18px;
+      padding: 12px;
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.42);
+    }
+    .qr-card-frame img {
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      display: block;
+    }
+    .qr-points {
+      list-style: none;
+      margin: 20px 0 26px;
+      padding: 0;
+      display: grid;
+      gap: 12px;
+    }
+    .qr-points li {
+      position: relative;
+      padding-left: 22px;
+      font-size: 15px;
+      color: rgba(250, 246, 240, 0.84);
+    }
+    .qr-points li::before {
+      content: '✦';
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--gold);
+    }
+
     @media (max-width: 960px) {
-      .thesis-grid, .stages-grid, .calc-grid { grid-template-columns: 1fr; }
+      .thesis-grid, .stages-grid, .calc-grid, .qr-showcase { grid-template-columns: 1fr; }
+      .qr-card-frame { max-width: 340px; margin: 0 auto; }
       .psych-grid { grid-template-columns: 1fr; }
     }
   </style>
@@ -463,27 +509,57 @@
       </div>
     </section>
 
+    <!-- 2.5 BRANDED TABLE QR CARD (SCAN LIVE RIGHT NOW) -->
+    <section class="section" style="padding-top:0;">
+      <div class="container">
+        <p class="eyebrow">Ready for Every Table · Scan Live Right Now</p>
+        <h2 class="display-md">From marble table to <span class="italic-gold">guest's home screen in 2 taps.</span></h2>
+
+        <div class="qr-showcase">
+          <div class="qr-card-frame">
+            <img src="../assets/qr/bon_bouquet_table_card_print.webp" alt="Bon Bouquet Branded Table QR Card — Scan to open The Bouquet Club" width="1200" height="1680" loading="lazy" />
+          </div>
+          <div>
+            <span class="eyebrow" style="margin-bottom:8px;">Print-Ready Hospitality Asset Included</span>
+            <h3 style="font-size:32px;line-height:1.15;color:var(--ivory);">Point your iPhone camera at this card right now.</h3>
+            <p class="lead" style="margin:14px 0 0;">
+              No App Store search, no password wall, no friction. Guests scan this custom-branded Bon Bouquet QR card at the table, browse the live menu, preview their $2 Photo Latte, and save the app full-screen to their iPhone or Android home screen.
+            </p>
+            <ul class="qr-points">
+              <li><strong>Zero-friction launch:</strong> Opens full-screen without Safari/Chrome bars — feels native from second one.</li>
+              <li><strong>Apple &amp; Google Wallet ready:</strong> One-tap Bouquet Club Pass pops up on the guest's lock screen automatically when they walk near Mid Beach or South Beach.</li>
+              <li><strong>Built for busy service:</strong> Once connected to your POS (Toast / Square), Petals earn automatically on card swipe — zero extra taps for your cashiers.</li>
+            </ul>
+            <div class="btn-row" style="margin-top:0;">
+              <a href="../assets/qr/bon_bouquet_table_card_print.png" download="Bon-Bouquet-Table-QR-Card-Print.png" class="btn btn-primary">Download 5&times;7 Table Card (PNG)</a>
+              <a href="../assets/qr/bon_bouquet_table_qr.png" download="Bon-Bouquet-Branded-QR.png" class="btn btn-outline">Download Branded QR Only</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- 3. ZERO-RISK 3-STAGE ROLLOUT -->
     <section class="section section-ivory">
       <div class="container">
-        <p class="eyebrow">Built to Scale With You</p>
-        <h2 class="display-md">Zero risk today. <span class="italic-gold">Full iOS &amp; Android tomorrow.</span></h2>
+        <p class="eyebrow">Fast-Track Live Launch</p>
+        <h2 class="display-md">Live website in 48 hours. <span class="italic-gold">Live loyalty in 1–2 weeks.</span></h2>
 
         <div class="stages-grid">
           <div class="stage-card">
-            <span class="stage-tag">Phase 01 · Ready Now</span>
-            <h3>Instant Table-QR Web App</h3>
-            <p>Works immediately on every iPhone &amp; Android with zero App Store download friction. Put a gold QR coaster on every table — guests save it to their home screen in 2 taps.</p>
+            <span class="stage-tag">Week 01 · Live in 48 Hours</span>
+            <h3>Flagship Site + Table QR</h3>
+            <p>Launch <strong>cafebonbouquet.com</strong> with unified bookings, live searchable menu, and this branded QR card on every table so guests start using the Photo Latte Studio immediately.</p>
           </div>
           <div class="stage-card">
-            <span class="stage-tag">Phase 02 · Native Release</span>
-            <h3>App Store &amp; Google Play</h3>
-            <p>Package the exact same experience as a native iOS &amp; Android app with Apple Wallet loyalty passes and targeted push notifications for slow weekday mornings.</p>
+            <span class="stage-tag">Weeks 02–03 · Live Loyalty</span>
+            <h3>POS Sync + Apple Wallet Pass</h3>
+            <p>Connect directly to your POS (Toast / Square) so Bouquet Petals earn automatically with zero cashier slowdown — plus an Apple &amp; Google Wallet card that alerts guests near both cafés.</p>
           </div>
           <div class="stage-card">
-            <span class="stage-tag">Phase 03 · Full POS Sync</span>
-            <h3>Toast / Square + Resy Integration</h3>
-            <p>Connect directly to your POS so Petals accrue automatically on every card swipe, Order Ahead prints straight to the espresso bar, and Gift Cards sell 24/7.</p>
+            <span class="stage-tag">Phase 03 · Scale</span>
+            <h3>Native App Store &amp; Widgets</h3>
+            <p>When your member base scales, wrap the exact same codebase into native iOS &amp; Android apps with home-screen widgets and automated weekday push offers.</p>
           </div>
         </div>
 
