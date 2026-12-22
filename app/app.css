@@ -529,12 +529,12 @@ img { display: block; max-width: 100%; }
 }
 .bag-bar.is-hidden { opacity: 0; transform: translateY(16px); pointer-events: none; }
 
-/* Photo Latte Mini Studio — Frameless Unified Tabletop Blend */
-#view-latte {
+/* Photo Latte Mini Studio — Full-Bleed Unified Tabletop Background (Zero Top/Bottom Strips) */
+.app-scroll:has(#view-latte.is-active) {
   background: linear-gradient(180deg, #DBD2C5 0%, #D2C7B7 55%, #CBC0AF 100%);
-  margin: -18px -18px 0;
-  padding: 18px 18px 28px;
-  min-height: calc(100% + 18px);
+}
+#view-latte {
+  background: transparent;
 }
 #view-latte .cat-pill {
   background: rgba(246, 240, 231, 0.62);
