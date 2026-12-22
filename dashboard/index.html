@@ -12,7 +12,6 @@
 :root{--cream:#F6F1E9;--esp:#2B1B14;--leather:#593424;--terra:#B5603E;--gold:#B8935A;--mut:#6B574B;--card:#FBF8F2;--line:#E3D8C8;--ok:#4F7A4A}
 *{box-sizing:border-box}
 body{margin:0;background:var(--cream);color:var(--esp);font:400 16px/1.5 "Jost",system-ui,-apple-system,"Segoe UI",sans-serif}
-.n,h1{font-variant-numeric:lining-nums}
 .serif{font-family:"Cormorant Garamond",Georgia,serif}
 .wrap{max-width:1120px;margin:0 auto;padding:0 max(20px,4vw)}
 header{border-bottom:1px solid var(--line);background:rgba(246,241,233,.94);position:sticky;top:0;z-index:5;backdrop-filter:blur(8px)}
@@ -29,13 +28,13 @@ header{border-bottom:1px solid var(--line);background:rgba(246,241,233,.94);posi
 .flag.zero{background:#EADFCF;color:var(--leather)}
 .hero{padding:14px 0 26px}
 .hero h1{font:500 clamp(2.2rem,6vw,4rem)/1.05 "Cormorant Garamond",Georgia,serif;margin:0}
-.hero h1 em{color:var(--terra);font-style:italic}
+.hero h1 em{color:var(--terra);font-style:normal;font:400 .88em "Jost",system-ui,sans-serif;letter-spacing:-.02em;font-variant-numeric:lining-nums}
 .hero p{color:var(--mut);margin:8px 0 0;max-width:62ch}
 .grid{display:grid;gap:16px;grid-template-columns:repeat(12,1fr)}
 .c{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;grid-column:span 4;min-width:0}
 .c.w8{grid-column:span 8}.c.w12{grid-column:span 12}
 .l{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--terra);font-weight:500}
-.n{font:500 clamp(2.2rem,4vw,3rem)/1.05 "Cormorant Garamond",Georgia,serif;margin:8px 0 2px}
+.n{font:400 clamp(2.1rem,3.8vw,2.8rem)/1.1 "Jost",system-ui,sans-serif;letter-spacing:-.02em;font-variant-numeric:lining-nums tabular-nums;margin:8px 0 2px;color:var(--esp)}
 .d{font-size:.85rem;color:var(--mut)}.up{color:var(--ok)}
 .conf{display:inline-block;margin-top:10px;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;padding:2px 10px;border-radius:99px;border:1px solid var(--line);color:var(--mut)}
 .dark{background:var(--esp);border-color:var(--esp);color:var(--cream)}.dark .l{color:var(--gold)}.dark .d{color:#D8CBB9}.dark .conf{border-color:#5a4234;color:#D8CBB9}
