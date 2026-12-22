@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Bouquet Club · Owner view</title>
+<link rel="icon" href="../assets/real/crest_terracotta.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#F6F1E9;--esp:#2B1B14;--leather:#593424;--terra:#B5603E;--gold:#B8935A;--mut:#6B574B;--card:#FBF8F2;--line:#E3D8C8;--ok:#4F7A4A}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--esp);font:400 16px/1.5 "Jost",system-ui,-apple-system,"Segoe UI",sans-serif}
+.n,h1{font-variant-numeric:lining-nums}
+.serif{font-family:"Cormorant Garamond",Georgia,serif}
+.wrap{max-width:1120px;margin:0 auto;padding:0 max(20px,4vw)}
+header{border-bottom:1px solid var(--line);background:rgba(246,241,233,.94);position:sticky;top:0;z-index:5;backdrop-filter:blur(8px)}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:12px 0}
+.brand{display:flex;align-items:center;gap:12px}.brand img{width:38px;height:auto}
+.brand b{font:500 1.15rem "Cormorant Garamond",Georgia,serif;letter-spacing:.16em;text-transform:uppercase;display:block;line-height:1.1}
+.brand span{font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--terra)}
+.seg{display:inline-flex;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:3px}
+.seg button{min-height:40px;padding:0 16px;border:0;border-radius:99px;background:transparent;font:inherit;font-size:.88rem;color:var(--mut);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--leather);color:var(--cream)}
+:focus-visible{outline:3px solid var(--terra);outline-offset:2px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.flag{display:inline-block;margin:22px 0 0;padding:4px 14px;border-radius:99px;background:#F3D9CC;color:#8A3E1F;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase}
+.flag.zero{background:#EADFCF;color:var(--leather)}
+.hero{padding:14px 0 26px}
+.hero h1{font:500 clamp(2.2rem,6vw,4rem)/1.05 "Cormorant Garamond",Georgia,serif;margin:0}
+.hero h1 em{color:var(--terra);font-style:italic}
+.hero p{color:var(--mut);margin:8px 0 0;max-width:62ch}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(12,1fr)}
+.c{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;grid-column:span 4;min-width:0}
+.c.w8{grid-column:span 8}.c.w12{grid-column:span 12}
+.l{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--terra);font-weight:500}
+.n{font:500 clamp(2.2rem,4vw,3rem)/1.05 "Cormorant Garamond",Georgia,serif;margin:8px 0 2px}
+.d{font-size:.85rem;color:var(--mut)}.up{color:var(--ok)}
+.conf{display:inline-block;margin-top:10px;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;padding:2px 10px;border-radius:99px;border:1px solid var(--line);color:var(--mut)}
+.dark{background:var(--esp);border-color:var(--esp);color:var(--cream)}.dark .l{color:var(--gold)}.dark .d{color:#D8CBB9}.dark .conf{border-color:#5a4234;color:#D8CBB9}
+svg{display:block;width:100%;height:auto}
+.rows .r{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:.95rem}.rows .r:last-child{border:0}
+.rows .r b{font-weight:500;color:var(--leather);white-space:nowrap}
+.bar{height:8px;border-radius:99px;background:var(--line);margin-top:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--terra);border-radius:99px}
+.note{font-size:.8rem;color:var(--mut);padding:26px 0 48px;max-width:80ch}
+details{margin-top:12px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--leather);font-size:.9rem}
+@media(max-width:860px){.c,.c.w8{grid-column:span 12}.hd{padding:10px 0}}
+@media(max-width:520px){.brand img{width:30px}.seg button{padding:0 12px;font-size:.82rem}}
+@media(prefers-reduced-motion:no-preference){.n{transition:opacity .25s}}
+</style>
+</head>
+<body>
+<header><div class="wrap hd">
+<div class="brand"><img src="../assets/real/crest_terracotta.webp" alt="" style="object-fit:contain"><div><b>Bon Bouquet</b><span>Bouquet Club · Owner view</span></div></div>
+<div class="tools">
+<div class="seg" role="group" aria-label="Location"><button data-loc="all" aria-pressed="true">Both</button><button data-loc="mid" aria-pressed="false">Mid Beach</button><button data-loc="south" aria-pressed="false">South Beach</button></div>
+<div class="seg" role="group" aria-label="Data mode"><button data-mode="sample" aria-pressed="true">Sample</button><button data-mode="zero" aria-pressed="false">Day 0</button></div>
+</div></div></header>
+
+<main class="wrap">
+<span class="flag" id="flag">Sample data · layout preview, not real results</span>
+<section class="hero">
+<h1 id="h1"></h1><p id="hp"></p></section>
+
+<section class="grid" aria-live="polite">
+<div class="c"><div class="l">Members</div><div class="n" id="m"></div><div class="d" id="md"></div><span class="conf">Counted · high confidence</span></div>
+<div class="c"><div class="l">Active · last 30 days</div><div class="n" id="a"></div><div class="d" id="ad"></div><span class="conf">Counted · high confidence</span></div>
+<div class="c"><div class="l">Repeat rate</div><div class="n" id="r"></div><div class="d" id="rd"></div><span class="conf">Counted · medium</span></div>
+
+<div class="c w8"><div class="l">Visits per week</div><svg id="chart" viewBox="0 0 640 190" role="img" aria-label="Weekly member visits"></svg><div class="d" id="chd"></div></div>
+<div class="c"><div class="l">Rewards redeemed</div><div class="n" id="rw"></div><div class="d" id="rwd"></div><span class="conf">Counted · high confidence</span>
+<div style="margin-top:16px" id="rwl"></div></div>
+
+<div class="c dark"><div class="l">Revenue from members</div><div class="n" id="rv"></div><div class="d" id="rvd"></div><span class="conf">Entered at counter · medium</span></div>
+<div class="c w8"><div class="l">Return on program · illustrative</div><div class="n" id="roi"></div><div class="d" id="roid"></div>
+<details><summary>How this is calculated</summary><div class="d">Contribution = member revenue above the pre-pilot baseline × margin. Return = contribution − reward cost − program cost. Margin, reward cost and program cost are entered by you; the baseline is agreed before launch. It is an estimate, not a guarantee.</div></details></div>
+
+<div class="c w12"><div class="l">Where to look next</div><div class="rows" id="nx"></div></div>
+</section>
+<p class="note">Counted figures come from QR joins and code scans at the counter. Revenue is the check amount entered at the counter; a direct link to your point-of-sale system is a later step and only if you want it. Everything in Sample mode is invented to show the layout.</p>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const S={loc:'all',mode:'sample'};
+// deterministic sample data, scaled by location
+const BASE={all:{m:486,a:142,r:38,rw:57,rv:11340,roi:4120,bars:[34,48,57,66,80,95,108,124],mem:[64,"Rose Latte",41],q:"Tuesday 2–5 pm",qn:11,dorm:63},
+mid:{m:292,a:88,r:41,rw:36,rv:7480,roi:2890,bars:[21,30,36,42,52,61,69,80],mem:[39,"Rose Latte",44],q:"Tuesday 2–5 pm",qn:7,dorm:38},
+south:{m:194,a:54,r:33,rw:21,rv:3860,roi:1230,bars:[13,18,21,24,28,34,39,44],mem:[25,"Matcha Rose",36],q:"Wednesday 3–5 pm",qn:4,dorm:25}};
+const f=n=>n.toLocaleString('en-US'),usd=n=>(n<0?'−$':'$')+f(Math.abs(n));
+function chart(b){const mx=Math.max(...b,1),W=640,H=190,p=24,step=(W-p*2)/(b.length-1);
+const pts=b.map((v,i)=>[p+i*step,150-(v/mx)*118]);
+const line=pts.map((q,i)=>(i?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1)).join(' ');
+const area=line+` L${pts[pts.length-1][0]} 160 L${pts[0][0]} 160 Z`;
+$('chart').innerHTML=`<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B5603E" stop-opacity=".25"/><stop offset="1" stop-color="#B5603E" stop-opacity="0"/></linearGradient></defs>
+<path d="${area}" fill="url(#g)"/><path d="${line}" fill="none" stroke="#B5603E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+${pts.map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="4" fill="#FBF8F2" stroke="#B5603E" stroke-width="2"/>`).join('')}
+${pts.map((q,i)=>`<text x="${q[0]}" y="182" text-anchor="middle" font-size="12" fill="#6B574B">W${i+1}</text>`).join('')}`}
+function render(){const z=S.mode==='zero',d=BASE[S.loc];
+const where=S.loc==='all'?'both locations':S.loc==='mid'?'Mid Beach':'South Beach';
+$('flag').textContent=z?'Day 0 · where the pilot starts':'Sample data · layout preview, not real results';$('flag').className='flag'+(z?' zero':'');
+if(z){$('h1').innerHTML='Today these are zeros — <em>on purpose.</em>';$('hp').textContent='In 30 days this page shows your real numbers. First we agree together what success looks like.';
+['m','a','rw','rv'].forEach(k=>$(k).textContent=k==='rv'?'$0':'0');$('r').textContent='—';$('roi').textContent='—';
+$('md').textContent='Target, set with you: ____';$('ad').textContent='Target: ____';$('rd').textContent='Needs 30+ days of visits';$('rwd').textContent='Reward cost: $0';$('rvd').textContent='Starts counting at the first scan';
+$('roid').textContent='Appears once there is a baseline to compare with.';$('rwl').innerHTML='';chart([0,0,0,0,0,0,0,0]);$('chd').textContent='No visits yet.';
+$('nx').innerHTML=['Agree the three numbers that mean success|Week 0','Pick one reward and the quiet hours to aim at|Week 0','Staff walkthrough: one action at the counter|Week 1'].map(t=>{const[a,b]=t.split('|');return `<div class="r"><span>${a}</span><b>${b}</b></div>`}).join('');return}
+$('h1').innerHTML=`<em>${f(d.a)}</em> guests came back this month.`;$('hp').textContent=`Members who visited at least once in the last 30 days · ${where}`;
+$('m').textContent=f(d.m);$('md').innerHTML=`<span class="up">+${d.mem[0]}</span> this week`;$('a').textContent=f(d.a);$('ad').textContent=Math.round(d.a/d.m*100)+'% of members';
+$('r').textContent=d.r+'%';$('rd').textContent='2+ visits within 30 days';$('rw').textContent=d.rw;$('rwd').textContent='Reward cost: '+usd(Math.round(d.rw*1.5))+' (est.)';
+$('rwl').innerHTML=`<div class="d">${d.mem[1]} · ${d.mem[2]}% of redemptions</div><div class="bar"><i style="width:${d.mem[2]}%"></i></div>`;
+$('rv').textContent=usd(d.rv);$('rvd').textContent='From member check-ins this month';$('roi').textContent='+'+usd(d.roi);
+$('roid').textContent='Member revenue above baseline, after reward and program cost. Assumes a 60% margin and $1.50 per redemption.';
+chart(d.bars);$('chd').textContent='Sample: steady growth as the QR spreads across tables.';
+$('nx').innerHTML=[`${d.q} is your quietest slot|${d.qn} members active`,`${d.dorm} members not seen in 30+ days|Send a win-back reward`,`${d.mem[1]} drives ${d.mem[2]}% of redemptions|Keep it as the hero reward`].map(t=>{const[a,b]=t.split('|');return `<div class="r"><span>${a}</span><b>${b}</b></div>`}).join('')}
+document.querySelectorAll('[data-loc]').forEach(b=>b.onclick=()=>{S.loc=b.dataset.loc;document.querySelectorAll('[data-loc]').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{S.mode=b.dataset.mode;document.querySelectorAll('[data-mode]').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
+render();
+</script>
+<noscript><p class="wrap note">This preview needs JavaScript to show its sample figures.</p></noscript>
+</body></html>
