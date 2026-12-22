@@ -345,10 +345,156 @@
       color: var(--gold);
     }
 
+    /* Apple Wallet & Geofencing Showcase */
+    .wallet-grid {
+      display: grid;
+      grid-template-columns: 330px 1fr;
+      gap: clamp(28px, 4.5vw, 56px);
+      align-items: center;
+      margin-top: 32px;
+    }
+    .iphone-lock {
+      background: linear-gradient(165deg, #271914 0%, #140D0A 65%, #1E130E 100%);
+      border: 2px solid rgba(207, 168, 102, 0.34);
+      border-radius: 40px;
+      padding: 24px 18px 22px;
+      box-shadow: 0 32px 72px rgba(0, 0, 0, 0.50), inset 0 1px 0 rgba(255, 255, 255, 0.10);
+      color: var(--ivory);
+      position: relative;
+    }
+    .iphone-notch {
+      width: 96px;
+      height: 22px;
+      background: #0D0806;
+      border-radius: 999px;
+      margin: 0 auto 18px;
+    }
+    .iphone-time {
+      text-align: center;
+      font-family: var(--font-sans);
+      font-size: 46px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+    .iphone-date {
+      text-align: center;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      color: rgba(250, 246, 240, 0.65);
+      margin: 6px 0 22px;
+    }
+    .lock-notif {
+      background: rgba(250, 246, 240, 0.13);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(250, 246, 240, 0.20);
+      border-radius: 18px;
+      padding: 13px 14px;
+      display: flex;
+      gap: 11px;
+      align-items: flex-start;
+      margin-bottom: 14px;
+    }
+    .lock-notif img {
+      width: 32px;
+      height: 40px;
+      object-fit: contain;
+      background: #F6F1E9;
+      border-radius: 8px;
+      padding: 3px;
+      flex-shrink: 0;
+    }
+    .wallet-mini-pass {
+      background: linear-gradient(135deg, #593424 0%, #2D1B15 100%);
+      border: 1px solid rgba(207, 168, 102, 0.45);
+      border-radius: 16px;
+      padding: 14px 16px;
+    }
+    .wallet-pill-grid {
+      display: grid;
+      gap: 16px;
+      margin-top: 22px;
+    }
+    .wallet-feature {
+      background: rgba(250, 246, 240, 0.04);
+      border: 1px solid var(--border-dark);
+      border-radius: 16px;
+      padding: 18px 20px;
+    }
+    .wallet-feature h3 {
+      font-size: 22px;
+      color: var(--ivory);
+      margin-bottom: 5px;
+    }
+    .wallet-feature p {
+      margin: 0;
+      font-size: 14.5px;
+      color: rgba(250, 246, 240, 0.78);
+    }
+
+    /* Unit Economics Grid */
+    .econ-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-top: 28px;
+    }
+    .econ-card {
+      background: #F6F1E9;
+      border: 1px solid var(--border-light);
+      border-radius: 18px;
+      padding: 22px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .econ-pts {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+    }
+    .econ-card h3 {
+      font-size: 22px;
+      line-height: 1.18;
+      color: var(--ink);
+    }
+    .econ-card p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--ink-soft);
+      flex: 1;
+    }
+    .econ-cost {
+      margin-top: 8px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(34, 25, 20, 0.10);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--olive);
+    }
+    .calc-breakdown {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(250, 246, 240, 0.14);
+      font-size: 12.5px;
+    }
+    .calc-sub-box {
+      background: rgba(250, 246, 240, 0.05);
+      border: 1px solid rgba(250, 246, 240, 0.10);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
     @media (max-width: 960px) {
-      .thesis-grid, .stages-grid, .calc-grid, .qr-showcase { grid-template-columns: 1fr; }
-      .qr-card-frame { max-width: 340px; margin: 0 auto; }
+      .thesis-grid, .stages-grid, .calc-grid, .qr-showcase, .wallet-grid, .econ-grid { grid-template-columns: 1fr; }
+      .qr-card-frame, .iphone-lock { max-width: 340px; margin: 0 auto; }
       .psych-grid { grid-template-columns: 1fr; }
+      .calc-breakdown { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -461,20 +607,120 @@
       </div>
     </section>
 
+    <!-- 1.5 APPLE & GOOGLE WALLET + GEOFENCING -->
+    <section class="section">
+      <div class="container">
+        <p class="eyebrow">The Unfair Advantage · Apple &amp; Google Wallet</p>
+        <h2 class="display-md">Lives next to their credit cards.<br /><span class="italic-gold">Wakes up when they walk by.</span></h2>
+        <p class="lead">
+          No App Store friction required. Guests add their <strong>Bouquet Club Gold Pass</strong> directly into Apple Wallet or Google Wallet in one tap — turning every passerby in Mid Beach and South Beach into a warm invitation.
+        </p>
+
+        <div class="wallet-grid">
+          <div class="iphone-lock" aria-label="iPhone Lock Screen Geofencing Preview">
+            <div class="iphone-notch"></div>
+            <div class="iphone-time">9:41</div>
+            <div class="iphone-date">Sunday · Collins Ave, Miami Beach</div>
+
+            <div class="lock-notif">
+              <img src="../assets/real/crest_terracotta.webp" alt="Bon Bouquet Crest" width="32" height="40" />
+              <div>
+                <div style="display:flex;justify-content:space-between;gap:8px;font-size:10.5px;letter-spacing:0.08em;color:#F2AE80;font-weight:600;">
+                  <span>BON BOUQUET · 150M AWAY</span>
+                  <span style="opacity:0.65;">now</span>
+                </div>
+                <div style="font-size:13px;line-height:1.4;margin-top:4px;color:#FAF6F0;">
+                  <strong>Bon Bouquet is nearby</strong> — 80 Petals to your free Rose Latte.
+                </div>
+              </div>
+            </div>
+
+            <div class="wallet-mini-pass">
+              <div style="display:flex;justify-content:space-between;align-items:center;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#CFA866;">
+                <span>Bouquet Club · Gold</span>
+                <span>Apple Wallet</span>
+              </div>
+              <div style="font-family:var(--font-serif);font-size:32px;line-height:1.1;margin:8px 0 4px;">420 Petals</div>
+              <div style="font-size:11px;color:rgba(250,246,240,0.72);">Mid Beach &amp; South Beach · Tap to Scan</div>
+            </div>
+          </div>
+
+          <div class="wallet-pill-grid">
+            <div class="wallet-feature">
+              <span class="eyebrow" style="margin-bottom:6px;">01 · Automatic Geofencing (100–200m Radius)</span>
+              <h3>Pulls Foot Traffic Off Collins &amp; Washington Ave</h3>
+              <p>The moment a Bouquet Club member walks within 100–200 meters of <strong>3925 Collins Ave (Mid Beach)</strong> or <strong>1541 Washington Ave (South Beach)</strong>, their card quietly pops up on their iPhone lock screen showing how close they are to their next reward.</p>
+            </div>
+            <div class="wallet-feature">
+              <span class="eyebrow" style="margin-bottom:6px;">02 · $0 Lock-Screen Push vs. Expensive US SMS</span>
+              <h3>Fill Slow Weekday Mornings for Free</h3>
+              <p>In the US, SMS blasts cost $0.03–$0.05 per text ($500–$1,500+/month at scale). Apple Wallet pass updates send straight to the guest's lock screen for <strong>$0 per message</strong> — ideal for promoting Double-Petal Tuesdays or seasonal crêpes.</p>
+            </div>
+            <div class="wallet-feature">
+              <span class="eyebrow" style="margin-bottom:6px;">03 · Zero Cashier Slowdown</span>
+              <h3>Built for High-Volume Miami Beach Service</h3>
+              <p>When synced with your POS (Toast or Square), Petals earn automatically on card swipe or a 1-second Wallet QR scan — zero extra typing for your hosts or baristas during a packed Sunday brunch rush.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1.8 PRE-ENGINEERED PETAL UNIT ECONOMICS -->
+    <section class="section section-ivory">
+      <div class="container">
+        <p class="eyebrow">Already Calculated for Your Margins · $1 Spent = 5 Petals</p>
+        <h2 class="display-md">Feels like 10% VIP luxury.<br /><span class="italic-gold">Costs your kitchen under 3%.</span></h2>
+        <p class="lead">
+          You don't have to guess reward tiers or risk giving away your margin. Every tier below is already calibrated to <strong>Bon Bouquet's real menu prices</strong> ($26 avg check = 130 Petals per visit) — and any threshold can be adjusted in 2 minutes.
+        </p>
+
+        <div class="econ-grid">
+          <article class="econ-card">
+            <span class="econ-pts">150 Petals · ~1–2 Visits ($30)</span>
+            <h3>Free $2 Photo Latte Print or Oat Milk</h3>
+            <p>Instant 2nd-visit dopamine win so guests immediately feel the program works.</p>
+            <div class="econ-cost">Kitchen cost: ~$0.15 · ~0.5% of spend</div>
+          </article>
+
+          <article class="econ-card">
+            <span class="econ-pts">300 Petals · ~2–3 Visits ($60)</span>
+            <h3>Any Specialty Coffee or Matcha</h3>
+            <p>Rose Latte, Iced Matcha, or Flat White ($7.50 menu value) — drives morning coffee habits.</p>
+            <div class="econ-cost">Kitchen cost: ~$1.10 · ~1.8% of spend</div>
+          </article>
+
+          <article class="econ-card">
+            <span class="econ-pts">650 Petals · ~5 Visits ($130)</span>
+            <h3>Signature Sweet Crêpe or French Toast</h3>
+            <p>Strawberry &amp; Nutella Crêpe or Brioche ($17 menu value) — rewards true brunch regulars.</p>
+            <div class="econ-cost">Kitchen cost: ~$3.50 · ~2.7% of spend</div>
+          </article>
+
+          <article class="econ-card">
+            <span class="econ-pts">1,200 Petals · ~9–10 Visits ($240)</span>
+            <h3>Crepe Deluxe for Two ($27.99)</h3>
+            <p>Trophy reward designed for two — guests bring a friend who orders drinks &amp; plates at full price.</p>
+            <div class="econ-cost">Brings a paying 2-top · High net ROI</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- 2. INTERACTIVE SHARK TANK REVENUE ESTIMATOR -->
     <section class="section" id="calculator">
       <div class="container">
-        <p class="eyebrow">The Business Case · Try Your Own Numbers</p>
+        <p class="eyebrow">Bon Bouquet Live Model · Mid Beach + South Beach</p>
         <h2 class="display-md">What one extra visit a month <span class="italic-gold">actually looks like.</span></h2>
         <p class="lead">
-          Slide the numbers below to match your real Mid Beach &amp; South Beach traffic. Even a conservative lift in repeat visits turns this app into a high-margin revenue engine.
+          Slide the numbers below to match your real Mid Beach &amp; South Beach traffic. Notice how the reward food cost stays tiny (~2.5%) while Apple Wallet push eliminates paid SMS spend.
         </p>
 
         <div class="calc-grid">
           <div class="calc-controls">
             <div>
               <div class="calc-row-head">
-                <label for="calcMembers">Active Bouquet Club Members</label>
+                <label for="calcMembers">Active Bouquet Club Members (Both Cafés)</label>
                 <span class="calc-val" id="valMembers">1,500</span>
               </div>
               <input type="range" id="calcMembers" min="300" max="5000" step="100" value="1500" />
@@ -482,7 +728,7 @@
 
             <div>
               <div class="calc-row-head">
-                <label for="calcCheck">Average Guest Check ($)</label>
+                <label for="calcCheck">Average Bon Bouquet Check ($)</label>
                 <span class="calc-val" id="valCheck">$26</span>
               </div>
               <input type="range" id="calcCheck" min="12" max="45" step="1" value="26" />
@@ -500,9 +746,21 @@
           <div class="calc-output">
             <span class="eyebrow" style="margin:0;">Estimated Incremental Revenue</span>
             <div class="calc-big" id="outMonthly">+$31,200 / mo</div>
-            <div class="calc-annual" id="outAnnual">+$374,400 / year across both cafés</div>
+            <div class="calc-annual" id="outAnnual">+$374,400 / year across Mid Beach &amp; South Beach</div>
+
+            <div class="calc-breakdown">
+              <div class="calc-sub-box">
+                <div style="font-size:10.5px;letter-spacing:0.12em;text-transform:uppercase;color:rgba(250,246,240,0.62);">Est. Reward Food Cost (~2.5%)</div>
+                <div id="outRewardCost" style="font-size:17px;font-weight:600;color:#F2AE80;margin-top:3px;">-$780 / mo</div>
+              </div>
+              <div class="calc-sub-box">
+                <div style="font-size:10.5px;letter-spacing:0.12em;text-transform:uppercase;color:rgba(250,246,240,0.62);">SMS Spend Saved ($0 Wallet Push)</div>
+                <div id="outSmsSaved" style="font-size:17px;font-weight:600;color:#A7D79E;margin-top:3px;">+$240 / mo saved</div>
+              </div>
+            </div>
+
             <p class="calc-note">
-              Illustrative model based purely on the sliders above (Members &times; Average Check &times; Extra Monthly Visits). Zero paid ads required — 100% owned guest channel.
+              Illustrative model based on the sliders above (Members &times; Check &times; Extra Visits). Reward food cost estimated at 2.5% COGS; SMS savings based on 4 monthly alerts &times; $0.04/text replaced by $0 Apple Wallet push.
             </p>
           </div>
         </div>
@@ -587,6 +845,8 @@
       var vl = document.getElementById('valLift');
       var om = document.getElementById('outMonthly');
       var oa = document.getElementById('outAnnual');
+      var orc = document.getElementById('outRewardCost');
+      var oss = document.getElementById('outSmsSaved');
 
       function update() {
         var members = Number(m.value);
@@ -594,12 +854,16 @@
         var lift = Number(l.value);
         var monthly = Math.round(members * check * lift);
         var annual = monthly * 12;
+        var rewardCost = Math.round(monthly * 0.025);
+        var smsSaved = Math.round(members * 4 * 0.04);
 
         vm.textContent = members.toLocaleString('en-US');
         vc.textContent = '$' + check;
         vl.textContent = lift.toFixed(1) + '×';
         om.textContent = '+$' + monthly.toLocaleString('en-US') + ' / mo';
-        oa.textContent = '+$' + annual.toLocaleString('en-US') + ' / year across both cafés';
+        oa.textContent = '+$' + annual.toLocaleString('en-US') + ' / year across Mid Beach & South Beach';
+        if (orc) orc.textContent = '-$' + rewardCost.toLocaleString('en-US') + ' / mo';
+        if (oss) oss.textContent = '+$' + smsSaved.toLocaleString('en-US') + ' / mo saved';
       }
 
       [m, c, l].forEach(function (el) { el.addEventListener('input', update); });

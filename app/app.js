@@ -198,6 +198,48 @@ $('openQrBtn').addEventListener('click', () => {
   $('closeQrBtn').addEventListener('click', closeSheet);
 });
 
+if ($('openWalletBtn')) {
+  $('openWalletBtn').addEventListener('click', () => {
+    const remaining = Math.max(0, 500 - state.petals);
+    const alertLine = remaining > 0
+      ? `Bon Bouquet is nearby — ${remaining} Petals to your free Rose Latte.`
+      : `Bon Bouquet is nearby — your free Rose Latte is ready to redeem!`;
+    openSheet(`
+      <div style="text-align:left;">
+        <span class="demo-chip">Apple &amp; Google Wallet Pass</span>
+        <h3 style="font-family:var(--font-serif);font-size:26px;margin:10px 0 6px;">Lives right next to your credit cards.</h3>
+        <p style="font-size:13px;color:var(--ink-muted);margin:0 0 14px;">
+          When you walk within <strong>100–200m</strong> of Mid Beach or South Beach, your Bouquet Club card automatically wakes up on your iPhone lock screen — with free live balance updates.
+        </p>
+
+        <div style="background:linear-gradient(145deg,#241712,#160E0B);color:#FAF6F0;border-radius:18px;padding:16px;margin-bottom:14px;border:1px solid rgba(207,168,102,0.25);">
+          <div style="text-align:center;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(250,246,240,0.55);margin-bottom:10px;">iPhone Lock Screen Preview · 9:41 AM</div>
+          <div style="background:rgba(250,246,240,0.12);backdrop-filter:blur(10px);border:1px solid rgba(250,246,240,0.16);border-radius:14px;padding:12px 13px;display:flex;align-items:flex-start;gap:11px;">
+            <img src="../assets/real/crest_terracotta.webp" alt="" style="width:28px;height:36px;object-fit:contain;background:#F6F1E9;border-radius:7px;padding:3px;flex-shrink:0;" />
+            <div>
+              <div style="display:flex;justify-content:space-between;gap:8px;font-size:11px;color:#F2AE80;font-weight:600;">
+                <span>BON BOUQUET · 150M AWAY</span>
+                <span style="opacity:0.7;">now</span>
+              </div>
+              <div style="font-size:12.5px;line-height:1.4;margin-top:3px;color:#FAF6F0;">${alertLine}</div>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:10px;border-top:1px solid rgba(250,246,240,0.10);font-size:11px;color:#CFA866;">
+            <span>BOUQUET CLUB · GOLD</span>
+            <span>${state.petals} PETALS · $0 PUSH</span>
+          </div>
+        </div>
+
+        <button type="button" class="p-btn p-btn-dark p-btn-block" id="walletAddConfirmBtn">Save Pass to Wallet (Demo)</button>
+      </div>
+    `);
+    $('walletAddConfirmBtn').addEventListener('click', () => {
+      closeSheet();
+      showToast('Apple Wallet Pass activates live in Phase 2 (POS Sync)');
+    });
+  });
+}
+
 // Exclusive Offer Claim Buttons
 document.querySelectorAll('.claim-offer-btn').forEach((btn) => {
   btn.addEventListener('click', () => {

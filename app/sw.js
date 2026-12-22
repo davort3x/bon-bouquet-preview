@@ -1,9 +1,9 @@
 /* Bon Bouquet Premium App — Offline-Safe Network-First Shell Service Worker */
-const CACHE_NAME = 'bon-bouquet-pwa-v7';
+const CACHE_NAME = 'bon-bouquet-pwa-v8';
 const SHELL_ASSETS = [
   './index.html',
   './app.css?v=7',
-  './app.js?v=5',
+  './app.js?v=6',
   './manifest.webmanifest',
   '../data/bon-bouquet-data.js',
   '../assets/real/logo_white.webp',
