@@ -160,50 +160,22 @@
     .thesis-card h3 { font-size: 24px; margin-bottom: 8px; }
     .thesis-card p { margin: 0; font-size: 14px; color: rgba(250, 246, 240, 0.76); }
 
-    /* 6 Psychology Engines */
-    .psych-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 22px;
-      margin-top: 34px;
-    }
-    .psych-card {
-      background: #FFFFFF;
-      border: 1px solid var(--border-light);
-      border-radius: 20px;
-      padding: 26px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      height: 100%;
-    }
-    .psych-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
-    .psych-badge {
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--terracotta);
-      background: rgba(199, 93, 52, 0.10);
-      padding: 5px 11px;
-      border-radius: 999px;
-    }
-    .psych-card h3 { font-size: 26px; color: var(--ink); line-height: 1.15; }
-    .psych-what { font-size: 14.5px; color: var(--ink-soft); margin: 0; }
-    .psych-why {
-      margin-top: auto;
-      padding: 12px 14px;
-      border-radius: 12px;
-      background: var(--linen);
-      font-size: 13.5px;
-      color: var(--ink);
-    }
-    .psych-why strong { color: var(--olive); }
+    /* Repeat visits — owner-facing benefit cards */
+    .psych-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin-top:30px; }
+    .psych-card { background:linear-gradient(145deg,#2D2018,#1F1611 76%); color:var(--ivory); border:1px solid rgba(207,168,102,.24); border-radius:18px; padding:24px; display:flex; flex-direction:column; gap:12px; min-width:0; box-shadow:0 8px 24px rgba(34,25,20,.06); transition:border-color .2s,box-shadow .2s,background .2s; }
+    .psych-top { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+    .psych-badge { color:#E9C98E; font-size:12px; font-weight:600; letter-spacing:.10em; text-transform:uppercase; }
+    .psych-visual { min-height:62px; display:flex; align-items:center; gap:12px; border-bottom:1px solid rgba(207,168,102,.22); padding:0 0 12px; color:#F8E4B8; }
+    .psych-visual strong { font-family:var(--font-serif); font-size:32px; font-weight:500; line-height:1.1; color:#F8E4B8; }
+    .psych-visual small { font-size:13px; color:#DECFC1; display:block; line-height:1.35; }
+    .psych-visual .bar { display:block; height:5px; background:rgba(250,246,240,.17); border-radius:9px; overflow:hidden; margin-top:8px; width:100%; }
+    .psych-visual .bar::after { content:""; display:block; width:84%; height:100%; background:var(--gold); border-radius:9px; }
+    .psych-card h3 { font-size:27px; color:#FCF7EF; line-height:1.12; text-wrap:balance; }
+    .psych-what { font-size:15px; color:#E1D4C8; margin:0; line-height:1.5; }
+    .psych-why { margin-top:auto; padding-top:12px; border-top:1px solid rgba(250,246,240,.14); font-size:14px; line-height:1.45; color:#E9C98E; }
+    .psych-why strong { display:block; font-weight:600; color:#F8E4B8; font-size:12px; letter-spacing:.08em; text-transform:uppercase; margin-bottom:3px; }
+    .psych-note { margin:20px 0 0; font-size:14px; color:var(--ink-soft); max-width:760px; }
+    @media (hover:hover) and (pointer:fine) { .psych-card:hover { border-color:rgba(207,168,102,.8); box-shadow:inset 0 0 34px rgba(207,168,102,.09),0 8px 24px rgba(34,25,20,.10); } .econ-card:hover { border-color:#B08A4D; box-shadow:0 8px 24px rgba(34,25,20,.07); } }
 
     /* Interactive Shark Tank Revenue Estimator */
     .calc-grid {
@@ -432,48 +404,22 @@
       color: rgba(250, 246, 240, 0.78);
     }
 
-    /* Unit Economics Grid */
-    .econ-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
-      margin-top: 28px;
-    }
-    .econ-card {
-      background: #F6F1E9;
-      border: 1px solid var(--border-light);
-      border-radius: 18px;
-      padding: 22px 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .econ-pts {
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--terracotta);
-    }
-    .econ-card h3 {
-      font-size: 22px;
-      line-height: 1.18;
-      color: var(--ink);
-    }
-    .econ-card p {
-      margin: 0;
-      font-size: 13.5px;
-      color: var(--ink-soft);
-      flex: 1;
-    }
-    .econ-cost {
-      margin-top: 8px;
-      padding-top: 10px;
-      border-top: 1px solid rgba(34, 25, 20, 0.10);
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--olive);
-    }
+    /* Reward ladder — transparent illustrative economics */
+    .econ-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin-top:24px; }
+    .econ-card { background:#FFFCF8; border:1px solid rgba(34,25,20,.14); border-radius:18px; padding:23px 20px; display:flex; flex-direction:column; gap:10px; min-width:0; transition:border-color .2s,box-shadow .2s; }
+    .econ-pts { font-size:12px; font-weight:600; letter-spacing:.10em; text-transform:uppercase; color:#844B25; }
+    .econ-amount { font-family:var(--font-serif); font-size:clamp(29px,3vw,43px); line-height:1; color:var(--ink); font-weight:500; }
+    .econ-amount small { font-family:var(--font-sans); font-size:13px; color:var(--ink-soft); font-weight:500; }
+    .econ-card h3 { font-size:24px; line-height:1.14; color:var(--ink); }
+    .econ-card p { margin:0; font-size:14px; color:var(--ink-soft); flex:1; }
+    .econ-cost { margin-top:5px; padding-top:11px; border-top:1px solid rgba(34,25,20,.14); font-size:14px; color:var(--olive); font-weight:600; }
+    .econ-intro { display:flex; flex-wrap:wrap; align-items:center; gap:12px 16px; padding:15px 18px; margin-top:25px; border-radius:14px; border:1px solid rgba(34,25,20,.12); background:#F2EAE0; font-size:15px; }
+    .econ-intro b { color:#694321; font-size:18px; }
+    .econ-summary { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:16px; }
+    .econ-summary > div { border:1px solid rgba(34,25,20,.13); border-radius:14px; padding:17px 20px; background:#F6F1E9; }
+    .econ-summary b { display:block; font-family:var(--font-serif); font-size:22px; color:var(--ink); line-height:1.15; margin-bottom:5px; }
+    .econ-summary p { font-size:14px; line-height:1.45; margin:0; color:var(--ink-soft); }
+
     .calc-breakdown {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -491,11 +437,13 @@
     }
 
     @media (max-width: 960px) {
-      .thesis-grid, .stages-grid, .calc-grid, .qr-showcase, .wallet-grid, .econ-grid { grid-template-columns: 1fr; }
+      .thesis-grid, .stages-grid, .calc-grid, .qr-showcase, .wallet-grid { grid-template-columns: 1fr; }
+      .econ-grid, .psych-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
       .qr-card-frame, .iphone-lock { max-width: 340px; margin: 0 auto; }
-      .psych-grid { grid-template-columns: 1fr; }
       .calc-breakdown { grid-template-columns: 1fr; }
     }
+    @media (max-width: 620px) { .psych-grid, .econ-grid, .econ-summary { grid-template-columns:1fr; } .psych-card,.econ-card { padding:20px; } }
+    @media(prefers-reduced-motion:reduce) { .psych-card,.econ-card { transition:none; } }
   </style>
 </head>
 <body>
@@ -524,9 +472,9 @@
         </div>
         <div class="thesis-card">
           <span class="eyebrow" style="margin-bottom:4px;">Habit Economics</span>
-          <div class="thesis-num">2&times;</div>
-          <h3>Faster Repeat Visits</h3>
-          <p>Built on proven loyalty psychology — an instant head start, low-friction first win, and 3-visit weekly streak.</p>
+          <div class="thesis-num">More Visits</div>
+          <h3>A reason to return</h3>
+          <p>Welcome progress, accessible rewards and a weekly visit goal — designed for a pilot to measure.</p>
         </div>
         <div class="thesis-card">
           <span class="eyebrow" style="margin-bottom:4px;">Organic Growth</span>
@@ -539,70 +487,57 @@
   </header>
 
   <main>
-    <!-- 1. SIX BEHAVIORAL PSYCHOLOGY ENGINES -->
-    <section class="section section-ivory">
+    <!-- 1. REPEAT BUSINESS — GUEST EXPERIENCE -->
+    <section class="section section-ivory" id="repeat-business" aria-labelledby="repeat-title">
       <div class="container">
-        <p class="eyebrow">Why This Isn't Just a Pretty App</p>
-        <h2 class="display-md">Six behavioral triggers engineered to<br /><span class="italic-gold">drive repeat revenue.</span></h2>
-        <p class="lead">
-          Most restaurant apps fail because they act like boring digital punch cards. Every screen inside the Bon Bouquet Premium App is intentionally designed around how guests actually make buying decisions.
-        </p>
-
+        <p class="eyebrow">The Bouquet Club · Repeat Business</p>
+        <h2 class="display-md" id="repeat-title">Give guests a reason<br /><span class="italic-gold">to come back.</span></h2>
+        <p class="lead">From a first coffee to a familiar face at brunch: six loyalty experiences designed to turn a great visit into the next one.</p>
         <div class="psych-grid">
           <article class="psych-card">
-            <div class="psych-top">
-              <span class="psych-badge">01 · Endowed Progress Effect</span>
-            </div>
-            <h3>Guests Never Start at Zero</h3>
-            <p class="psych-what">New members open their Bouquet Club Gold card already partway toward their first reward — never staring at an empty 0/10 screen.</p>
-            <div class="psych-why"><strong>Why it wins:</strong> Consumer psychology studies prove people given an artificial head start complete loyalty goals nearly <strong>twice as fast</strong> because they already feel invested.</div>
+            <div class="psych-top"><span class="psych-badge">01 · Welcome</span></div>
+            <div class="psych-visual"><div style="width:100%"><strong>Petals</strong><small>A head start</small></div></div>
+            <h3>Make joining worthwhile</h3>
+            <p class="psych-what">A small welcome balance helps a new member see progress from day one.</p>
+            <div class="psych-why"><strong>Business goal</strong>Encourage the first return.</div>
           </article>
-
           <article class="psych-card">
-            <div class="psych-top">
-              <span class="psych-badge">02 · Low-Friction Dopamine Trigger</span>
-            </div>
-            <h3>First Reward at Just 150 Petals</h3>
-            <p class="psych-what">Instead of forcing 10 visits before anything happens, guests unlock a fast, high-margin win (a free Photo Latte print or espresso shot) almost immediately.</p>
-            <div class="psych-why"><strong>Why it wins:</strong> That early reward creates an instant dopamine hit — turning "I downloaded an app" into "This app actually treats me like a VIP."</div>
+            <div class="psych-top"><span class="psych-badge">02 · First reward</span></div>
+            <div class="psych-visual"><div style="width:100%"><strong>150 Petals</strong><small>Illustrative starting tier</small></div></div>
+            <h3>Reward sooner</h3>
+            <p class="psych-what">A Photo Latte print or another small treat gives guests an attainable first reward.</p>
+            <div class="psych-why"><strong>Business goal</strong>Make joining feel valuable.</div>
           </article>
-
           <article class="psych-card">
-            <div class="psych-top">
-              <span class="psych-badge">03 · Goal-Gradient Acceleration</span>
-            </div>
-            <h3>"80 Petals Away from a Free Photo Latte"</h3>
-            <p class="psych-what">A live gold progress bar shows the exact distance to the next treat right on the home screen.</p>
-            <div class="psych-why"><strong>Why it wins:</strong> Humans naturally speed up as they near a finish line — turning "maybe next weekend" into "let's grab coffee at Bon Bouquet tomorrow."</div>
+            <div class="psych-top"><span class="psych-badge">03 · Progress</span></div>
+            <div class="psych-visual"><div style="width:100%"><strong>80 Petals</strong><small>Example remaining to a reward</small><span class="bar" aria-hidden="true"></span></div></div>
+            <h3>Make the next visit count</h3>
+            <p class="psych-what">The guest can see the exact distance to their next treat, instead of guessing.</p>
+            <div class="psych-why"><strong>Business goal</strong>Give guests a concrete reason to return.</div>
           </article>
-
           <article class="psych-card">
-            <div class="psych-top">
-              <span class="psych-badge">04 · Weekly Habit Streak</span>
-            </div>
-            <h3>3 Visits in a Week = +150 Bonus Petals</h3>
-            <p class="psych-what">A visual 3-step weekly streak tracker gently nudges guests to come back on Tuesday and Thursday mornings — not just Sunday brunch.</p>
-            <div class="psych-why"><strong>Why it wins:</strong> Smooths out weekday traffic at Indian Creek &amp; South Beach without ever discounting your menu prices.</div>
+            <div class="psych-top"><span class="psych-badge">04 · Weekly visits</span></div>
+            <div class="psych-visual"><div style="width:100%"><strong>3 visits</strong><small>Example weekly goal</small></div></div>
+            <h3>Build a weekday habit</h3>
+            <p class="psych-what">A weekly visit goal can reward guests who stop by beyond their weekend brunch.</p>
+            <div class="psych-why"><strong>Business goal</strong>Test demand during quieter hours.</div>
           </article>
-
           <article class="psych-card">
-            <div class="psych-top">
-              <span class="psych-badge">05 · Three-Tier Status Ladder</span>
-            </div>
-            <h3>Blossom &rarr; Gold &rarr; Maison VIP</h3>
-            <p class="psych-what">Guests unlock status perks that feel priceless in Miami Beach: priority weekend waitlist, early access to seasonal drinks, and birthday crêpes.</p>
-            <div class="psych-why"><strong>Why it wins:</strong> Status perks cost the kitchen almost nothing, yet create emotional lock-in that competitors can't copy with coupons.</div>
+            <div class="psych-top"><span class="psych-badge">05 · Recognition</span></div>
+            <div class="psych-visual"><div style="width:100%"><strong>3 tiers</strong><small>Blossom · Gold · Maison VIP</small></div></div>
+            <h3>Recognise regulars</h3>
+            <p class="psych-what">Gradual status and owner-approved perks celebrate guests who keep coming back.</p>
+            <div class="psych-why"><strong>Business goal</strong>Build loyalty beyond price discounts.</div>
           </article>
-
           <article class="psych-card">
-            <div class="psych-top">
-              <span class="psych-badge">06 · Viral Friend-Gift Loop</span>
-            </div>
-            <h3>"Gift a Friend a Free Photo Print"</h3>
-            <p class="psych-what">Members can send a friend a complimentary $2 Photo Latte print in one tap — plus preview their own selfie on foam inside the app.</p>
-            <div class="psych-why"><strong>Why it wins:</strong> A $0.15 cost to Bon Bouquet brings a brand-new guest through the door who orders a $25 brunch and posts their latte on Instagram.</div>
+            <div class="psych-top"><span class="psych-badge">06 · Referrals</span></div>
+            <div class="psych-visual"><div style="width:100%"><strong>Photo Latte</strong><small>A gift worth sharing</small></div></div>
+            <h3>Bring a friend along</h3>
+            <p class="psych-what">A member can share a Photo Latte print invitation from the demo app.</p>
+            <div class="psych-why"><strong>Business goal</strong>Give new guests a reason to discover Bon Bouquet.</div>
           </article>
         </div>
+        <p class="psych-note">Concept examples, not measured outcomes. Reward rules and benefits would be agreed with the owners and tested in a pilot.</p>
       </div>
     </section>
 
@@ -665,44 +600,48 @@
       </div>
     </section>
 
-    <!-- 1.8 PRE-ENGINEERED PETAL UNIT ECONOMICS -->
-    <section class="section section-ivory">
+    <!-- 1.8 REWARD LADDER — ILLUSTRATIVE ECONOMICS -->
+    <section class="section section-ivory" id="reward-economics" aria-labelledby="econ-title">
       <div class="container">
-        <p class="eyebrow">Already Calculated for Your Margins · $1 Spent = 5 Petals</p>
-        <h2 class="display-md">Feels like 10% VIP luxury.<br /><span class="italic-gold">Estimated kitchen cost: about 3%.</span></h2>
-        <p class="lead">
-          You don't have to guess reward tiers or risk giving away your margin. Every tier below is already calibrated to <strong>Bon Bouquet's real menu prices</strong> ($26 avg check = 130 Petals per visit) — and any threshold can be adjusted in 2 minutes.
-        </p>
-
+        <p class="eyebrow">Reward Economics · Owner Control</p>
+        <h2 class="display-md" id="econ-title">Make rewards feel generous.<br /><span class="italic-gold">Keep the economics in your hands.</span></h2>
+        <p class="lead">Reward guests with Bon Bouquet favourites rather than constantly cutting menu prices. Set the earning rate and reward thresholds around the real cost of each item.</p>
+        <div class="econ-intro"><b>$1 spent = 5 Petals</b><span>Illustrative base earning rate, before any status or bonus multipliers.</span></div>
         <div class="econ-grid">
           <article class="econ-card">
-            <span class="econ-pts">150 Petals · ~1–2 Visits ($30)</span>
-            <h3>Free $2 Photo Latte Print or Oat Milk</h3>
-            <p>Instant 2nd-visit dopamine win so guests immediately feel the program works.</p>
-            <div class="econ-cost">Est. kitchen cost: ~$0.15</div>
+            <span class="econ-pts">01 · First reward</span>
+            <div class="econ-amount">150 <small>Petals</small></div>
+            <h3>Photo Latte print</h3>
+            <p>A small, brand-specific welcome reward.</p>
+            <div class="econ-cost">$30 eligible guest spend at base rate</div>
           </article>
-
           <article class="econ-card">
-            <span class="econ-pts">300 Petals · ~2–3 Visits ($60)</span>
-            <h3>Any Specialty Coffee or Matcha</h3>
-            <p>Rose Latte, Iced Matcha, or Flat White ($7.50 menu value) — drives morning coffee habits.</p>
-            <div class="econ-cost">Kitchen cost: ~$1.10 · ~1.8% of spend</div>
+            <span class="econ-pts">02 · Next milestone</span>
+            <div class="econ-amount">300 <small>Petals</small></div>
+            <h3>Specialty coffee or matcha</h3>
+            <p>A natural reason to stop in for coffee.</p>
+            <div class="econ-cost">$60 eligible guest spend at base rate</div>
           </article>
-
           <article class="econ-card">
-            <span class="econ-pts">650 Petals · ~5 Visits ($130)</span>
-            <h3>Signature Sweet Crêpe or French Toast</h3>
-            <p>Strawberry &amp; Nutella Crêpe or Brioche ($17 menu value) — rewards true brunch regulars.</p>
-            <div class="econ-cost">Kitchen cost: ~$3.50 · ~2.7% of spend</div>
+            <span class="econ-pts">03 · Regulars</span>
+            <div class="econ-amount">650 <small>Petals</small></div>
+            <h3>Signature crêpe or French toast</h3>
+            <p>An appealing milestone for brunch guests.</p>
+            <div class="econ-cost">$130 eligible guest spend at base rate</div>
           </article>
-
           <article class="econ-card">
-            <span class="econ-pts">1,200 Petals · ~9–10 Visits ($240)</span>
-            <h3>Crepe Deluxe for Two ($27.99)</h3>
-            <p>Trophy reward designed for two — guests bring a friend who orders drinks &amp; plates at full price.</p>
-            <div class="econ-cost">Brings a paying 2-top · High net ROI</div>
+            <span class="econ-pts">04 · Top reward</span>
+            <div class="econ-amount">1,200 <small>Petals</small></div>
+            <h3>Crêpe Deluxe for Two</h3>
+            <p>A higher-value reason to return together.</p>
+            <div class="econ-cost">$240 eligible guest spend at base rate</div>
           </article>
         </div>
+        <div class="econ-summary">
+          <div><b>Guest value ≠ your cost</b><p>Compare the guest's perceived value with the actual ingredient, labour and fulfilment costs before approving each reward.</p></div>
+          <div><b>Measure before expanding</b><p>Use a pilot to track repeat purchases, redemptions and contribution margin. Adjust thresholds using actual results, not assumptions.</p></div>
+        </div>
+        <p class="psych-note">Example programme, not approved pricing or live rewards. Spend thresholds assume the base rate and no welcome or bonus Petals; actual programme costs and return on investment require validation.</p>
       </div>
     </section>
 
@@ -712,7 +651,7 @@
         <p class="eyebrow">Bon Bouquet Live Model · Mid Beach + South Beach</p>
         <h2 class="display-md">What one extra visit a month <span class="italic-gold">actually looks like.</span></h2>
         <p class="lead">
-          Slide the numbers below to match your real Mid Beach &amp; South Beach traffic. Notice how the reward food cost stays tiny (~2.5%) while Apple Wallet push eliminates paid SMS spend.
+          Slide the numbers below to match your real Mid Beach &amp; South Beach traffic. Explore an illustrative extra-sales scenario. The reward cost and message savings below are assumptions; actual results depend on the programme and integrations.
         </p>
 
         <div class="calc-grid">
@@ -749,17 +688,17 @@
 
             <div class="calc-breakdown">
               <div class="calc-sub-box">
-                <div style="font-size:10.5px;letter-spacing:0.12em;text-transform:uppercase;color:rgba(250,246,240,0.62);">Est. Reward Food Cost (~2.5%)</div>
+                <div style="font-size:10.5px;letter-spacing:0.12em;text-transform:uppercase;color:rgba(250,246,240,0.62);">Assumed Reward Cost (2.5%)</div>
                 <div id="outRewardCost" style="font-size:17px;font-weight:600;color:#F2AE80;margin-top:3px;">-$780 / mo</div>
               </div>
               <div class="calc-sub-box">
-                <div style="font-size:10.5px;letter-spacing:0.12em;text-transform:uppercase;color:rgba(250,246,240,0.62);">SMS Spend Saved ($0 Wallet Push)</div>
+                <div style="font-size:10.5px;letter-spacing:0.12em;text-transform:uppercase;color:rgba(250,246,240,0.62);">Illustrative SMS Savings</div>
                 <div id="outSmsSaved" style="font-size:17px;font-weight:600;color:#A7D79E;margin-top:3px;">+$240 / mo saved</div>
               </div>
             </div>
 
             <p class="calc-note">
-              Illustrative model based on the sliders above (Members &times; Check &times; Extra Visits). Reward food cost estimated at 2.5% COGS; SMS savings based on 4 monthly alerts &times; $0.04/text replaced by $0 Apple Wallet push.
+              Illustrative model based on the sliders above (Members &times; Check &times; Extra Visits). Reward cost uses an illustrative 2.5% assumption, not actual COGS. SMS savings assume 4 monthly alerts &times; $0.04/text could be replaced; Wallet is planned, not live, and actual savings are unverified.
             </p>
           </div>
         </div>
