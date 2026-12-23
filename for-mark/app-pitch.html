@@ -520,6 +520,23 @@
         .stage-card { display:grid; grid-row:span 3; grid-template-rows:subgrid; row-gap:10px; }
       }
     }
+
+    /* Optional calculator: keep the discussion focused until owners want the numbers. */
+    .calc-optional { padding:32px 0 48px; }
+    .calc-disclosure { border:1px solid rgba(207,168,102,.30); border-radius:18px; background:rgba(207,168,102,.04); padding:20px clamp(18px,3vw,30px); }
+    .calc-disclosure summary { list-style:none; display:flex; align-items:center; justify-content:space-between; gap:14px; cursor:pointer; color:var(--ivory); }
+    .calc-disclosure summary::-webkit-details-marker { display:none; }
+    .calc-disclosure summary::after { content:""; flex:none; width:11px; height:11px; border-right:2px solid var(--gold); border-bottom:2px solid var(--gold); transform:rotate(45deg); margin-right:6px; transition:transform 200ms var(--ease); }
+    .calc-disclosure[open] summary::after { transform:rotate(225deg); }
+    .calc-disclosure summary:focus-visible { outline:2px solid var(--gold); outline-offset:5px; }
+    .calc-disclosure summary h2 { font-family:var(--font-serif); font-weight:500; font-size:clamp(26px,3vw,38px); line-height:1.15; margin:0; }
+    .calc-disclosure summary em { font-weight:500; color:#F8E4B8; }
+    .calc-disclosure .lead { margin-top:20px; }
+    .calc-disclosure .calc-grid { margin-top:24px; }
+    .pilot-close { font-family:var(--font-serif); font-size:clamp(28px,3.5vw,42px); line-height:1.18; color:var(--ink); font-weight:500; margin:30px 0 20px; }
+    .thesis-num { font-size:clamp(30px,3.4vw,42px); }
+    @media (min-width:961px) { @supports(grid-template-rows:subgrid) { .thesis-card { display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0; } } }
+    @media(prefers-reduced-motion:reduce) { .calc-disclosure summary::after { transition:none; } }
   </style>
 </head>
 <body>
@@ -529,10 +546,10 @@
         <a href="./index.html" class="back-link">&larr; Back to Before / After Deck</a>
       </div>
 
-      <p class="eyebrow">The Loyalty Multiplier · Built for Miami Beach</p>
-      <h1 class="display-xl">Turn one-time brunch guests into<br /><span class="italic-gold">weekly regulars you own.</span></h1>
+      <p class="eyebrow">The Bouquet Club · Built for Miami Beach</p>
+      <h1 class="display-xl">Turn a great first visit into<br /><span class="italic-gold">a reason to return.</span></h1>
       <p class="lead">
-        Every morning, hundreds of guests walk out of Mid Beach &amp; South Beach loving your food — and then disappear until they happen to walk by again. The <strong>Bon Bouquet Premium App</strong> turns every table into a direct, commission-free relationship using the same behavioral psychology that powers Starbucks Rewards and Blank Street.
+        The <strong>Bon Bouquet Premium App</strong> concept gives guests a reason to return, and gives you visibility into loyalty activity. Start by exploring what works in your existing app, then test whether this program adds real value.
       </p>
       <div class="btn-row">
         <a href="../app/index.html" class="btn btn-primary">Open Interactive App Prototype &rarr;</a>
@@ -542,9 +559,9 @@
       <div class="thesis-grid">
         <div class="thesis-card">
           <span class="eyebrow" style="margin-bottom:4px;">Direct Margin</span>
-          <div class="thesis-num">0%</div>
-          <h3>Commission on Order Ahead</h3>
-          <p>Keep 100% of your margin on morning coffee &amp; pastry pickups instead of handing 25–30% to third-party delivery apps.</p>
+          <div class="thesis-num">Direct</div>
+          <h3>Your guest experience</h3>
+          <p>A branded guest channel for menu, rewards and potential order-ahead, with integration and costs to be agreed.</p>
         </div>
         <div class="thesis-card">
           <span class="eyebrow" style="margin-bottom:4px;">Habit Economics</span>
@@ -554,15 +571,45 @@
         </div>
         <div class="thesis-card">
           <span class="eyebrow" style="margin-bottom:4px;">Organic Growth</span>
-          <div class="thesis-num">Your Own Channel</div>
-          <h3>Viral Photo Latte Referrals</h3>
-          <p>Guests gift a friend a free $2 Photo Print right from the app — bringing new paying tables into both cafés every week.</p>
+          <div class="thesis-num">Referral</div>
+          <h3>Photo Latte worth sharing</h3>
+          <p>Give guests a reason to refer a friend. Track whether invitations turn into real visits during the pilot.</p>
         </div>
       </div>
     </div>
   </header>
 
   <main>
+    <!-- 2.5 BRANDED TABLE QR CARD (SCAN LIVE RIGHT NOW) -->
+    <section class="section" id="guest-demo">
+      <div class="container">
+        <p class="eyebrow">Experience it as a guest · Scan with your phone</p>
+        <h2 class="display-md">From your table to <span class="italic-gold">the Bouquet Club.</span></h2>
+
+        <div class="qr-showcase">
+          <div class="qr-card-frame">
+            <img src="../assets/qr/bon_bouquet_table_card_print.webp?v=2" alt="Bon Bouquet Branded Table QR Card — Scan to open The Bouquet Club" width="1200" height="1680" loading="lazy" />
+          </div>
+          <div>
+            <span class="eyebrow" style="margin-bottom:8px;">Branded table QR · Interactive demo</span>
+            <h3 style="font-size:32px;line-height:1.15;color:var(--ivory);">Scan the card to try the app.</h3>
+            <p class="lead" style="margin:14px 0 0;">
+              No App Store download is required for this web demo. Scan from a smartphone, browse the menu, preview a Photo Latte and explore the Bouquet Club.
+            </p>
+            <ul class="qr-points">
+              <li><strong>Simple guest experience:</strong> Open the web app from the QR code; guests can add it to their home screen if they choose.</li>
+              <li><strong>Wallet pass (planned):</strong> can be added to Apple or Google Wallet; whether and when it surfaces near the cafés is up to the guest&rsquo;s phone.</li>
+              <li><strong>Try the loyalty concept:</strong> Petals and checkout use demo data; no actual purchase or reward redemption occurs.</li>
+            </ul>
+            <div class="btn-row" style="margin-top:0;">
+              <a href="../assets/qr/bon_bouquet_table_card_print.png?v=2" download="Bon-Bouquet-Table-QR-Card-Print.png" class="btn btn-primary">Download 5&times;7 Table Card (PNG)</a>
+              <a href="../assets/qr/bon_bouquet_table_qr.png" download="Bon-Bouquet-Branded-QR.png" class="btn btn-outline">Download Branded QR Only</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- 1. REPEAT BUSINESS — GUEST EXPERIENCE -->
     <section class="section section-ivory" id="repeat-business" aria-labelledby="repeat-title">
       <div class="container">
@@ -617,65 +664,6 @@
       </div>
     </section>
 
-    <!-- 1.5 APPLE & GOOGLE WALLET + GEOFENCING -->
-    <section class="section">
-      <div class="container">
-        <p class="eyebrow">The Unfair Advantage · Apple &amp; Google Wallet</p>
-        <h2 class="display-md">Lives next to their credit cards.<br /><span class="italic-gold">Wakes up when they walk by.</span></h2>
-        <p class="lead">
-          Planned for the full version &mdash; no App Store needed. Guests could add their <strong>Bouquet Club Gold Pass</strong> directly into Apple Wallet or Google Wallet in one tap — turning every passerby in Mid Beach and South Beach into a warm invitation.
-        </p>
-
-        <div class="wallet-grid">
-          <div class="iphone-lock" aria-label="iPhone Lock Screen Geofencing Preview">
-            <div class="iphone-notch"></div>
-            <div class="iphone-time">9:41</div>
-            <div class="iphone-date">Sunday · Miami Beach</div>
-
-            <div class="lock-notif">
-              <img src="../assets/real/crest_terracotta.webp" alt="Bon Bouquet Crest" width="32" height="40" />
-              <div>
-                <div style="display:flex;justify-content:space-between;gap:8px;font-size:10.5px;letter-spacing:0.08em;color:#F2AE80;font-weight:600;">
-                  <span>BON BOUQUET · NEARBY</span>
-                  <span style="opacity:0.65;">now</span>
-                </div>
-                <div style="font-size:13px;line-height:1.4;margin-top:4px;color:#FAF6F0;">
-                  <strong>Bon Bouquet is nearby</strong> — 80 Petals to your free Rose Latte.
-                </div>
-              </div>
-            </div>
-
-            <div class="wallet-mini-pass">
-              <div style="display:flex;justify-content:space-between;align-items:center;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#CFA866;">
-                <span>Bouquet Club · Gold</span>
-                <span>Apple Wallet</span>
-              </div>
-              <div style="font-family:var(--font-serif);font-size:32px;line-height:1.1;margin:8px 0 4px;">420 Petals</div>
-              <div style="font-size:11px;color:rgba(250,246,240,0.72);">Mid Beach &amp; South Beach · Tap to Scan</div>
-            </div>
-          </div>
-
-          <div class="wallet-pill-grid">
-            <div class="wallet-feature">
-              <span class="eyebrow" style="margin-bottom:6px;">01 · Nearby reminder (concept)</span>
-              <h3>Reminds Guests When They&rsquo;re Close</h3>
-              <p>Concept: a Bouquet Club pass can list both cafés &mdash; <strong>3865 Indian Creek Dr (Mid Beach)</strong> and <strong>803 5th St (South Beach)</strong> &mdash; so an iPhone may surface it on the lock screen when a member is nearby. Apple decides if and when it appears (it depends on the guest&rsquo;s settings), and the radius isn&rsquo;t something we control. The preview on the left is a simulation.</p>
-            </div>
-            <div class="wallet-feature">
-              <span class="eyebrow" style="margin-bottom:6px;">02 · Pass updates vs. paid SMS</span>
-              <h3>Fill Slow Weekday Mornings for Free</h3>
-              <p>In the US, SMS campaigns typically cost a few cents per text. Apple Wallet pass updates carry <strong>no per-message fee</strong> (an Apple Developer account and a small hosting setup are still needed) — ideal for promoting Double-Petal Tuesdays or seasonal crêpes.</p>
-            </div>
-            <div class="wallet-feature">
-              <span class="eyebrow" style="margin-bottom:6px;">03 · Zero Cashier Slowdown</span>
-              <h3>Built for High-Volume Miami Beach Service</h3>
-              <p>When synced with your POS (Toast or Square), Petals earn automatically on card swipe or a 1-second Wallet QR scan — zero extra typing for your hosts or baristas during a packed Sunday brunch rush.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- 1.8 REWARD LADDER — ILLUSTRATIVE ECONOMICS -->
     <section class="section section-ivory" id="reward-economics" aria-labelledby="econ-title">
       <div class="container">
@@ -721,6 +709,25 @@
       </div>
     </section>
 
+    <!-- PILOT DATA CONTROL — TRUST BEFORE COMMERCIAL DISCUSSION -->
+    <section class="section" aria-label="Data portability">
+      <div class="container">
+        <aside class="data-portability" id="data-portability" aria-labelledby="data-portability-title">
+          <div>
+            <p class="investment-label">A pilot without data lock-in</p>
+            <h3 id="data-portability-title">Your guest relationships stay yours.</h3>
+            <p>If you decide not to continue after the pilot, you should not have to leave your guest records behind.</p>
+          </div>
+          <div class="data-steps">
+            <div><strong>01 · Export</strong><span>Receive the permitted guest records, consent status, balances and visit / reward history in a standard CSV format.</span></div>
+            <div><strong>02 · Exit</strong><span>Agreed export and secure handoff at pilot end, even if you decide not to renew.</span></div>
+            <div><strong>03 · Verify first</strong><span>Test the export with sample data before enrolling real guests. Agree on access, retention and deletion terms.</span></div>
+          </div>
+          <p class="data-note">Proposed pilot requirement. Export scope is subject to guest privacy rights and applicable permissions; no actual customer export has been tested yet.</p>
+        </aside>
+      </div>
+    </section>
+
     <!-- COMMERCIAL DISCUSSION: ILLUSTRATIVE BREAK-EVEN -->
     <section class="section" id="investment" aria-labelledby="investment-title">
       <div class="container">
@@ -752,31 +759,20 @@
           <article class="investment-reason"><p class="investment-label">02 · Visibility</p><h3>See what brings them back.</h3><p>Track returning guests, reward redemptions and program performance in the owner dashboard.</p></article>
           <article class="investment-reason"><p class="investment-label">03 · Ongoing care</p><h3>Keep the program working.</h3><p>Hosting, maintenance, security, support and loyalty improvements within the agreed service scope.</p></article>
         </div>
-        <aside class="data-portability" id="data-portability" aria-labelledby="data-portability-title">
-          <div>
-            <p class="investment-label">A pilot without data lock-in</p>
-            <h3 id="data-portability-title">Your guest relationships stay yours.</h3>
-            <p>If you decide not to continue after the pilot, you should not have to leave your guest records behind.</p>
-          </div>
-          <div class="data-steps">
-            <div><strong>01 · Export</strong><span>Receive the permitted guest records, consent status, balances and visit / reward history in a standard CSV format.</span></div>
-            <div><strong>02 · Exit</strong><span>Agreed export and secure handoff at pilot end, even if you decide not to renew.</span></div>
-            <div><strong>03 · Verify first</strong><span>Test the export with sample data before enrolling real guests. Agree on access, retention and deletion terms.</span></div>
-          </div>
-          <p class="data-note">Proposed pilot requirement. Export scope is subject to guest privacy rights and applicable permissions; no actual customer export has been tested yet.</p>
-        </aside>
+
         <p class="investment-close">Let's work it out with your actual numbers.</p>
         <p class="investment-note">Discussion example only; not a quote or a revenue guarantee. $10 is an assumed incremental contribution per additional visit, after variable costs including redeemed rewards; actual contribution, integration costs, taxes, and service scope must be confirmed. Test incremental visits and margin in a pilot before expanding.</p>
       </div>
     </section>
 
     <!-- 2. INTERACTIVE SHARK TANK REVENUE ESTIMATOR -->
-    <section class="section" id="calculator">
+    <section class="section calc-optional" id="calculator">
       <div class="container">
-        <p class="eyebrow">Bon Bouquet Live Model · Mid Beach + South Beach</p>
-        <h2 class="display-md">What one extra visit a month <span class="italic-gold">actually looks like.</span></h2>
+        <p class="eyebrow">Optional · Use your actual numbers</p>
+        <details class="calc-disclosure">
+          <summary><h2>What extra visits could mean <em>for Bon Bouquet.</em></h2></summary>
         <p class="lead">
-          Slide the numbers below to match your real Mid Beach &amp; South Beach traffic. Explore an illustrative extra-sales scenario. The reward cost and message savings below are assumptions; actual results depend on the programme and integrations.
+          Enter a plausible number of active members, average check and incremental visits per member. The starting scenario is zero additional visits; the average check is an editable example, not your actual data. Gross sales are not profit.
         </p>
 
         <div class="calc-grid">
@@ -784,9 +780,9 @@
             <div>
               <div class="calc-row-head">
                 <label for="calcMembers">Active Bouquet Club Members (Both Cafés)</label>
-                <span class="calc-val" id="valMembers">1,500</span>
+                <span class="calc-val" id="valMembers">0</span>
               </div>
-              <input type="range" id="calcMembers" min="300" max="5000" step="100" value="1500" />
+              <input type="range" id="calcMembers" min="0" max="5000" step="50" value="0" />
             </div>
 
             <div>
@@ -800,25 +796,25 @@
             <div>
               <div class="calc-row-head">
                 <label for="calcLift">Extra Visits per Member / Month</label>
-                <span class="calc-val" id="valLift">0.8&times;</span>
+                <span class="calc-val" id="valLift">0.0&times;</span>
               </div>
-              <input type="range" id="calcLift" min="0.3" max="2.0" step="0.1" value="0.8" />
+              <input type="range" id="calcLift" min="0" max="2.0" step="0.1" value="0" />
             </div>
           </div>
 
           <div class="calc-output">
             <span class="eyebrow" style="margin:0;">Illustrative extra gross sales (not profit)</span>
-            <div class="calc-big" id="outMonthly">+$31,200 / mo</div>
-            <div class="calc-annual" id="outAnnual">≈ $374,400 / year in extra gross sales (illustrative, before costs)</div>
+            <div class="calc-big" id="outMonthly">+$0 / mo</div>
+            <div class="calc-annual" id="outAnnual">≈ $0 / year in extra gross sales (illustrative, before costs)</div>
 
             <div class="calc-breakdown">
               <div class="calc-sub-box">
                 <div style="font-size:10.5px;letter-spacing:0.12em;text-transform:uppercase;color:rgba(250,246,240,0.62);">Assumed Reward Cost (2.5%)</div>
-                <div id="outRewardCost" style="font-size:17px;font-weight:600;color:#F2AE80;margin-top:3px;">-$780 / mo</div>
+                <div id="outRewardCost" style="font-size:17px;font-weight:600;color:#F2AE80;margin-top:3px;">-$0 / mo</div>
               </div>
               <div class="calc-sub-box">
                 <div style="font-size:10.5px;letter-spacing:0.12em;text-transform:uppercase;color:rgba(250,246,240,0.62);">Illustrative SMS Savings</div>
-                <div id="outSmsSaved" style="font-size:17px;font-weight:600;color:#A7D79E;margin-top:3px;">+$240 / mo saved</div>
+                <div id="outSmsSaved" style="font-size:17px;font-weight:600;color:#A7D79E;margin-top:3px;">+$0 / mo saved</div>
               </div>
             </div>
 
@@ -827,67 +823,82 @@
             </p>
           </div>
         </div>
+        </details>
       </div>
     </section>
 
-    <!-- 2.5 BRANDED TABLE QR CARD (SCAN LIVE RIGHT NOW) -->
-    <section class="section" style="padding-top:0;">
+    <!-- 1.5 APPLE & GOOGLE WALLET + GEOFENCING -->
+    <section class="section">
       <div class="container">
-        <p class="eyebrow">Ready for Every Table · Scan Live Right Now</p>
-        <h2 class="display-md">From marble table to <span class="italic-gold">guest's home screen in 2 taps.</span></h2>
+        <p class="eyebrow">Future roadmap · Apple &amp; Google Wallet</p>
+        <h2 class="display-md">Wallet &amp; POS.<br /><span class="italic-gold">Next steps, when ready.</span></h2>
+        <p class="lead">
+          Planned integrations, subject to technical readiness and your current systems. A future Bouquet Club pass could surface near your cafés, depending on the phone and guest settings. The first web-based pilot does not depend on Wallet.
+        </p>
 
-        <div class="qr-showcase">
-          <div class="qr-card-frame">
-            <img src="../assets/qr/bon_bouquet_table_card_print.webp?v=2" alt="Bon Bouquet Branded Table QR Card — Scan to open The Bouquet Club" width="1200" height="1680" loading="lazy" />
+        <div class="wallet-grid">
+          <div class="iphone-lock" aria-label="iPhone Lock Screen Geofencing Preview">
+            <div class="iphone-notch"></div>
+            <div class="iphone-time">9:41</div>
+            <div class="iphone-date">Sunday · Miami Beach</div>
+
+            <div class="lock-notif">
+              <img src="../assets/real/crest_terracotta.webp" alt="Bon Bouquet Crest" width="32" height="40" />
+              <div>
+                <div style="display:flex;justify-content:space-between;gap:8px;font-size:10.5px;letter-spacing:0.08em;color:#F2AE80;font-weight:600;">
+                  <span>BON BOUQUET · NEARBY</span>
+                  <span style="opacity:0.65;">now</span>
+                </div>
+                <div style="font-size:13px;line-height:1.4;margin-top:4px;color:#FAF6F0;">
+                  <strong>Bon Bouquet is nearby</strong> — 80 Petals to your free Rose Latte.
+                </div>
+              </div>
+            </div>
+
+            <div class="wallet-mini-pass">
+              <div style="display:flex;justify-content:space-between;align-items:center;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#CFA866;">
+                <span>Bouquet Club · Gold</span>
+                <span>Apple Wallet</span>
+              </div>
+              <div style="font-family:var(--font-serif);font-size:32px;line-height:1.1;margin:8px 0 4px;">420 Petals</div>
+              <div style="font-size:11px;color:rgba(250,246,240,0.72);">Mid Beach &amp; South Beach · Tap to Scan</div>
+            </div>
           </div>
-          <div>
-            <span class="eyebrow" style="margin-bottom:8px;">Print-Ready Hospitality Asset Included</span>
-            <h3 style="font-size:32px;line-height:1.15;color:var(--ivory);">Point your iPhone camera at this card right now.</h3>
-            <p class="lead" style="margin:14px 0 0;">
-              No App Store search needed. Guests scan this custom-branded Bon Bouquet QR card at the table, browse the live menu, preview their $2 Photo Latte, and save the app full-screen to their iPhone or Android home screen.
-            </p>
-            <ul class="qr-points">
-              <li><strong>Zero-friction launch:</strong> Opens full-screen without Safari/Chrome bars — feels native from second one.</li>
-              <li><strong>Wallet pass (planned):</strong> can be added to Apple or Google Wallet; whether and when it surfaces near the cafés is up to the guest&rsquo;s phone.</li>
-              <li><strong>Built for busy service:</strong> Once connected to your POS (Toast / Square), Petals earn automatically on card swipe — zero extra taps for your cashiers.</li>
-            </ul>
-            <div class="btn-row" style="margin-top:0;">
-              <a href="../assets/qr/bon_bouquet_table_card_print.png?v=2" download="Bon-Bouquet-Table-QR-Card-Print.png" class="btn btn-primary">Download 5&times;7 Table Card (PNG)</a>
-              <a href="../assets/qr/bon_bouquet_table_qr.png" download="Bon-Bouquet-Branded-QR.png" class="btn btn-outline">Download Branded QR Only</a>
+
+          <div class="wallet-pill-grid">
+            <div class="wallet-feature">
+              <span class="eyebrow" style="margin-bottom:6px;">01 · Nearby reminder (concept)</span>
+              <h3>Reminds Guests When They&rsquo;re Close</h3>
+              <p>Concept: a Bouquet Club pass can list both cafés &mdash; <strong>3865 Indian Creek Dr (Mid Beach)</strong> and <strong>803 5th St (South Beach)</strong> &mdash; so an iPhone may surface it on the lock screen when a member is nearby. Apple decides if and when it appears (it depends on the guest&rsquo;s settings), and the radius isn&rsquo;t something we control. The preview on the left is a simulation.</p>
+            </div>
+            <div class="wallet-feature">
+              <span class="eyebrow" style="margin-bottom:6px;">02 · Pass updates vs. paid SMS</span>
+              <h3>Explore weekday offers</h3>
+              <p>Wallet pass updates may support offers such as Double-Petal Tuesdays. Apple/Google accounts, hosting, guest permissions and delivery behavior must be confirmed; savings are not guaranteed.</p>
+            </div>
+            <div class="wallet-feature">
+              <span class="eyebrow" style="margin-bottom:6px;">03 · POS integration (planned)</span>
+              <h3>Built for High-Volume Miami Beach Service</h3>
+              <p>We will first understand your existing POS and validate the staff workflow. Automatic earning or scanning depends on the approved integration and device testing.</p>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 3. ZERO-RISK 3-STAGE ROLLOUT -->
-    <section class="section section-ivory">
+    <!-- PILOT DECISION -->
+    <section class="section section-ivory" id="pilot">
       <div class="container">
-        <p class="eyebrow">Fast-Track Live Launch</p>
-        <h2 class="display-md">Website live on a schedule <span class="italic-gold">we agree after sign-off.</span></h2>
-
+        <p class="eyebrow">Next step · A focused pilot</p>
+        <h2 class="display-md">Start with one café.<br /><span class="italic-gold">Expand when it works.</span></h2>
+        <p class="lead">We can begin by understanding your existing systems and agreeing what makes the program worthwhile. The website gift is separate from the loyalty pilot.</p>
         <div class="stages-grid">
-          <div class="stage-card">
-            <span class="stage-tag">Phase 01 · After sign-off</span>
-            <h3>Website &amp; Table QR</h3>
-            <p>Launch <strong>cafebonbouquet.com</strong> with unified bookings, live searchable menu, and this branded QR card on every table so guests start using the Photo Latte Studio immediately.</p>
-          </div>
-          <div class="stage-card">
-            <span class="stage-tag">Phase 02 · Pilot</span>
-            <h3>POS &amp; Wallet</h3>
-            <p>Test the loyalty workflow with your team, then explore POS integration and Apple &amp; Google Wallet. Both integrations depend on technical readiness and separate approval.</p>
-          </div>
-          <div class="stage-card">
-            <span class="stage-tag">Phase 03 · Scale</span>
-            <h3>Native App &amp; Widgets</h3>
-            <p>When your member base scales, wrap the exact same codebase into native iOS &amp; Android apps with home-screen widgets and automated weekday push offers.</p>
-          </div>
+          <article class="stage-card"><span class="stage-tag">Phase 01 · Agree</span><h3>Define the pilot</h3><p>Agree on the location, current Wix/POS workflow, reward economics, responsibilities and baseline. Confirm scope, timing and the export terms.</p></article>
+          <article class="stage-card"><span class="stage-tag">Phase 02 · Test</span><h3>Launch at one café</h3><p>Validate the guest and staff experience, secure data export and the agreed reward rules before real guests enter. Track incremental visits and contribution.</p></article>
+          <article class="stage-card"><span class="stage-tag">Phase 03 · Decide</span><h3>Measure &amp; expand</h3><p>Review results together. If the pilot meets the agreed success criteria, expand to both cafés; if not, keep the agreed data export and decide next steps.</p></article>
         </div>
-
-        <div style="margin-top:38px;display:flex;flex-wrap:wrap;gap:14px;">
-          <a href="../app/index.html" class="btn btn-primary">Launch Live App Prototype &rarr;</a>
-          <a href="./index.html" class="btn" style="border:1px solid var(--border-light);color:var(--ink);">Return to Before / After Deck</a>
-        </div>
+        <p class="pilot-close">Would it make sense to test this at one location first?</p>
+        <div class="btn-row"><a href="../app/index.html" class="btn btn-primary">Open app prototype &rarr;</a><a href="./index.html" class="btn" style="border:1px solid var(--border-light);color:var(--ink);">Return to website deck</a></div>
       </div>
     </section>
   </main>
