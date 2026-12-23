@@ -537,6 +537,17 @@
     .thesis-num { font-size:clamp(30px,3.4vw,42px); }
     @media (min-width:961px) { @supports(grid-template-rows:subgrid) { .thesis-card { display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0; } } }
     @media(prefers-reduced-motion:reduce) { .calc-disclosure summary::after { transition:none; } }
+    /* Bon Bouquet brand lockup: generous right-side presence on desktop. */
+    .pitch-intro { display:grid; grid-template-columns:minmax(0,1fr) minmax(220px,.47fr); align-items:center; gap:clamp(26px,5vw,70px); }
+    .pitch-copy { min-width:0; }
+    .pitch-brand-lockup { display:flex; justify-content:center; align-items:center; min-width:0; }
+    .pitch-brand-lockup img { display:block; width:min(100%,365px); height:auto; object-fit:contain; }
+    @media(max-width:760px) {
+      .pitch-intro { display:flex; flex-direction:column; align-items:stretch; gap:18px; }
+      .pitch-brand-lockup { order:-1; justify-content:flex-start; }
+      .pitch-brand-lockup img { width:clamp(118px,29vw,165px); height:auto; }
+      .pitch-nav { margin-bottom:24px; }
+    }
   </style>
 </head>
 <body>
@@ -546,14 +557,21 @@
         <a href="./index.html" class="back-link">&larr; Back to Before / After Deck</a>
       </div>
 
-      <p class="eyebrow">The Bouquet Club · Built for Miami Beach</p>
-      <h1 class="display-xl">Turn a great first visit into<br /><span class="italic-gold">a reason to return.</span></h1>
-      <p class="lead">
-        The <strong>Bon Bouquet Premium App</strong> concept gives guests a reason to return, and gives you visibility into loyalty activity. Start by exploring what works in your existing app, then test whether this program adds real value.
-      </p>
-      <div class="btn-row">
-        <a href="../app/index.html" class="btn btn-primary">Open Interactive App Prototype &rarr;</a>
-        <a href="#investment" class="btn btn-outline">Explore the business case</a>
+      <div class="pitch-intro">
+        <div class="pitch-copy">
+          <p class="eyebrow">The Bouquet Club · Built for Miami Beach</p>
+          <h1 class="display-xl">Turn a great first visit into<br /><span class="italic-gold">a reason to return.</span></h1>
+          <p class="lead">
+            The <strong>Bon Bouquet Premium App</strong> concept gives guests a reason to return, and gives you visibility into loyalty activity. Start by exploring what works in your existing app, then test whether this program adds real value.
+          </p>
+          <div class="btn-row">
+            <a href="../app/index.html" class="btn btn-primary">Open Interactive App Prototype &rarr;</a>
+            <a href="#investment" class="btn btn-outline">Explore the business case</a>
+          </div>
+        </div>
+        <div class="pitch-brand-lockup">
+          <img src="../assets/real/logo_white.webp" width="400" height="270" alt="Bon Bouquet" decoding="async" />
+        </div>
       </div>
 
       <div class="thesis-grid">
