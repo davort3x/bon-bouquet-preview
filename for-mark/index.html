@@ -420,6 +420,68 @@
       .badge-before { left: 10px; }
       .badge-after { right: 10px; }
     }
+
+    /* Branded owner dashboard — static, illustrative mock-up */
+    .owner-preview { display:grid; grid-template-columns:minmax(0,1.65fr) minmax(240px,1fr); gap:clamp(18px,3vw,32px); align-items:start; margin-top:34px; }
+    .owner-screen { min-width:0; background:#F6F1E9; color:#2B1B14; border:1px solid #E3D8C8; border-radius:22px; overflow:hidden; box-shadow:0 24px 60px rgba(43,27,20,.13); }
+    .owner-top { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; background:#2B1B14; color:#FAF6F0; padding:19px clamp(16px,3vw,24px); }
+    .owner-brand { display:flex; gap:10px; align-items:center; }
+    .owner-brand img { width:27px; height:40px; object-fit:contain; }
+    .owner-brand strong { font-family:var(--font-display); font-size:14px; letter-spacing:.09em; font-weight:400; display:block; }
+    .owner-brand small { display:block; color:#E5C991; font-size:10px; letter-spacing:.12em; text-transform:uppercase; }
+    .owner-loc { font-size:11px; color:#F2EAE0; border:1px solid rgba(242,234,224,.35); border-radius:30px; padding:6px 12px; }
+    .owner-main { padding:clamp(16px,3vw,24px); }
+    .owner-demo { color:#80381D; background:#F2DBCF; border:1px solid #E3B9A2; border-radius:999px; display:inline-block; padding:5px 10px; font-size:10px; font-weight:600; letter-spacing:.06em; line-height:1.4; }
+    .owner-main h3 { font:500 clamp(24px,3vw,34px)/1.1 var(--font-serif); margin:12px 0 3px; }
+    .owner-period { font-size:12px; color:#675246; margin:0 0 14px; }
+    .owner-metrics { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; }
+    .owner-metric { background:#FFFDF9; border:1px solid #E3D8C8; border-radius:12px; padding:13px 12px; min-width:0; }
+    .owner-metric span, .owner-chart-label { display:block; color:#675246; font-size:11px; line-height:1.3; }
+    .owner-metric strong { display:block; font:500 clamp(21px,2.6vw,30px)/1.3 var(--font-sans); color:#2B1B14; font-variant-numeric:tabular-nums; letter-spacing:-.03em; }
+    .owner-metric.wide { grid-column:span 2; background:#2B1B14; border-color:#2B1B14; }
+    .owner-metric.wide strong { color:#FAF6F0; }.owner-metric.wide span { color:#E5C991; }
+    .owner-chart { margin-top:11px; padding:15px; background:#FFFDF9; border:1px solid #E3D8C8; border-radius:12px; }
+    .owner-chart-label { font-weight:600; text-transform:uppercase; letter-spacing:.09em; margin-bottom:12px; }
+    .owner-bar-row { display:grid; grid-template-columns:55px minmax(0,1fr) 33px; gap:8px; align-items:center; margin:9px 0; font-size:12px; color:#675246; }
+    .owner-bar-row b { color:#2B1B14; text-align:right; font-weight:500; font-variant-numeric:tabular-nums; }
+    .owner-bar-track { background:#EFE7DA; border-radius:10px; height:9px; overflow:hidden; }
+    .owner-bar-track i { display:block; background:#B5603E; height:100%; border-radius:10px; }
+    .owner-caption { margin:11px 0 0; font-size:11.5px; line-height:1.5; color:#675246; }
+    .owner-benefits { display:grid; gap:12px; }
+    .owner-value { border:1px solid var(--border-light); border-radius:16px; padding:18px 20px; background:#FFFDF9; min-width:0; }
+    .owner-value h3 { font-size:25px; line-height:1.1; margin:0 0 7px; color:var(--ink); }
+    .owner-value p { font-size:14px; line-height:1.5; color:var(--ink-soft); margin:0; }
+    .owner-qa { border-left:3px solid var(--terracotta); padding-left:16px; color:var(--ink-soft); margin:22px 0 0; font-size:14px; max-width:82ch; }
+    @media(max-width:860px) { .owner-preview { grid-template-columns:1fr; }.owner-benefits { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+    @media(max-width:610px) { .owner-benefits { grid-template-columns:1fr; }.owner-metrics { grid-template-columns:repeat(2,minmax(0,1fr)); }.owner-metric.wide { grid-column:span 2; }.owner-top { padding:16px; }.owner-loc { font-size:10px; } }
+    @media(max-width:340px) { .owner-metrics {grid-template-columns:1fr;}.owner-metric.wide {grid-column:span 1;} }
+    @media(prefers-reduced-motion:reduce) {html {scroll-behavior:auto;} }
+
+    /* Editorial guest journey — premium visual storytelling, secondary details on demand */
+    .guest-story { background:#F6F1E9; }
+    .guest-story .story-eyebrow { color:#735B3B; letter-spacing:.16em; font-size:13px; font-weight:600; }
+    .story-title { font:400 clamp(36px,5vw,64px)/1.05 var(--font-serif); text-transform:none; letter-spacing:-.015em; color:#2B1B14; }
+    .story-title span { font-style:italic; color:#735B3B; }
+    .story-lead { max-width:70ch; font-size:clamp(17px,1.6vw,20px); color:#554438; line-height:1.65; margin:20px 0 34px; }
+    .story-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(15px,2.1vw,26px); }
+    .story-card { display:flex; flex-direction:column; border-radius:21px; min-width:0; overflow:hidden; border:1px solid #E4D8C8; background:#FFFDF9; box-shadow:0 16px 32px rgba(43,27,20,.055); }
+    .story-photo { position:relative; aspect-ratio:8/5; overflow:hidden; background:#2B1B14; }
+    .story-photo img { width:100%; height:100%; object-fit:cover; object-position:center; }
+    .story-number { position:absolute; left:14px; bottom:14px; color:#FAF6F0; background:#2B1B14; padding:7px 12px; border:1px solid #A98F63; border-radius:999px; font-size:12px; font-weight:500; letter-spacing:.11em; text-transform:uppercase; }
+    .story-body { padding:clamp(19px,2.5vw,28px); }
+    .story-body h3 { font:500 clamp(26px,2.8vw,36px)/1.12 var(--font-serif); color:#2B1B14; margin:0 0 12px; }
+    .story-body p { font-size:16px; line-height:1.6; color:#554438; margin:0; }
+    .story-bridge { font-size:16px; line-height:1.6; color:#554438; margin:28px 0 0; max-width:80ch; }
+    .story-bridge strong {color:#2B1B14;}
+    .story-details { margin-top:22px; border-top:1px solid #D8CCB9; }
+    .story-details summary { cursor:pointer; font-size:15px; color:#44382D; padding:15px 0; font-weight:500; min-height:44px; }
+    .story-details summary:focus-visible {outline:2px solid #735B3B;outline-offset:5px;}
+    .story-details-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; padding:6px 0 12px; }
+    .story-details-grid > div { border:1px solid #E4D8C8; border-radius:12px; background:#FFFDF9; padding:15px; }
+    .story-details-grid h3 { font:500 23px/1.2 var(--font-serif); color:#2B1B14; margin:0 0 6px;}
+    .story-details-grid p { font-size:15px; line-height:1.5; color:#554438; margin:0; }
+    @media(max-width:900px) { .story-grid { grid-template-columns:1fr; }.story-card { display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr); }.story-photo { aspect-ratio:1;min-height:210px; }.story-details-grid {grid-template-columns:repeat(2,minmax(0,1fr));} }
+    @media(max-width:600px) { .story-card {display:block;}.story-photo{aspect-ratio:8/5;min-height:0;}.story-details-grid {grid-template-columns:1fr;} }
   </style>
 </head>
 <body>
@@ -439,12 +501,13 @@
       <p class="eyebrow">Prepared for Bon Bouquet · December 2026</p>
       <h1 class="display-xl">Your café feels iconic in person.<br /><span class="italic-gold">Now it feels iconic online.</span></h1>
       <p class="lead">
-        Mark, we rebuilt the entire Bon Bouquet digital presence from the ground up — a cinematic flagship website, a crisp searchable menu, an interactive Photo Latte studio, and your very own Bon Bouquet Club app concept. Built around your own photography; a few dish images are AI-assisted studio renders and are labeled as such.
+        Mark, we rebuilt the entire Bon Bouquet digital presence from the ground up — a cinematic flagship website, a crisp searchable menu, an interactive Photo Latte studio, plus a separate Bon Bouquet Club app concept to explore if it suits your business. Built around your own photography; a few dish images are AI-assisted studio renders and are labeled as such.
       </p>
       <div class="btn-row">
         <a href="../site/?intro=1" class="btn btn-primary">Launch New Website &rarr;</a>
-        <a href="../app/index.html" class="btn btn-outline">Try the Premium App</a>
+        <a href="../app/index.html" class="btn btn-outline">Explore App Concept</a>
         <a href="#before-after" class="btn btn-outline">Drag Before / After</a>
+        <a href="#owner-dashboard" class="btn btn-outline">Owner Dashboard Concept</a>
       </div>
     </div>
   </header>
@@ -505,76 +568,63 @@
           <div class="kpi-card">
             <span class="kpi-label">Guest Loyalty</span>
             <div class="kpi-big">Your Own App</div>
-            <p class="kpi-sub">Replaces the generic Wix app banner with a luxury Bon Bouquet Club pass, rewards, and Order Ahead concept.</p>
+            <p class="kpi-sub">A branded guest club concept for rewards and repeat visits; first we learn what is working in your current app.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 2. 6 EVERYDAY IMPROVEMENTS (PLAIN ENGLISH) -->
-    <section class="section section-ivory">
+
+    <!-- 2. VISITOR EXPERIENCE — DISCOVER, CHOOSE, VISIT -->
+    <section class="section section-ivory guest-story" aria-labelledby="guest-story-title">
       <div class="container">
-        <p class="eyebrow">What Actually Changed for Your Guests</p>
-        <h2 class="display-md">Six real problems we <span class="italic-gold">quietly solved.</span></h2>
-        <p class="lead">
-          No tech jargon — just the six moments where guests on your current site were getting frustrated, distracted, or leaving before booking a table.
-        </p>
-
-        <div class="diff-grid">
-          <article class="diff-card">
-            <div class="diff-head">
-              <h3>1. First Impression</h3>
-              <span class="tag-fixed">Transformed</span>
+        <p class="eyebrow story-eyebrow">The new guest experience</p>
+        <h2 class="display-md story-title" id="guest-story-title">From curiosity<br />to a <span>table at Bon Bouquet.</span></h2>
+        <p class="story-lead">A beautiful website is only the beginning. Every moment is designed to make it easier for guests to discover your cafés, find something they love, and plan their visit.</p>
+        <div class="story-grid">
+          <article class="story-card">
+            <div class="story-photo">
+              <img src="../assets/real/ig_interior_neon_banquette.webp" alt="Bon Bouquet's distinctive café interior" width="800" height="500" loading="lazy" />
+              <span class="story-number">01 &nbsp; Discover</span>
             </div>
-            <div class="diff-before"><strong>Before:</strong> Oversized text overlaps the top bar, the logo is tiny, and a generic booking box sits on top of a dim photo.</div>
-            <div class="diff-after"><strong>After:</strong> Your logo grows into bloom on warm terracotta, then dissolves into full-screen slow-motion espresso &amp; florals with crisp Mid Beach and South Beach details.</div>
+            <div class="story-body">
+              <h3>Make a lasting first impression.</h3>
+              <p>Your botanical logo, café photography and cinematic visuals give guests a real sense of Bon Bouquet before they walk through the door.</p>
+            </div>
           </article>
-
-          <article class="diff-card">
-            <div class="diff-head">
-              <h3>2. Reading the Menu on a Phone</h3>
-              <span class="tag-fixed">Fixed</span>
+          <article class="story-card">
+            <div class="story-photo">
+              <img src="../assets/real/photo_latte_crepe.webp" alt="A Bon Bouquet Photo Latte and crepe" width="800" height="500" loading="lazy" />
+              <span class="story-number">02 &nbsp; Choose</span>
             </div>
-            <div class="diff-before"><strong>Before:</strong> The menu is 4 wide picture files — guests have to pinch-and-zoom just to read prices, and Google can't index a single dish.</div>
-            <div class="diff-after"><strong>After:</strong> A clean, interactive menu with instant search, category tabs, checked prices, and gluten-free notes that reads effortlessly with one thumb.</div>
+            <div class="story-body">
+              <h3>Make the menu an experience.</h3>
+              <p>Explore dishes on a phone, find prices and dietary notes, and create a personalized Photo Latte preview before the visit.</p>
+            </div>
           </article>
-
-          <article class="diff-card">
-            <div class="diff-head">
-              <h3>3. Finding Both Cafés</h3>
-              <span class="tag-fixed">Fixed</span>
+          <article class="story-card">
+            <div class="story-photo">
+              <img src="../assets/real/midbeach_patio.webp" alt="Bon Bouquet's Mid Beach outdoor seating" width="800" height="500" loading="lazy" />
+              <span class="story-number">03 &nbsp; Visit</span>
             </div>
-            <div class="diff-before"><strong>Before:</strong> Location pages sit on unfinished web links and still show a "Coming Soon" graphic for South Beach.</div>
-            <div class="diff-after"><strong>After:</strong> A sleek Mid Beach &amp; South Beach (Upsun Hotel) switcher with real storefront photos, Google 4.9★ ratings, phone numbers, and 1-tap Directions.</div>
-          </article>
-
-          <article class="diff-card">
-            <div class="diff-head">
-              <h3>4. Your $2 Photo Latte Star</h3>
-              <span class="tag-fixed">New WOW</span>
+            <div class="story-body">
+              <h3>Make the next step easy.</h3>
+              <p>Find the right location, get directions or call the café, and follow the reservation path. One clear journey for both locations.</p>
             </div>
-            <div class="diff-before"><strong>Before:</strong> Your most shareable signature experience is barely mentioned as plain text.</div>
-            <div class="diff-after"><strong>After:</strong> An interactive Photo Latte Studio right on the homepage — guests upload a selfie from their phone and see it printed on foam in seconds before visiting.</div>
-          </article>
-
-          <article class="diff-card">
-            <div class="diff-head">
-              <h3>5. Broken Links &amp; Old Templates</h3>
-              <span class="tag-fixed">Cleaned Up</span>
-            </div>
-            <div class="diff-before"><strong>Before:</strong> The email and phone in the footer accidentally link to Squarespace, and the TikTok icon goes to Wix's own account.</div>
-            <div class="diff-after"><strong>After:</strong> Every single phone number, email, Google Maps link, Instagram, and Facebook link is checked and works in one tap.</div>
-          </article>
-
-          <article class="diff-card">
-            <div class="diff-head">
-              <h3>6. Generic Wix App Popup</h3>
-              <span class="tag-fixed">Upgraded</span>
-            </div>
-            <div class="diff-before"><strong>Before:</strong> Mobile visitors get a generic "Spaces by Wix" banner that slows down the page and dilutes your brand.</div>
-            <div class="diff-after"><strong>After:</strong> Your own Bon Bouquet Premium App concept — Digital Gold Loyalty Card, Bouquet Rewards, Order Ahead, Gift Cards, and iOS/Android readiness.</div>
           </article>
         </div>
+        <p class="story-bridge"><strong>This is the website experience.</strong> The separate Bouquet Club concept explores what happens after the visit: giving guests a reason to come back.</p>
+        <details class="story-details">
+          <summary>See the six improvements in detail</summary>
+          <div class="story-details-grid">
+            <div><h3>First impression</h3><p>Full-screen branded introduction and a clearer homepage hierarchy.</p></div>
+            <div><h3>Mobile menu</h3><p>Searchable dishes, categories, prices and dietary notes instead of oversized menu images.</p></div>
+            <div><h3>Two locations</h3><p>Dedicated Mid Beach and South Beach information, photos, contacts and directions.</p></div>
+            <div><h3>Photo Latte</h3><p>A guest can preview a personalized design directly on the website.</p></div>
+            <div><h3>Clear contact paths</h3><p>Updated phone, email, directions and social links to be confirmed before launch.</p></div>
+            <div><h3>A separate guest club</h3><p>Optional branded rewards concept; we will first understand your current app and loyalty needs.</p></div>
+          </div>
+        </details>
       </div>
     </section>
 
@@ -636,7 +686,51 @@
       </div>
     </section>
 
-    <!-- 4. EFFORTLESS 48-HOUR GO-LIVE -->
+
+    <!-- OWNER DASHBOARD CONCEPT -->
+    <section class="section section-ivory" id="owner-dashboard" aria-labelledby="owner-heading">
+      <div class="container">
+        <p class="eyebrow">Bouquet Club · Owner experience</p>
+        <h2 class="display-md" id="owner-heading">Know who comes back.<br /><span class="italic-gold">Know what works.</span></h2>
+        <p class="lead">Your own Bon Bouquet dashboard turns loyalty activity into useful decisions. See participation, return visits and reward redemptions in one place, with a view designed for the owner rather than the guest.</p>
+        <div class="owner-preview">
+          <div class="owner-screen" aria-label="Illustrative Bon Bouquet owner dashboard">
+            <div class="owner-top">
+              <div class="owner-brand"><img src="../assets/real/crest_white.webp" width="27" height="40" alt="" loading="lazy" /><div><strong>Bon Bouquet</strong><small>Bouquet Club · Owner view</small></div></div>
+              <span class="owner-loc">Sample location · 4 weeks</span>
+            </div>
+            <div class="owner-main">
+              <span class="owner-demo">CONCEPT · SAMPLE DATA ONLY</span>
+              <h3>Guest activity overview</h3>
+              <p class="owner-period">Illustrative four-week pilot</p>
+              <div class="owner-metrics">
+                <div class="owner-metric"><span>Enrolled members</span><strong>240</strong></div>
+                <div class="owner-metric"><span>Recorded visits</span><strong>380</strong></div>
+                <div class="owner-metric"><span>Return guests</span><strong>102</strong></div>
+                <div class="owner-metric wide"><span>Recorded member check amounts</span><strong>$9,120</strong></div>
+                <div class="owner-metric"><span>Rewards redeemed</span><strong>48</strong></div>
+              </div>
+              <div class="owner-chart" aria-label="Illustrative weekly member visits">
+                <div class="owner-chart-label">Recorded visits by week</div>
+                <div class="owner-bar-row"><span>Week 1</span><span class="owner-bar-track" aria-hidden="true"><i style="width:61%"></i></span><b>72</b></div>
+                <div class="owner-bar-row"><span>Week 2</span><span class="owner-bar-track" aria-hidden="true"><i style="width:75%"></i></span><b>89</b></div>
+                <div class="owner-bar-row"><span>Week 3</span><span class="owner-bar-track" aria-hidden="true"><i style="width:86%"></i></span><b>101</b></div>
+                <div class="owner-bar-row"><span>Week 4</span><span class="owner-bar-track" aria-hidden="true"><i style="width:100%"></i></span><b>118</b></div>
+              </div>
+              <p class="owner-caption">Fictional figures for layout only. Recorded member check amounts are not total sales, incremental revenue or profit.</p>
+            </div>
+          </div>
+          <div class="owner-benefits">
+            <article class="owner-value"><h3>Understand repeat visits</h3><p>See whether members return, how often they visit and which rewards they redeem.</p></article>
+            <article class="owner-value"><h3>Make rewards work harder</h3><p>Review check amounts and reward usage against actual reward costs; discover what is worth keeping or changing.</p></article>
+            <article class="owner-value"><h3>Decide with evidence</h3><p>Start at one café, agree on success measures and a baseline, then decide whether to expand to both locations.</p></article>
+          </div>
+        </div>
+        <p class="owner-qa"><strong>How the pilot works:</strong> Staff record visits and rewards; check amounts can be entered at the counter. POS integration, Apple Wallet and any messaging campaigns need separate scope and testing. No real guest data is shown here.</p>
+      </div>
+    </section>
+
+    <!-- 4. TRANSITION STEPS -->
     <section class="section section-ivory">
       <div class="container">
         <p class="eyebrow">Seamless Transition</p>
@@ -654,7 +748,7 @@
           <div class="step-card">
             <div class="step-num">STEP 02</div>
             <h3>Connect POS &amp; Group Inquiries</h3>
-            <p>Confirm <strong>hello@bbcafemiami.com</strong> for real-time private brunch requests, and share your POS (Toast / Square) so we can activate automatic Bouquet Petals &amp; Apple Wallet loyalty next.</p>
+            <p>Confirm <strong>hello@bbcafemiami.com</strong> for real-time private brunch requests, and share your POS (Toast / Square) so we can explore a possible integration. Apple Wallet requires separate signing and device testing.</p>
           </div>
           <div class="step-card">
             <div class="step-num">STEP 03</div>
