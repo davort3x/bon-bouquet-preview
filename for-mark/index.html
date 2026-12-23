@@ -421,40 +421,54 @@
       .badge-after { right: 10px; }
     }
 
-    /* Branded owner dashboard — static, illustrative mock-up */
-    .owner-preview { display:grid; grid-template-columns:minmax(0,1.65fr) minmax(240px,1fr); gap:clamp(18px,3vw,32px); align-items:start; margin-top:34px; }
-    .owner-screen { min-width:0; background:#F6F1E9; color:#2B1B14; border:1px solid #E3D8C8; border-radius:22px; overflow:hidden; box-shadow:0 24px 60px rgba(43,27,20,.13); }
-    .owner-top { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; background:#2B1B14; color:#FAF6F0; padding:19px clamp(16px,3vw,24px); }
-    .owner-brand { display:flex; gap:10px; align-items:center; }
-    .owner-brand img { width:27px; height:40px; object-fit:contain; }
-    .owner-brand strong { font-family:var(--font-display); font-size:14px; letter-spacing:.09em; font-weight:400; display:block; }
-    .owner-brand small { display:block; color:#E5C991; font-size:10px; letter-spacing:.12em; text-transform:uppercase; }
-    .owner-loc { font-size:11px; color:#F2EAE0; border:1px solid rgba(242,234,224,.35); border-radius:30px; padding:6px 12px; }
-    .owner-main { padding:clamp(16px,3vw,24px); }
-    .owner-demo { color:#80381D; background:#F2DBCF; border:1px solid #E3B9A2; border-radius:999px; display:inline-block; padding:5px 10px; font-size:10px; font-weight:600; letter-spacing:.06em; line-height:1.4; }
-    .owner-main h3 { font:500 clamp(24px,3vw,34px)/1.1 var(--font-serif); margin:12px 0 3px; }
-    .owner-period { font-size:12px; color:#675246; margin:0 0 14px; }
-    .owner-metrics { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; }
-    .owner-metric { background:#FFFDF9; border:1px solid #E3D8C8; border-radius:12px; padding:13px 12px; min-width:0; }
-    .owner-metric span, .owner-chart-label { display:block; color:#675246; font-size:11px; line-height:1.3; }
-    .owner-metric strong { display:block; font:500 clamp(21px,2.6vw,30px)/1.3 var(--font-sans); color:#2B1B14; font-variant-numeric:tabular-nums; letter-spacing:-.03em; }
-    .owner-metric.wide { grid-column:span 2; background:#2B1B14; border-color:#2B1B14; }
-    .owner-metric.wide strong { color:#FAF6F0; }.owner-metric.wide span { color:#E5C991; }
-    .owner-chart { margin-top:11px; padding:15px; background:#FFFDF9; border:1px solid #E3D8C8; border-radius:12px; }
-    .owner-chart-label { font-weight:600; text-transform:uppercase; letter-spacing:.09em; margin-bottom:12px; }
-    .owner-bar-row { display:grid; grid-template-columns:55px minmax(0,1fr) 33px; gap:8px; align-items:center; margin:9px 0; font-size:12px; color:#675246; }
-    .owner-bar-row b { color:#2B1B14; text-align:right; font-weight:500; font-variant-numeric:tabular-nums; }
-    .owner-bar-track { background:#EFE7DA; border-radius:10px; height:9px; overflow:hidden; }
-    .owner-bar-track i { display:block; background:#B5603E; height:100%; border-radius:10px; }
-    .owner-caption { margin:11px 0 0; font-size:11.5px; line-height:1.5; color:#675246; }
-    .owner-benefits { display:grid; gap:12px; }
-    .owner-value { border:1px solid var(--border-light); border-radius:16px; padding:18px 20px; background:#FFFDF9; min-width:0; }
-    .owner-value h3 { font-size:25px; line-height:1.1; margin:0 0 7px; color:var(--ink); }
+    /* Branded owner dashboard — responsive illustration, no live data */
+    .owner-preview { display:grid; gap:24px; margin-top:34px; }
+    .owner-screen { display:grid; grid-template-columns:minmax(146px,18%) minmax(0,1fr); min-width:0; background:linear-gradient(135deg,#211710,#18110D); color:#FAF6F0; border:1px solid #59432F; border-radius:22px; overflow:hidden; box-shadow:0 24px 60px rgba(43,27,20,.18); }
+    .owner-aside { display:flex; flex-direction:column; background:#2B1D15; border-right:1px solid #513B2B; padding:clamp(14px,2vw,24px); gap:27px; min-width:0; }
+    .owner-brand { display:flex; align-items:center; gap:9px; }
+    .owner-brand img { width:29px; height:42px; object-fit:contain; flex-shrink:0; }
+    .owner-brand strong { font-family:var(--font-display); font-size:clamp(12px,1.35vw,16px); line-height:1.3; letter-spacing:.055em; font-weight:500; color:#F4D69A; display:block; }
+    .owner-brand small { display:block; color:#D9C4A9; font-size:10px; letter-spacing:.13em; text-transform:uppercase; margin-top:5px; }
+    .owner-menu { display:grid; gap:6px; padding:0; margin:0; list-style:none; }
+    .owner-menu li { display:flex; align-items:center; min-height:40px; gap:10px; padding:10px 11px; border:1px solid transparent; border-radius:10px; color:#E4D7C4; font-size:13px; line-height:1.2; }
+    .owner-menu .selected { background:#4A3524; border-color:#745539; color:#F8E5C1; font-weight:600; }
+    .owner-menu svg { width:17px; height:17px; flex-shrink:0; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; fill:none; }
+    .owner-aside-note { margin:auto 0 0; border-top:1px solid #59432F; padding-top:14px; font-size:11px; color:#D9C4A9; letter-spacing:.04em; }
+    .owner-main { padding:clamp(17px,2.6vw,29px); min-width:0; }
+    .owner-head { display:flex; align-items:flex-start; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:20px; }
+    .owner-main h3 { font:500 clamp(28px,3.6vw,41px)/1.06 var(--font-sans); letter-spacing:-.045em; margin:0 0 6px; color:#FAF6F0; }
+    .owner-period { color:#D9C4A9; font-size:13px; margin:0; }
+    .owner-demo { display:inline-flex; align-items:center; gap:7px; color:#F4D69A; border:1px solid #80603D; background:#38291C; border-radius:999px; padding:6px 11px; font-size:10px; font-weight:600; letter-spacing:.09em; line-height:1.35; white-space:nowrap; }
+    .owner-demo::before { content:""; height:6px; width:6px; border-radius:50%; background:#D8AD63; flex-shrink:0; }
+    .owner-metrics { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; }
+    .owner-metric { display:flex; flex-direction:column; gap:7px; min-width:0; background:#302117; border:1px solid #614831; border-radius:13px; padding:clamp(12px,1.55vw,18px); }
+    .owner-metric strong { display:block; font:500 clamp(23px,2.85vw,36px)/1.14 var(--font-sans); color:#FAF6F0; font-variant-numeric:tabular-nums; letter-spacing:-.035em; white-space:nowrap; }
+    .owner-metric span { display:block; color:#E2CFB4; font-size:12px; line-height:1.35; }
+    .owner-insights { display:grid; grid-template-columns:minmax(0,1.6fr) minmax(0,1fr); gap:12px; margin-top:12px; }
+    .owner-chart,.owner-controls { min-width:0; background:#302117; border:1px solid #614831; border-radius:14px; padding:clamp(15px,1.8vw,21px); }
+    .owner-panel-heading { display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:5px; color:#FAF6F0; font-size:16px; font-weight:600; margin:0 0 9px; }
+    .owner-panel-heading small { font-size:10px; color:#D9C4A9; font-weight:400; }
+    .owner-columns { height:172px; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(9px,2vw,23px); align-items:end; padding:12px 3px 0; background:repeating-linear-gradient(to top,transparent 0,transparent calc(33.333% - 1px),rgba(218,186,145,.11) calc(33.333% - 1px),rgba(218,186,145,.11) 33.333%); border-bottom:1px solid #846345; }
+    .owner-column { display:flex; height:100%; flex-direction:column; justify-content:flex-end; align-items:center; gap:6px; min-width:0; }
+    .owner-column b { color:#FAF6F0; font-size:14px; font-weight:600; font-variant-numeric:tabular-nums; line-height:1; }
+    .owner-column i { display:block; width:100%; max-width:67px; height:var(--bar); border-radius:7px 7px 0 0; background:linear-gradient(180deg,#DBB578,#B58A4E); }
+    .owner-column:last-child i { background:linear-gradient(180deg,#E0B77A,#C89A5B); outline:1px solid #F2D49A; outline-offset:-1px; }
+    .owner-weeks { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(9px,2vw,23px); padding:7px 3px 0; text-align:center; color:#D9C4A9; font-size:12px; }
+    .owner-redeemed { display:flex; align-items:center; gap:11px; border-bottom:1px solid #654931; padding:5px 0 13px; margin:0 0 8px; }
+    .owner-redeemed strong { font:500 37px/1 var(--font-sans); color:#E7BC74; letter-spacing:-.035em; }
+    .owner-redeemed span { color:#F4E5D1; font-size:13px; line-height:1.25; }
+    .owner-actions { display:grid; list-style:none; padding:0; margin:0; gap:7px; color:#E2CFB4; font-size:12px; }
+    .owner-actions li { display:flex; gap:8px; align-items:center; min-height:25px; line-height:1.3; }
+    .owner-actions li::before { content:""; width:5px;height:5px;border-radius:50%;background:#D7AC6C;flex-shrink:0; }
+    .owner-caption { margin:14px 0 0; font-size:11px; line-height:1.45; color:#D9C4A9; }
+    .owner-benefits { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+    .owner-value { border:1px solid var(--border-light); border-radius:16px; padding:20px; background:#FFFDF9; min-width:0; }
+    .owner-value h3 { font-size:25px; line-height:1.1; margin:0 0 8px; color:var(--ink); }
     .owner-value p { font-size:14px; line-height:1.5; color:var(--ink-soft); margin:0; }
     .owner-qa { border-left:3px solid var(--terracotta); padding-left:16px; color:var(--ink-soft); margin:22px 0 0; font-size:14px; max-width:82ch; }
-    @media(max-width:860px) { .owner-preview { grid-template-columns:1fr; }.owner-benefits { grid-template-columns:repeat(3,minmax(0,1fr)); } }
-    @media(max-width:610px) { .owner-benefits { grid-template-columns:1fr; }.owner-metrics { grid-template-columns:repeat(2,minmax(0,1fr)); }.owner-metric.wide { grid-column:span 2; }.owner-top { padding:16px; }.owner-loc { font-size:10px; } }
-    @media(max-width:340px) { .owner-metrics {grid-template-columns:1fr;}.owner-metric.wide {grid-column:span 1;} }
+    @media(max-width:900px) { .owner-screen {grid-template-columns:1fr;} .owner-aside {border-right:0;border-bottom:1px solid #513B2B;gap:14px;} .owner-menu {grid-template-columns:repeat(4,minmax(0,1fr));} .owner-menu li {padding:8px;font-size:12px;} .owner-aside-note {display:none;} }
+    @media(max-width:650px) { .owner-metrics {grid-template-columns:repeat(2,minmax(0,1fr));} .owner-insights,.owner-benefits {grid-template-columns:1fr;} .owner-menu {grid-template-columns:repeat(2,minmax(0,1fr));} .owner-main h3 {font-size:30px;} .owner-metric strong {font-size:30px;} .owner-screen {border-radius:16px;} .owner-demo {white-space:normal;} }
+    @media(max-width:350px) { .owner-metric strong {font-size:24px;} .owner-menu li {gap:5px;font-size:11px;} .owner-main {padding:12px;} }
     @media(prefers-reduced-motion:reduce) {html {scroll-behavior:auto;} }
 
     /* Editorial guest journey — premium visual storytelling, secondary details on demand */
@@ -708,29 +722,45 @@
         <p class="lead">Your own Bon Bouquet dashboard turns loyalty activity into useful decisions. See participation, return visits and reward redemptions in one place, with a view designed for the owner rather than the guest.</p>
         <div class="owner-preview">
           <div class="owner-screen" aria-label="Illustrative Bon Bouquet owner dashboard">
-            <div class="owner-top">
-              <div class="owner-brand"><img src="../assets/real/crest_white.webp" width="27" height="40" alt="" loading="lazy" /><div><strong>Bon Bouquet</strong><small>Bouquet Club · Owner view</small></div></div>
-              <span class="owner-loc">Sample location · 4 weeks</span>
-            </div>
+            <aside class="owner-aside" aria-label="Illustrative manager console sections">
+              <div class="owner-brand"><img src="../assets/real/crest_white.webp" width="29" height="42" alt="" loading="lazy" /><div><strong>Bon Bouquet</strong><small>Owner console</small></div></div>
+              <ul class="owner-menu">
+                <li class="selected"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Overview</li>
+                <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10h14v11H5zM3 6h18v4H3zM12 6v15M12 6C5 6 6 1 9 2c2 0 3 4 3 4M12 6c7 0 6-5 3-4-2 0-3 4-3 4"/></svg>Reward rules</li>
+                <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7" r="3"/><path d="M3 20v-3a6 6 0 0 1 12 0v3M17 4a3 3 0 0 1 0 6M18 13a5 5 0 0 1 3 4v3"/></svg>Team &amp; access</li>
+                <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM8 8h8M8 12h8M8 16h5"/></svg>Weekly activity</li>
+              </ul>
+              <p class="owner-aside-note">Bouquet Club<br />Manager experience</p>
+            </aside>
             <div class="owner-main">
-              <span class="owner-demo">CONCEPT · SAMPLE DATA ONLY</span>
-              <h3>Guest activity overview</h3>
-              <p class="owner-period">Illustrative four-week pilot</p>
+              <div class="owner-head">
+                <div><h3>Overview</h3><p class="owner-period">Sample location · 4 weeks</p></div>
+                <span class="owner-demo">CONCEPT · SAMPLE DATA</span>
+              </div>
               <div class="owner-metrics">
-                <div class="owner-metric"><span>Enrolled members</span><strong>240</strong></div>
-                <div class="owner-metric"><span>Recorded visits</span><strong>380</strong></div>
-                <div class="owner-metric"><span>Return guests</span><strong>102</strong></div>
-                <div class="owner-metric wide"><span>Recorded member check amounts</span><strong>$9,120</strong></div>
-                <div class="owner-metric"><span>Rewards redeemed</span><strong>48</strong></div>
+                <div class="owner-metric"><strong>240</strong><span>Enrolled guests</span></div>
+                <div class="owner-metric"><strong>380</strong><span>Recorded visits</span></div>
+                <div class="owner-metric"><strong>102</strong><span>Repeat guests</span></div>
+                <div class="owner-metric"><strong>$9,120</strong><span>Member check amounts</span></div>
               </div>
-              <div class="owner-chart" aria-label="Illustrative weekly member visits">
-                <div class="owner-chart-label">Recorded visits by week</div>
-                <div class="owner-bar-row"><span>Week 1</span><span class="owner-bar-track" aria-hidden="true"><i style="width:61%"></i></span><b>72</b></div>
-                <div class="owner-bar-row"><span>Week 2</span><span class="owner-bar-track" aria-hidden="true"><i style="width:75%"></i></span><b>89</b></div>
-                <div class="owner-bar-row"><span>Week 3</span><span class="owner-bar-track" aria-hidden="true"><i style="width:86%"></i></span><b>101</b></div>
-                <div class="owner-bar-row"><span>Week 4</span><span class="owner-bar-track" aria-hidden="true"><i style="width:100%"></i></span><b>118</b></div>
+              <div class="owner-insights">
+                <div class="owner-chart" role="img" aria-label="Illustrative recorded visits: week 1, 72; week 2, 89; week 3, 101; week 4, 118">
+                  <div class="owner-panel-heading">Recorded visits by week<small>4-week sample</small></div>
+                  <div class="owner-columns" aria-hidden="true">
+                    <div class="owner-column"><b>72</b><i style="--bar:51.43%"></i></div>
+                    <div class="owner-column"><b>89</b><i style="--bar:63.57%"></i></div>
+                    <div class="owner-column"><b>101</b><i style="--bar:72.14%"></i></div>
+                    <div class="owner-column"><b>118</b><i style="--bar:84.29%"></i></div>
+                  </div>
+                  <div class="owner-weeks" aria-hidden="true"><span>Week 1</span><span>Week 2</span><span>Week 3</span><span>Week 4</span></div>
+                </div>
+                <div class="owner-controls">
+                  <div class="owner-panel-heading">Program controls</div>
+                  <div class="owner-redeemed"><strong>48</strong><span>Rewards redeemed</span></div>
+                  <ul class="owner-actions"><li>Set reward thresholds</li><li>Manage staff access</li><li>Review weekly activity</li></ul>
+                </div>
               </div>
-              <p class="owner-caption">Fictional figures for layout only. Recorded member check amounts are not total sales, incremental revenue or profit.</p>
+              <p class="owner-caption">Illustrative figures only. Member check amounts are not total sales, incremental revenue or profit.</p>
             </div>
           </div>
           <div class="owner-benefits">
