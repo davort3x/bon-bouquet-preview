@@ -489,6 +489,29 @@
     @media(hover:hover) and (pointer:fine) { .investment-panel:hover,.investment-full:hover,.investment-reason:hover { border-color:rgba(207,168,102,.72); box-shadow:inset 0 0 32px rgba(207,168,102,.085),0 10px 28px rgba(17,10,8,.10); } }
     @media(max-width:760px) { .investment-grid,.investment-reasons,.investment-full { grid-template-columns:1fr; } .investment-full small { text-align:left; } }
     @media(prefers-reduced-motion:reduce) { .investment-panel,.investment-full,.investment-reason { transition:none; } }
+
+    /* Align recurring information in cards and add a clear offboarding promise for pilot terms. */
+    .investment-panel { display:flex; flex-direction:column; }
+    .investment-panel p:not(.investment-label) { margin-bottom:16px; }
+    .investment-detail { margin-top:auto; }
+    .investment-reason { display:flex; flex-direction:column; }
+    @media(min-width:761px) {
+      @supports(grid-template-rows:subgrid) {
+        .investment-panel { display:grid; grid-template-rows:subgrid; grid-row:span 5; row-gap:0; }
+        .investment-reason { display:grid; grid-template-rows:subgrid; grid-row:span 3; row-gap:0; }
+      }
+    }
+    .data-portability { display:grid; grid-template-columns:1fr 1.1fr; gap:18px 28px; border:1px solid rgba(207,168,102,.34); border-radius:18px; padding:clamp(22px,3vw,32px); margin-top:22px; background:linear-gradient(140deg,rgba(207,168,102,.10),rgba(207,168,102,.02)); min-width:0; transition:border-color 200ms var(--ease),box-shadow 200ms var(--ease); }
+    .data-portability h3 { font-size:clamp(30px,3.2vw,42px); line-height:1.1; margin:9px 0 12px; color:#F8E4B8; }
+    .data-portability p:not(.investment-label) { color:#E1D4C8; margin:0; font-size:15px; line-height:1.5; }
+    .data-steps { display:grid; gap:12px; }
+    .data-steps > div { padding-top:10px; border-top:1px solid rgba(207,168,102,.20); display:grid; grid-template-columns:112px minmax(0,1fr); gap:12px; align-items:start; }
+    .data-steps strong { font-size:13px; color:#E9C98E; }
+    .data-steps span { font-size:14px; line-height:1.45; color:#E1D4C8; }
+    .data-portability .data-note { grid-column:1/-1; font-size:12.5px !important; color:#D4C5B9 !important; }
+    @media(hover:hover) and (pointer:fine) { .data-portability:hover { border-color:rgba(207,168,102,.72); box-shadow:inset 0 0 32px rgba(207,168,102,.085); } }
+    @media(max-width:760px) { .data-portability{grid-template-columns:1fr;} .data-steps > div { grid-template-columns:1fr;gap:4px; } }
+    @media(prefers-reduced-motion:reduce) { .data-portability{transition:none;} }
   </style>
 </head>
 <body>
@@ -721,6 +744,19 @@
           <article class="investment-reason"><p class="investment-label">02 · Visibility</p><h3>See what brings them back.</h3><p>Track returning guests, reward redemptions and program performance in the owner dashboard.</p></article>
           <article class="investment-reason"><p class="investment-label">03 · Ongoing care</p><h3>Keep the program working.</h3><p>Hosting, maintenance, security, support and loyalty improvements within the agreed service scope.</p></article>
         </div>
+        <aside class="data-portability" id="data-portability" aria-labelledby="data-portability-title">
+          <div>
+            <p class="investment-label">A pilot without data lock-in</p>
+            <h3 id="data-portability-title">Your guest relationships stay yours.</h3>
+            <p>If you decide not to continue after the pilot, you should not have to leave your guest records behind.</p>
+          </div>
+          <div class="data-steps">
+            <div><strong>01 · Export</strong><span>Receive the permitted guest records, consent status, balances and visit / reward history in a standard CSV format.</span></div>
+            <div><strong>02 · Exit</strong><span>Agreed export and secure handoff at pilot end, even if you decide not to renew.</span></div>
+            <div><strong>03 · Verify first</strong><span>Test the export with sample data before enrolling real guests. Agree on access, retention and deletion terms.</span></div>
+          </div>
+          <p class="data-note">Proposed pilot requirement. Export scope is subject to guest privacy rights and applicable permissions; no actual customer export has been tested yet.</p>
+        </aside>
         <p class="investment-close">Let's work it out with your actual numbers.</p>
         <p class="investment-note">Discussion example only; not a quote or a revenue guarantee. $10 is an assumed incremental contribution per additional visit, after variable costs including redeemed rewards; actual contribution, integration costs, taxes, and service scope must be confirmed. Test incremental visits and margin in a pilot before expanding.</p>
       </div>
