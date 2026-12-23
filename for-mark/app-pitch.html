@@ -464,6 +464,31 @@
     @media(prefers-reduced-motion:reduce) {
       .thesis-card,.psych-card,.wallet-feature,.calc-controls,.calc-output,.qr-showcase,.stage-card,.econ-card,.econ-summary > div { transition:none; }
     }
+
+    /* Commercial discussion: a transparent, hypothetical break-even scenario. */
+    .investment-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:28px; }
+    .investment-panel { border:1px solid rgba(207,168,102,.26); background:linear-gradient(145deg,#2D2018,#1F1611 80%); border-radius:20px; padding:clamp(22px,3vw,34px); min-width:0; }
+    .investment-label { margin:0; font-size:12px; color:#E9C98E; letter-spacing:.10em; text-transform:uppercase; font-weight:600; }
+    .investment-number { display:block; font-family:var(--font-serif); font-size:clamp(44px,5.6vw,72px); line-height:1.04; font-weight:500; color:#F8E4B8; margin:10px 0 8px; font-variant-numeric:tabular-nums; }
+    .investment-number small { font-family:var(--font-sans); font-size:15px; color:#DED0C2; font-weight:500; }
+    .investment-panel h3 { color:var(--ivory); font-size:clamp(23px,2.6vw,32px); line-height:1.12; margin:0 0 9px; }
+    .investment-panel p:not(.investment-label) { color:#E1D4C8; margin:0; font-size:15px; line-height:1.45; }
+    .investment-detail { padding-top:16px; margin-top:16px; border-top:1px solid rgba(207,168,102,.24); color:#E9C98E; font-size:15px; }
+    .investment-full { display:grid; grid-template-columns:1fr auto; align-items:center; gap:14px; border:1px solid rgba(207,168,102,.24); background:rgba(207,168,102,.045); border-radius:16px; padding:18px 22px; margin-top:16px; }
+    .investment-full h3 { font-size:24px; color:var(--ivory); line-height:1.15; }
+    .investment-full p { font-size:14px; margin:6px 0 0; color:#E1D4C8; }
+    .investment-full strong { font-family:var(--font-serif); font-size:32px; font-weight:500; color:#F8E4B8; line-height:1.1; }
+    .investment-full small { display:block; color:#E1D4C8; font-size:13px; text-align:right; }
+    .investment-reasons { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-top:20px; }
+    .investment-reason { border:1px solid var(--border-dark); border-radius:16px; padding:20px; background:var(--espresso-card); min-width:0; }
+    .investment-reason h3 { color:var(--ivory); font-size:25px; line-height:1.16; margin:4px 0 8px; }
+    .investment-reason p { color:#E1D4C8; margin:0; font-size:14px; line-height:1.48; }
+    .investment-note { font-size:13px; color:#D4C5B9; line-height:1.55; max-width:900px; margin:20px 0 0; }
+    .investment-close { font-family:var(--font-serif); font-size:clamp(26px,3vw,38px); color:#F8E4B8; line-height:1.18; margin:28px 0 0; }
+    .investment-panel,.investment-full,.investment-reason { transition:border-color 200ms var(--ease),box-shadow 200ms var(--ease); }
+    @media(hover:hover) and (pointer:fine) { .investment-panel:hover,.investment-full:hover,.investment-reason:hover { border-color:rgba(207,168,102,.72); box-shadow:inset 0 0 32px rgba(207,168,102,.085),0 10px 28px rgba(17,10,8,.10); } }
+    @media(max-width:760px) { .investment-grid,.investment-reasons,.investment-full { grid-template-columns:1fr; } .investment-full small { text-align:left; } }
+    @media(prefers-reduced-motion:reduce) { .investment-panel,.investment-full,.investment-reason { transition:none; } }
   </style>
 </head>
 <body>
@@ -480,7 +505,7 @@
       </p>
       <div class="btn-row">
         <a href="../app/index.html" class="btn btn-primary">Open Interactive App Prototype &rarr;</a>
-        <a href="#calculator" class="btn btn-outline">See Revenue Impact</a>
+        <a href="#investment" class="btn btn-outline">Explore the business case</a>
       </div>
 
       <div class="thesis-grid">
@@ -662,6 +687,42 @@
           <div><b>Measure before expanding</b><p>Use a pilot to track repeat purchases, redemptions and contribution margin. Adjust thresholds using actual results, not assumptions.</p></div>
         </div>
         <p class="psych-note">Example programme, not approved pricing or live rewards. Spend thresholds assume the base rate and no welcome or bonus Petals; actual programme costs and return on investment require validation.</p>
+      </div>
+    </section>
+
+    <!-- COMMERCIAL DISCUSSION: ILLUSTRATIVE BREAK-EVEN -->
+    <section class="section" id="investment" aria-labelledby="investment-title">
+      <div class="container">
+        <p class="eyebrow">The Business Case · Illustrative Scenario</p>
+        <h2 class="display-md" id="investment-title">What would it take<br /><span class="italic-gold">to pay for itself?</span></h2>
+        <p class="lead">Rather than asking what another app costs, let's look at how many additional visits a managed loyalty program would need to generate to cover its cost.</p>
+        <div class="investment-grid">
+          <article class="investment-panel">
+            <p class="investment-label">Illustrative monthly fee · both cafés</p>
+            <span class="investment-number">$399 <small>/ month</small></span>
+            <h3>$6.65 per café, per day.</h3>
+            <p>Assumes the monthly fee covers both locations over a 30-day month.</p>
+            <div class="investment-detail">One managed loyalty program across Mid Beach and South Beach.</div>
+          </article>
+          <article class="investment-panel">
+            <p class="investment-label">Illustrative subscription break-even</p>
+            <span class="investment-number">40 <small>additional visits / month</small></span>
+            <h3>Across both locations.</h3>
+            <p>If each additional visit contributes $10 after variable costs, 40 extra visits would cover the monthly fee.</p>
+            <div class="investment-detail">About 20 additional visits per café per month, if split evenly.</div>
+          </article>
+        </div>
+        <div class="investment-full">
+          <div><h3>Include the setup cost, too.</h3><p>Illustrative $4,500 setup spread over 12 months, plus $399/month: $774/month in the first year.</p></div>
+          <div><strong>78 extra visits</strong><small>per month at $10 contribution (rounded up)</small></div>
+        </div>
+        <div class="investment-reasons">
+          <article class="investment-reason"><p class="investment-label">01 · Retention</p><h3>Give guests a reason to return.</h3><p>Use Petals, attainable rewards and weekday offers to encourage repeat visits.</p></article>
+          <article class="investment-reason"><p class="investment-label">02 · Visibility</p><h3>See what brings them back.</h3><p>Track returning guests, reward redemptions and program performance in the owner dashboard.</p></article>
+          <article class="investment-reason"><p class="investment-label">03 · Ongoing care</p><h3>Keep the program working.</h3><p>Hosting, maintenance, security, support and loyalty improvements within the agreed service scope.</p></article>
+        </div>
+        <p class="investment-close">Let's work it out with your actual numbers.</p>
+        <p class="investment-note">Discussion example only; not a quote or a revenue guarantee. $10 is an assumed incremental contribution per additional visit, after variable costs including redeemed rewards; actual contribution, integration costs, taxes, and service scope must be confirmed. Test incremental visits and margin in a pilot before expanding.</p>
       </div>
     </section>
 
