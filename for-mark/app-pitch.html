@@ -513,6 +513,13 @@
     @media(hover:hover) and (pointer:fine) { .data-portability:hover { border-color:rgba(207,168,102,.72); box-shadow:inset 0 0 32px rgba(207,168,102,.085); } }
     @media(max-width:760px) { .data-portability{grid-template-columns:1fr;} .data-steps > div { grid-template-columns:1fr;gap:4px; } }
     @media(prefers-reduced-motion:reduce) { .data-portability{transition:none;} }
+    /* Keep each rollout title and body aligned even if a label wraps. */
+    .stage-card h3 { line-height:1.18; }
+    @media(min-width:961px) {
+      @supports(grid-template-rows:subgrid) {
+        .stage-card { display:grid; grid-row:span 3; grid-template-rows:subgrid; row-gap:10px; }
+      }
+    }
   </style>
 </head>
 <body>
@@ -861,18 +868,18 @@
 
         <div class="stages-grid">
           <div class="stage-card">
-            <span class="stage-tag">Week 01 · After sign-off</span>
-            <h3>Flagship Site + Table QR</h3>
+            <span class="stage-tag">Phase 01 · After sign-off</span>
+            <h3>Website &amp; Table QR</h3>
             <p>Launch <strong>cafebonbouquet.com</strong> with unified bookings, live searchable menu, and this branded QR card on every table so guests start using the Photo Latte Studio immediately.</p>
           </div>
           <div class="stage-card">
-            <span class="stage-tag">Weeks 02–03 · Live Loyalty</span>
-            <h3>POS Sync + Apple Wallet Pass</h3>
-            <p>Connect directly to your POS (Toast / Square) so Bouquet Petals can earn with minimal cashier effort (planned, depends on your POS) — plus an Apple &amp; Google Wallet card that may surface when guests are near the cafés.</p>
+            <span class="stage-tag">Phase 02 · Pilot</span>
+            <h3>POS &amp; Wallet</h3>
+            <p>Test the loyalty workflow with your team, then explore POS integration and Apple &amp; Google Wallet. Both integrations depend on technical readiness and separate approval.</p>
           </div>
           <div class="stage-card">
             <span class="stage-tag">Phase 03 · Scale</span>
-            <h3>Native App Store &amp; Widgets</h3>
+            <h3>Native App &amp; Widgets</h3>
             <p>When your member base scales, wrap the exact same codebase into native iOS &amp; Android apps with home-screen widgets and automated weekday push offers.</p>
           </div>
         </div>
