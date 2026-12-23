@@ -559,6 +559,109 @@
     .investment-number small,.econ-amount small { letter-spacing:0; }
     .investment-full strong { font-size:clamp(25px,2.5vw,32px); }
     .calc-annual { font-size:clamp(19px,2.1vw,25px); line-height:1.35; }
+    /* Branded owner dashboard — responsive illustration, no live data */
+    .owner-preview { display:grid; gap:24px; margin-top:34px; }
+    .owner-screen { display:grid; grid-template-columns:minmax(146px,18%) minmax(0,1fr); min-width:0; background:linear-gradient(135deg,#211710,#18110D); color:#FAF6F0; border:1px solid #59432F; border-radius:22px; overflow:hidden; box-shadow:0 24px 60px rgba(43,27,20,.18); }
+    .owner-aside { display:flex; flex-direction:column; background:#2B1D15; border-right:1px solid #513B2B; padding:clamp(14px,2vw,24px); gap:27px; min-width:0; }
+    .owner-brand { display:flex; align-items:center; gap:9px; }
+    .owner-brand img { width:29px; height:42px; object-fit:contain; flex-shrink:0; }
+    .owner-brand strong { font-family:var(--font-display); font-size:clamp(12px,1.35vw,16px); line-height:1.3; letter-spacing:.055em; font-weight:500; color:#F4D69A; display:block; }
+    .owner-brand small { display:block; color:#D9C4A9; font-size:10px; letter-spacing:.13em; text-transform:uppercase; margin-top:5px; }
+    .owner-menu { display:grid; gap:6px; padding:0; margin:0; list-style:none; }
+    .owner-menu li { display:flex; align-items:center; min-height:40px; gap:10px; padding:10px 11px; border:1px solid transparent; border-radius:10px; color:#E4D7C4; font-size:13px; line-height:1.2; }
+    .owner-menu .selected { background:#4A3524; border-color:#745539; color:#F8E5C1; font-weight:600; }
+    .owner-menu svg { width:17px; height:17px; flex-shrink:0; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; fill:none; }
+    .owner-aside-note { margin:auto 0 0; border-top:1px solid #59432F; padding-top:14px; font-size:11px; color:#D9C4A9; letter-spacing:.04em; }
+    .owner-main { padding:clamp(17px,2.6vw,29px); min-width:0; }
+    .owner-head { display:flex; align-items:flex-start; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:20px; }
+    .owner-main h3 { font:500 clamp(28px,3.6vw,41px)/1.06 var(--font-sans); letter-spacing:-.045em; margin:0 0 6px; color:#FAF6F0; }
+    .owner-period { color:#D9C4A9; font-size:13px; margin:0; }
+    .owner-demo { display:inline-flex; align-items:center; gap:7px; color:#F4D69A; border:1px solid #80603D; background:#38291C; border-radius:999px; padding:6px 11px; font-size:10px; font-weight:600; letter-spacing:.09em; line-height:1.35; white-space:nowrap; }
+    .owner-demo::before { content:""; height:6px; width:6px; border-radius:50%; background:#D8AD63; flex-shrink:0; }
+    .owner-metrics { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; }
+    .owner-metric { display:flex; flex-direction:column; gap:7px; min-width:0; background:#302117; border:1px solid #614831; border-radius:13px; padding:clamp(12px,1.55vw,18px); }
+    .owner-metric strong { display:block; font:500 clamp(23px,2.85vw,36px)/1.14 var(--font-sans); color:#FAF6F0; font-variant-numeric:tabular-nums; letter-spacing:-.035em; white-space:nowrap; }
+    .owner-metric span { display:block; color:#E2CFB4; font-size:12px; line-height:1.35; }
+    .owner-insights { display:grid; grid-template-columns:minmax(0,1.6fr) minmax(0,1fr); gap:12px; margin-top:12px; }
+    .owner-chart,.owner-controls { min-width:0; background:#302117; border:1px solid #614831; border-radius:14px; padding:clamp(15px,1.8vw,21px); }
+    .owner-panel-heading { display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:5px; color:#FAF6F0; font-size:16px; font-weight:600; margin:0 0 9px; }
+    .owner-panel-heading small { font-size:10px; color:#D9C4A9; font-weight:400; }
+    .owner-columns { height:172px; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(9px,2vw,23px); align-items:end; padding:12px 3px 0; background:repeating-linear-gradient(to top,transparent 0,transparent calc(33.333% - 1px),rgba(218,186,145,.11) calc(33.333% - 1px),rgba(218,186,145,.11) 33.333%); border-bottom:1px solid #846345; }
+    .owner-column { display:flex; height:100%; flex-direction:column; justify-content:flex-end; align-items:center; gap:6px; min-width:0; }
+    .owner-column b { color:#FAF6F0; font-size:14px; font-weight:600; font-variant-numeric:tabular-nums; line-height:1; }
+    .owner-column i { display:block; width:100%; max-width:67px; height:var(--bar); border-radius:7px 7px 0 0; background:linear-gradient(180deg,#DBB578,#B58A4E); }
+    .owner-column:last-child i { background:linear-gradient(180deg,#E0B77A,#C89A5B); outline:1px solid #F2D49A; outline-offset:-1px; }
+    .owner-weeks { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(9px,2vw,23px); padding:7px 3px 0; text-align:center; color:#D9C4A9; font-size:12px; }
+    .owner-redeemed { display:flex; align-items:center; gap:11px; border-bottom:1px solid #654931; padding:5px 0 13px; margin:0 0 8px; }
+    .owner-redeemed strong { font:500 37px/1 var(--font-sans); color:#E7BC74; letter-spacing:-.035em; }
+    .owner-redeemed span { color:#F4E5D1; font-size:13px; line-height:1.25; }
+    .owner-actions { display:grid; list-style:none; padding:0; margin:0; gap:7px; color:#E2CFB4; font-size:12px; }
+    .owner-actions li { display:flex; gap:8px; align-items:center; min-height:25px; line-height:1.3; }
+    .owner-actions li::before { content:""; width:5px;height:5px;border-radius:50%;background:#D7AC6C;flex-shrink:0; }
+    .owner-caption { margin:14px 0 0; font-size:11px; line-height:1.45; color:#D9C4A9; }
+    .owner-benefits { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+    .owner-value { border:1px solid var(--border-light); border-radius:16px; padding:20px; background:#FFFDF9; min-width:0; }
+    .owner-value h3 { font-size:25px; line-height:1.1; margin:0 0 8px; color:var(--ink); }
+    .owner-value p { font-size:14px; line-height:1.5; color:var(--ink-soft); margin:0; }
+    .owner-qa { border-left:3px solid var(--terracotta); padding-left:16px; color:var(--ink-soft); margin:22px 0 0; font-size:14px; max-width:82ch; }
+    @media(max-width:900px) { .owner-screen {grid-template-columns:1fr;} .owner-aside {border-right:0;border-bottom:1px solid #513B2B;gap:14px;} .owner-menu {grid-template-columns:repeat(4,minmax(0,1fr));} .owner-menu li {padding:8px;font-size:12px;} .owner-aside-note {display:none;} }
+    @media(max-width:650px) { .owner-metrics {grid-template-columns:repeat(2,minmax(0,1fr));} .owner-insights,.owner-benefits {grid-template-columns:1fr;} .owner-menu {grid-template-columns:repeat(2,minmax(0,1fr));} .owner-main h3 {font-size:30px;} .owner-metric strong {font-size:30px;} .owner-screen {border-radius:16px;} .owner-demo {white-space:normal;} }
+    @media(max-width:350px) { .owner-metric strong {font-size:24px;} .owner-menu li {gap:5px;font-size:11px;} .owner-main {padding:12px;} }
+    @media(prefers-reduced-motion:reduce) {html {scroll-behavior:auto;} }
+
+    /* Interactive owner concept — scoped, entirely local, no business changes. */
+    .owner-menu li { padding:0; border:0; display:block; min-height:0; }
+    .owner-menu a { display:flex; align-items:center; gap:10px; min-height:44px; padding:10px 11px; border:1px solid transparent; border-radius:10px; color:#E4D7C4; font-size:13px; line-height:1.2; transition:background .2s ease,border-color .2s ease,color .2s ease; }
+    .owner-menu a:hover,.owner-menu a:focus-visible { background:#3F2E21; border-color:#80603D; color:#FFF2DA; }
+    .owner-menu a[aria-selected="true"],.owner-menu a.selected { background:#4A3524; border-color:#A17A48; color:#F8E5C1; font-weight:600; }
+    .owner-screen :is(a,button):focus-visible { outline:2px solid #F4D69A; outline-offset:3px; }
+    .owner-panel[hidden] { display:none!important; }
+    .owner-panel { min-width:0; }
+    .owner-main { min-height:565px; }
+    .owner-column i { transition:filter .2s ease,background .2s ease; }
+    .owner-column:hover i { filter:brightness(1.18); }
+    .owner-actions a { display:flex; align-items:center; gap:8px; padding:6px 3px; width:100%; border-radius:6px; color:#E2CFB4; transition:color .2s,background .2s; }
+    .owner-actions a:hover { color:#FFF2DA; background:#4A3524; }
+    .owner-rule-list,.owner-role-list { display:grid; gap:10px; }
+    .owner-rule,.owner-role,.owner-week-card { min-width:0; background:#302117; border:1px solid #614831; border-radius:13px; padding:15px 18px; }
+    .owner-rule { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:12px; }
+    .owner-item-title { display:block; font-size:15px; color:#FAF6F0; font-weight:600; line-height:1.3; }
+    .owner-item-description { display:block; margin-top:4px; font-size:12px; color:#D9C4A9; line-height:1.45; }
+    .owner-petals { color:#F1C987; font-size:17px; font-weight:600; white-space:nowrap; font-variant-numeric:tabular-nums; }
+    .owner-stepper { display:flex; align-items:center; gap:7px; }
+    .owner-small-btn,.owner-week-select { border:1px solid #80603D; background:#3B2A1D; color:#F6DFB4; border-radius:8px; padding:7px 10px; min-height:38px; font:500 12px/1.2 var(--font-sans); cursor:pointer; transition:background .2s,border-color .2s; }
+    .owner-small-btn:hover,.owner-week-select:hover { background:#5B4028; border-color:#CFA866; }
+    .owner-small-btn:disabled { opacity:.45; cursor:default; }
+    .owner-stepper button { min-width:38px;font-size:20px; }
+    .owner-rule-note { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin:14px 0 0; color:#D9C4A9; font-size:11px; }
+    .owner-role { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:start; gap:10px; }
+    .owner-role-badge { font-size:11px; color:#EBD2A5; padding:5px 10px; border:1px solid #745539; border-radius:99px; white-space:nowrap; }
+    .owner-role ul { grid-column:1/-1; display:flex; flex-wrap:wrap; list-style:none; gap:5px 7px; padding:0; margin:0; }
+    .owner-role ul li { padding:5px 9px; border-radius:7px; background:#42301F; font-size:11px; color:#F6E6CE; }
+    .owner-week-tabs { display:flex; gap:8px; flex-wrap:wrap; margin:0 0 14px; }
+    .owner-week-select[aria-pressed="true"] { background:#CFA866; border-color:#F3D39F; color:#22170E; font-weight:600; }
+    .owner-week-kpis { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+    .owner-week-card strong { font:500 clamp(23px,2.6vw,32px)/1.17 var(--font-sans); display:block; color:#FAF6F0; white-space:nowrap; letter-spacing:-.025em; font-variant-numeric:tabular-nums; }
+    .owner-week-card span { display:block; margin-top:5px; font-size:12px; color:#E2CFB4; }
+    .owner-week-table { margin-top:14px; border:1px solid #614831; border-radius:12px; overflow:hidden; background:#302117; }
+    .owner-week-row { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); align-items:center; gap:5px; padding:10px 13px; font-size:12px; color:#F4E5D1; border-bottom:1px solid #503A28; font-variant-numeric:tabular-nums; }
+    .owner-week-row:last-child { border-bottom:0; }
+    .owner-week-row[aria-current="true"] { background:#4A3524; color:#FFEAC6; }
+    .owner-week-head { background:#412F20; color:#E2CFB4; font-weight:500; font-size:11px; }
+    @media(max-width:900px) { .owner-main {min-height:0;} .owner-menu a {padding:8px;font-size:12px;} }
+    @media(max-width:650px) { .owner-rule,.owner-role,.owner-week-card {padding:12px;} .owner-rule{grid-template-columns:minmax(0,1fr);} .owner-role-badge {white-space:normal;} .owner-week-kpis {grid-template-columns:repeat(2,minmax(0,1fr));} .owner-week-row {padding:8px;font-size:11px;} .owner-week-head {font-size:10px;} .owner-week-card strong {font-size:24px;} }
+    @media(max-width:350px){.owner-menu a{gap:5px;font-size:11px;} .owner-week-card strong{font-size:20px;} .owner-rule-note{flex-direction:column;align-items:flex-start;} }
+    @media(prefers-reduced-motion:reduce){.owner-screen *{transition:none!important;}}
+
+
+    /* Match existing pitch hover treatment and numeric typography. */
+    .owner-metric strong,.owner-column b,.owner-redeemed strong,.owner-petals,.owner-week-card strong,.owner-week-row {font-family:var(--font-sans);font-variant-numeric:lining-nums tabular-nums;}
+    @media(hover:hover) and (pointer:fine){
+      :is(.owner-metric,.owner-chart,.owner-controls,.owner-rule,.owner-role,.owner-week-card,.owner-value){transition:border-color .2s ease,box-shadow .2s ease;}
+      :is(.owner-metric,.owner-chart,.owner-controls,.owner-rule,.owner-role,.owner-week-card,.owner-value):hover{border-color:rgba(207,168,102,.72);box-shadow:inset 0 0 25px rgba(207,168,102,.09);}
+    }
+    @media(prefers-reduced-motion:reduce){.owner-value{transition:none!important;}}
+    @supports(grid-template-rows:subgrid){@media(min-width:651px){.owner-value{display:grid;grid-template-rows:subgrid;grid-row:span 2;row-gap:8px;}.owner-value h3{margin:0;}}}
   </style>
 </head>
 <body>
@@ -577,6 +680,7 @@
           </p>
           <div class="btn-row">
             <a href="../app/index.html" class="btn btn-primary">Open Interactive App Prototype &rarr;</a>
+            <a href="#owner-dashboard" class="btn btn-outline">Owner dashboard</a>
             <a href="#investment" class="btn btn-outline">Explore the business case</a>
           </div>
         </div>
@@ -735,6 +839,105 @@
           <div><b>Measure before expanding</b><p>Use a pilot to track repeat purchases, redemptions and contribution margin. Adjust thresholds using actual results, not assumptions.</p></div>
         </div>
         <p class="psych-note">Example programme, not approved pricing or live rewards. Spend thresholds assume the base rate and no welcome or bonus Petals; actual programme costs and return on investment require validation.</p>
+      </div>
+    </section>
+
+    <!-- OWNER DASHBOARD CONCEPT -->
+    <section class="section section-ivory" id="owner-dashboard" aria-labelledby="owner-heading">
+      <div class="container">
+        <p class="eyebrow">Bouquet Club · Owner experience</p>
+        <h2 class="display-md" id="owner-heading">Know who comes back.<br /><span class="italic-gold">Know what works.</span></h2>
+        <p class="lead">Your own Bon Bouquet dashboard turns loyalty activity into useful decisions. See participation, return visits and reward redemptions in one place, with a view designed for the owner rather than the guest. Explore the four tabs below to see the proposed manager experience.</p>
+        <div class="owner-preview">
+          <div class="owner-screen" aria-label="Illustrative Bon Bouquet owner dashboard">
+            <aside class="owner-aside" aria-label="Illustrative manager console sections">
+              <div class="owner-brand"><img src="../assets/real/crest_white.webp" width="29" height="42" alt="" loading="lazy" /><div><strong>Bon Bouquet</strong><small>Owner console</small></div></div>
+              <ul class="owner-menu" aria-label="Owner console sections">
+                <li><a class="selected" id="owner-tab-overview" href="#owner-panel-overview" data-owner-tab="overview"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Overview</a></li>
+                <li><a id="owner-tab-rewards" href="#owner-panel-rewards" data-owner-tab="rewards"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10h14v11H5zM3 6h18v4H3zM12 6v15M12 6C5 6 6 1 9 2c2 0 3 4 3 4M12 6c7 0 6-5 3-4-2 0-3 4-3 4"/></svg>Reward rules</a></li>
+                <li><a id="owner-tab-team" href="#owner-panel-team" data-owner-tab="team"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7" r="3"/><path d="M3 20v-3a6 6 0 0 1 12 0v3M17 4a3 3 0 0 1 0 6M18 13a5 5 0 0 1 3 4v3"/></svg>Team &amp; access</a></li>
+                <li><a id="owner-tab-weekly" href="#owner-panel-weekly" data-owner-tab="weekly"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM8 8h8M8 12h8M8 16h5"/></svg>Weekly activity</a></li>
+              </ul>
+              <p class="owner-aside-note">Bouquet Club<br />Manager experience</p>
+            </aside>
+            <div class="owner-main">
+              <section class="owner-panel" id="owner-panel-overview" aria-labelledby="owner-tab-overview">
+              <div class="owner-head">
+                <div><h3>Overview</h3><p class="owner-period">Sample location · 4 weeks</p></div>
+                <span class="owner-demo">CONCEPT · SAMPLE DATA</span>
+              </div>
+              <div class="owner-metrics">
+                <div class="owner-metric"><strong>240</strong><span>Enrolled guests</span></div>
+                <div class="owner-metric"><strong>380</strong><span>Recorded visits</span></div>
+                <div class="owner-metric"><strong>102</strong><span>Repeat guests</span></div>
+                <div class="owner-metric"><strong>$9,120</strong><span>Member check amounts</span></div>
+              </div>
+              <div class="owner-insights">
+                <div class="owner-chart" role="img" aria-label="Illustrative recorded visits: week 1, 72; week 2, 89; week 3, 101; week 4, 118">
+                  <div class="owner-panel-heading">Recorded visits by week<small>4-week sample</small></div>
+                  <div class="owner-columns" aria-hidden="true">
+                    <div class="owner-column"><b>72</b><i style="--bar:51.43%"></i></div>
+                    <div class="owner-column"><b>89</b><i style="--bar:63.57%"></i></div>
+                    <div class="owner-column"><b>101</b><i style="--bar:72.14%"></i></div>
+                    <div class="owner-column"><b>118</b><i style="--bar:84.29%"></i></div>
+                  </div>
+                  <div class="owner-weeks" aria-hidden="true"><span>Week 1</span><span>Week 2</span><span>Week 3</span><span>Week 4</span></div>
+                </div>
+                <div class="owner-controls">
+                  <div class="owner-panel-heading">Program controls</div>
+                  <div class="owner-redeemed"><strong>48</strong><span>Rewards redeemed</span></div>
+                  <ul class="owner-actions"><li><a href="#owner-panel-rewards" data-owner-go="rewards">Set reward thresholds →</a></li><li><a href="#owner-panel-team" data-owner-go="team">Manage staff access →</a></li><li><a href="#owner-panel-weekly" data-owner-go="weekly">Review weekly activity →</a></li></ul>
+                </div>
+              </div>
+              <p class="owner-caption">Illustrative figures only. Member check amounts are not total sales, incremental revenue or profit.</p>
+              </section>
+              <section class="owner-panel" id="owner-panel-rewards" aria-labelledby="owner-tab-rewards">
+                <div class="owner-head"><div><h3>Reward rules</h3><p class="owner-period">Build a reward ladder that brings guests back</p></div><span class="owner-demo">CONCEPT · SAMPLE DATA</span></div>
+                <div class="owner-rule-list">
+                  <div class="owner-rule"><div><span class="owner-item-title">Free Photo Latte print or oat milk</span><span class="owner-item-description">Entry reward · Try changing the sample Petal threshold</span></div><div class="owner-stepper"><button type="button" class="owner-small-btn" data-owner-step="-25" aria-label="Decrease demo threshold by 25 Petals">−</button><strong class="owner-petals"><output id="owner-threshold" aria-live="polite">150</output> Petals</strong><button type="button" class="owner-small-btn" data-owner-step="25" aria-label="Increase demo threshold by 25 Petals">+</button></div></div>
+                  <div class="owner-rule"><div><span class="owner-item-title">Specialty coffee or matcha</span><span class="owner-item-description">Repeat-visit reward</span></div><strong class="owner-petals">300 Petals</strong></div>
+                  <div class="owner-rule"><div><span class="owner-item-title">Signature sweet crepe or French toast</span><span class="owner-item-description">Higher-value reward</span></div><strong class="owner-petals">650 Petals</strong></div>
+                  <div class="owner-rule"><div><span class="owner-item-title">Crepe Deluxe for Two</span><span class="owner-item-description">Milestone reward</span></div><strong class="owner-petals">1,200 Petals</strong></div>
+                </div>
+                <div class="owner-rule-note"><span>Example reward ladder, matching the guest concept. Rate, thresholds and actual reward cost to be agreed. Local adjustments only; not applied to the app.</span><button type="button" class="owner-small-btn" data-owner-reset>Reset sample</button></div>
+              </section>
+              <section class="owner-panel" id="owner-panel-team" aria-labelledby="owner-tab-team">
+                <div class="owner-head"><div><h3>Team &amp; access</h3><p class="owner-period">Give each role the right tools for its work</p></div><span class="owner-demo">CONCEPT · SAMPLE DATA</span></div>
+                <div class="owner-role-list">
+                  <article class="owner-role"><div><span class="owner-item-title">Owner</span><span class="owner-item-description">Oversee the loyalty program and its performance.</span></div><span class="owner-role-badge">Full overview</span><ul><li>View reports</li><li>Configure rewards</li><li>Manage team access</li></ul></article>
+                  <article class="owner-role"><div><span class="owner-item-title">Location manager</span><span class="owner-item-description">Review activity and assist the café team.</span></div><span class="owner-role-badge">Location scope</span><ul><li>Location activity</li><li>Review transactions</li><li>Staff oversight</li></ul></article>
+                  <article class="owner-role"><div><span class="owner-item-title">Front-counter staff</span><span class="owner-item-description">A simple workflow during busy service.</span></div><span class="owner-role-badge">Counter workflow</span><ul><li>Identify guest</li><li>Record visit and check</li><li>Redeem eligible reward</li></ul></article>
+                </div>
+                <p class="owner-caption">Illustrative roles and permissions for discussion. No accounts created, invitations sent or real access changed.</p>
+              </section>
+              <section class="owner-panel" id="owner-panel-weekly" aria-labelledby="owner-tab-weekly">
+                <div class="owner-head"><div><h3>Weekly activity</h3><p class="owner-period">See how the four-week sample breaks down</p></div><span class="owner-demo">CONCEPT · SAMPLE DATA</span></div>
+                <div class="owner-week-tabs" aria-label="Select a sample week">
+                  <button type="button" class="owner-week-select" data-owner-week="0" aria-pressed="false">Week 1</button><button type="button" class="owner-week-select" data-owner-week="1" aria-pressed="false">Week 2</button><button type="button" class="owner-week-select" data-owner-week="2" aria-pressed="false">Week 3</button><button type="button" class="owner-week-select" data-owner-week="3" aria-pressed="true">Week 4</button>
+                </div>
+                <div class="owner-week-kpis" aria-live="polite">
+                  <div class="owner-week-card"><strong id="owner-week-visits">118</strong><span>Recorded visits</span></div>
+                  <div class="owner-week-card"><strong id="owner-week-receipts">$2,910</strong><span>Member check amounts</span></div>
+                  <div class="owner-week-card"><strong id="owner-week-rewards">16</strong><span>Rewards redeemed</span></div>
+                </div>
+                <div class="owner-week-table" role="table" aria-label="Four weeks of illustrative activity">
+                  <div class="owner-week-row owner-week-head" role="row"><span role="columnheader">Week</span><span role="columnheader">Visits</span><span role="columnheader">Checks</span><span role="columnheader">Rewards</span></div>
+                  <div class="owner-week-row" role="row" data-owner-week-row="0"><span role="cell">Week 1</span><span role="cell">72</span><span role="cell">$1,700</span><span role="cell">8</span></div>
+                  <div class="owner-week-row" role="row" data-owner-week-row="1"><span role="cell">Week 2</span><span role="cell">89</span><span role="cell">$2,070</span><span role="cell">11</span></div>
+                  <div class="owner-week-row" role="row" data-owner-week-row="2"><span role="cell">Week 3</span><span role="cell">101</span><span role="cell">$2,440</span><span role="cell">13</span></div>
+                  <div class="owner-week-row" role="row" data-owner-week-row="3" aria-current="true"><span role="cell">Week 4</span><span role="cell">118</span><span role="cell">$2,910</span><span role="cell">16</span></div>
+                </div>
+                <p class="owner-caption">Fictional sample totals: 380 visits · $9,120 recorded member check amounts · 48 rewards. Not actual results, total sales, incremental revenue or profit.</p>
+              </section>
+            </div>
+          </div>
+          <div class="owner-benefits">
+            <article class="owner-value"><h3>Understand repeat visits</h3><p>See whether members return, how often they visit and which rewards they redeem.</p></article>
+            <article class="owner-value"><h3>Make rewards work harder</h3><p>Review check amounts and reward usage against actual reward costs; discover what is worth keeping or changing.</p></article>
+            <article class="owner-value"><h3>Decide with evidence</h3><p>Start at one café, agree on success measures and a baseline, then decide whether to expand to both locations.</p></article>
+          </div>
+        </div>
+        <p class="owner-qa"><strong>How the pilot works:</strong> Staff record visits and rewards; check amounts can be entered at the counter. POS integration, Apple Wallet and any messaging campaigns need separate scope and testing. No real guest data is shown here.</p>
       </div>
     </section>
 
@@ -987,6 +1190,64 @@
 
       [m, c, l].forEach(function (el) { el.addEventListener('input', update); });
       update();
+    })();
+  </script>
+  <script>
+    (function () {
+      const screen = document.querySelector(".owner-screen");
+      if (!screen) return;
+      const tabs = Array.from(screen.querySelectorAll("[data-owner-tab]"));
+      const panels = Array.from(screen.querySelectorAll(".owner-panel"));
+      const tabList = screen.querySelector(".owner-menu");
+      const activate = (key, focus) => {
+        tabs.forEach(tab => {
+          const active = tab.dataset.ownerTab === key;
+          tab.setAttribute("aria-selected", String(active));
+          tab.classList.toggle("selected", active);
+          tab.tabIndex = active ? 0 : -1;
+          if (active && focus) tab.focus();
+        });
+        panels.forEach(panel => { panel.hidden = panel.id !== "owner-panel-" + key; });
+      };
+      tabList.setAttribute("role", "tablist");
+      tabList.setAttribute("aria-label", "Owner console");
+      tabs.forEach((tab, i) => {
+        tab.parentElement.setAttribute("role", "presentation");
+        tab.setAttribute("role", "tab");
+        tab.setAttribute("aria-controls", "owner-panel-" + tab.dataset.ownerTab);
+        tab.addEventListener("click", e => { e.preventDefault(); activate(tab.dataset.ownerTab, false); });
+        tab.addEventListener("keydown", e => {
+          const dir = ["ArrowRight","ArrowDown"].includes(e.key) ? 1 : ["ArrowLeft","ArrowUp"].includes(e.key) ? -1 : 0;
+          if (!dir && !["Home","End"].includes(e.key)) return;
+          e.preventDefault();
+          const next = e.key==="Home" ? 0 : e.key==="End" ? tabs.length-1 : (i+dir+tabs.length)%tabs.length;
+          activate(tabs[next].dataset.ownerTab, true);
+        });
+      });
+      panels.forEach(panel => { panel.setAttribute("role", "tabpanel"); panel.tabIndex=0; });
+      screen.querySelectorAll("[data-owner-go]").forEach(a => a.addEventListener("click", e => {
+        e.preventDefault(); activate(a.dataset.ownerGo,true);
+      }));
+      activate("overview",false);
+      let threshold=150;
+      const out=screen.querySelector("#owner-threshold");
+      const stepButtons=Array.from(screen.querySelectorAll("[data-owner-step]"));
+      const renderThreshold=()=>{out.value=String(threshold);stepButtons.forEach(b=>{b.disabled=(threshold<=25 && Number(b.dataset.ownerStep)<0)||(threshold>=500 && Number(b.dataset.ownerStep)>0);});};
+      stepButtons.forEach(b=>b.addEventListener("click",()=>{threshold=Math.min(500,Math.max(25,threshold+Number(b.dataset.ownerStep)));renderThreshold();}));
+      screen.querySelector("[data-owner-reset]").addEventListener("click",()=>{threshold=150;renderThreshold();});
+      renderThreshold();
+      const weeks=[[72,"$1,700",8],[89,"$2,070",11],[101,"$2,440",13],[118,"$2,910",16]];
+      const weekButtons=Array.from(screen.querySelectorAll("[data-owner-week]"));
+      const weekRows=Array.from(screen.querySelectorAll("[data-owner-week-row]"));
+      const setWeek=i=>{
+        weekButtons.forEach(b=>b.setAttribute("aria-pressed",String(Number(b.dataset.ownerWeek)===i)));
+        weekRows.forEach(row=>{if(Number(row.dataset.ownerWeekRow)===i)row.setAttribute("aria-current","true");else row.removeAttribute("aria-current");});
+        screen.querySelector("#owner-week-visits").textContent=weeks[i][0];
+        screen.querySelector("#owner-week-receipts").textContent=weeks[i][1];
+        screen.querySelector("#owner-week-rewards").textContent=weeks[i][2];
+      };
+      weekButtons.forEach(b=>b.addEventListener("click",()=>setWeek(Number(b.dataset.ownerWeek))));
+      setWeek(3);
     })();
   </script>
 </body>
