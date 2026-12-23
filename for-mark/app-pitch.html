@@ -548,6 +548,17 @@
       .pitch-brand-lockup img { width:clamp(118px,29vw,165px); height:auto; }
       .pitch-nav { margin-bottom:24px; }
     }
+    /* Financial figures use a clean, consistent cap-height and common baseline. */
+    .investment-number,.econ-amount,.investment-full strong,.calc-val,.calc-big,.calc-annual {
+      font-family:var(--font-sans);
+      font-variant-numeric:lining-nums tabular-nums;
+      font-weight:500;
+      letter-spacing:-.025em;
+    }
+    .investment-number { display:flex; align-items:baseline; flex-wrap:wrap; column-gap:12px; row-gap:4px; line-height:1.05; }
+    .investment-number small,.econ-amount small { letter-spacing:0; }
+    .investment-full strong { font-size:clamp(25px,2.5vw,32px); }
+    .calc-annual { font-size:clamp(19px,2.1vw,25px); line-height:1.35; }
   </style>
 </head>
 <body>
