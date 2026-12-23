@@ -482,6 +482,19 @@
     .story-details-grid p { font-size:15px; line-height:1.5; color:#554438; margin:0; }
     @media(max-width:900px) { .story-grid { grid-template-columns:1fr; }.story-card { display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr); }.story-photo { aspect-ratio:1;min-height:210px; }.story-details-grid {grid-template-columns:repeat(2,minmax(0,1fr));} }
     @media(max-width:600px) { .story-card {display:block;}.story-photo{aspect-ratio:8/5;min-height:0;}.story-details-grid {grid-template-columns:1fr;} }
+
+    /* Keep cards on a shared visual baseline even when a title wraps. */
+    .kpi-card { min-width:0; }
+    .kpi-label { min-height:2.6em; }
+    .kpi-big { font-size:clamp(24px,2.15vw,30px); min-height:2.22em; margin:6px 0 8px; }
+    @media(min-width:641px) and (max-width:1080px) { .kpi-grid {grid-template-columns:repeat(2,minmax(0,1fr));} }
+    @media(max-width:640px) { .kpi-label,.kpi-big {min-height:0;} .kpi-big {font-size:30px;margin:12px 0 8px;} }
+    @supports (grid-template-rows: subgrid) {
+      @media(min-width:641px) {
+        .kpi-card {display:grid;grid-template-rows:subgrid;grid-row:span 3;row-gap:10px;}
+        .kpi-label,.kpi-big {min-height:0;margin:0;}
+      }
+    }
   </style>
 </head>
 <body>
@@ -552,11 +565,11 @@
         <div class="kpi-grid">
           <div class="kpi-card">
             <span class="kpi-label">Phone Speed</span>
-            <div class="kpi-big">Quick to Load</div>
+            <div class="kpi-big">Fast Loading</div>
             <p class="kpi-sub">Optimized images and leaner pages help guests reach the menu sooner. We’ll benchmark both sites under the same conditions after launch.</p>
           </div>
           <div class="kpi-card">
-            <span class="kpi-label">Visual stability · test</span>
+            <span class="kpi-label">Visual Stability</span>
             <div class="kpi-big">Stable Layout</div>
             <p class="kpi-sub">The preview recorded very little layout shift (0.003 in our test), so the page is less likely to jump as it loads. Real-phone results may vary.</p>
           </div>
@@ -567,7 +580,7 @@
           </div>
           <div class="kpi-card">
             <span class="kpi-label">Guest Loyalty</span>
-            <div class="kpi-big">Your Own App</div>
+            <div class="kpi-big">Bouquet App</div>
             <p class="kpi-sub">A branded guest club concept for rewards and repeat visits; first we learn what is working in your current app.</p>
           </div>
         </div>
