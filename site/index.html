@@ -65,16 +65,16 @@
     #signature-table { overflow-x: clip; }
     #signature-table .spread-card:nth-child(odd) .spread-media { --serve-x: calc(-1 * clamp(55px, 9vw, 120px)); }
     #signature-table .spread-card:nth-child(even) .spread-media { --serve-x: clamp(55px, 9vw, 120px); }
-    #signature-table .spread-media.is-serving-pending { transform: translate3d(var(--serve-x), 9px, 0); opacity: 0.18; }
+    #signature-table .spread-media.is-serving-pending { transform: translate3d(var(--serve-x), 9px, 0); opacity: 1; }
     #signature-table .spread-media.is-served {
       transform: translate3d(0, 0, 0);
       opacity: 1;
-      transition: transform 1.15s cubic-bezier(.16, 1, .3, 1), opacity .83s ease-out;
+      transition: transform 1.15s cubic-bezier(.16, 1, .3, 1);
     }
     @media (max-width:760px) {
       #signature-table .spread-card:nth-child(odd) .spread-media { --serve-x: -32px; }
       #signature-table .spread-card:nth-child(even) .spread-media { --serve-x: 32px; }
-      #signature-table .spread-media.is-served { transition-duration: .82s, .62s; }
+      #signature-table .spread-media.is-served { transition-duration: .82s; }
     }
     @media (prefers-reduced-motion: reduce) {
       #signature-table .spread-media.is-serving-pending,
