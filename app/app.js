@@ -17,10 +17,10 @@ const state = {
 };
 
 const REWARDS = [
-  { id: 'r-print', title: 'Free Photo Latte Print or Oat Milk', desc: 'Fast 2nd-visit reward · $2 value', cost: 150 },
-  { id: 'r-espresso', title: 'Any Specialty Coffee or Matcha', desc: 'Rose Latte, Matcha, or Flat White', cost: 300 },
-  { id: 'r-crepe', title: 'Signature Sweet Crepe or French Toast', desc: 'Strawberry & Nutella Crepe or Classic Brioche', cost: 650 },
-  { id: 'r-deluxe', title: 'Crepe Deluxe for Two', desc: 'Our famous pistachio & Belgian chocolate crepe', cost: 1200 }
+  { id: 'r-print', title: 'Free Photo Latte Print or Oat Milk', desc: 'Fast 2nd-visit reward · $2 value', cost: 150, progressName: 'a Photo Latte print or oat milk' },
+  { id: 'r-espresso', title: 'Any Specialty Coffee or Matcha', desc: 'Rose Latte, Matcha, or Flat White', cost: 300, progressName: 'a specialty coffee or matcha' },
+  { id: 'r-crepe', title: 'Signature Sweet Crepe or French Toast', desc: 'Strawberry & Nutella Crepe or Classic Brioche', cost: 650, progressName: 'a signature crepe or French toast' },
+  { id: 'r-deluxe', title: 'Crepe Deluxe for Two', desc: 'Our famous pistachio & Belgian chocolate crepe', cost: 1200, progressName: 'a Crepe Deluxe for two' }
 ];
 
 // Helpers
@@ -135,15 +135,22 @@ $('locPickerBtn').addEventListener('click', openLocationSheet);
 $('profileSwitchLoc').addEventListener('click', openLocationSheet);
 
 // 5. Loyalty Card & Rewards
+function nextRewardProgress(petals) {
+  const next = REWARDS.find((reward) => reward.cost > petals);
+  if (!next) return { percent: 100, message: 'All rewards available — redeem in Rewards!' };
+  const remaining = next.cost - petals;
+  return {
+    percent: Math.min(99, Math.round((petals / next.cost) * 100)),
+    message: `${remaining} ${remaining === 1 ? 'Petal' : 'Petals'} to ${next.progressName}`
+  };
+}
+
 function syncPetalsUI() {
   $('petalCount').textContent = state.petals;
   $('rewardsBalanceText').textContent = `${state.petals} Petals`;
-  const pct = Math.min(100, Math.round((state.petals / 500) * 100));
-  $('petalFill').style.width = `${pct}%`;
-  const remaining = Math.max(0, 500 - state.petals);
-  $('petalNextText').textContent = remaining > 0
-    ? `${remaining} Petals to a free Photo Latte`
-    : 'Free Photo Latte unlocked — redeem in Rewards!';
+  const progress = nextRewardProgress(state.petals);
+  $('petalFill').style.width = `${progress.percent}%`;
+  $('petalNextText').textContent = progress.message;
   renderRewards();
 }
 
@@ -200,16 +207,14 @@ $('openQrBtn').addEventListener('click', () => {
 
 if ($('openWalletBtn')) {
   $('openWalletBtn').addEventListener('click', () => {
-    const remaining = Math.max(0, 500 - state.petals);
-    const alertLine = remaining > 0
-      ? `Bon Bouquet is nearby — ${remaining} Petals to your free Rose Latte.`
-      : `Bon Bouquet is nearby — your free Rose Latte is ready to redeem!`;
+    const progress = nextRewardProgress(state.petals);
+    const alertLine = `Bon Bouquet is nearby — ${progress.message}`;
     openSheet(`
       <div style="text-align:left;">
-        <span class="demo-chip">Apple &amp; Google Wallet Pass</span>
+        <span class="demo-chip">Apple &amp; Google Wallet · Planned</span>
         <h3 style="font-family:var(--font-serif);font-size:26px;margin:10px 0 6px;">Lives right next to your credit cards.</h3>
         <p style="font-size:13px;color:var(--ink-muted);margin:0 0 14px;">
-          When you walk within <strong>100–200m</strong> of Mid Beach or South Beach, your Bouquet Club card automatically wakes up on your iPhone lock screen — with free live balance updates.
+          A future Wallet pass may appear when you are near either café, depending on your device and settings. This is a simulation; pass signing, updates and integration are not live.
         </p>
 
         <div style="background:linear-gradient(145deg,#241712,#160E0B);color:#FAF6F0;border-radius:18px;padding:16px;margin-bottom:14px;border:1px solid rgba(207,168,102,0.25);">
@@ -218,7 +223,7 @@ if ($('openWalletBtn')) {
             <img src="../assets/real/crest_terracotta.webp" alt="" style="width:28px;height:36px;object-fit:contain;background:#F6F1E9;border-radius:7px;padding:3px;flex-shrink:0;" />
             <div>
               <div style="display:flex;justify-content:space-between;gap:8px;font-size:11px;color:#F2AE80;font-weight:600;">
-                <span>BON BOUQUET · 150M AWAY</span>
+                <span>BON BOUQUET · NEARBY</span>
                 <span style="opacity:0.7;">now</span>
               </div>
               <div style="font-size:12.5px;line-height:1.4;margin-top:3px;color:#FAF6F0;">${alertLine}</div>
@@ -226,7 +231,7 @@ if ($('openWalletBtn')) {
           </div>
           <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:10px;border-top:1px solid rgba(250,246,240,0.10);font-size:11px;color:#CFA866;">
             <span>BOUQUET CLUB · GOLD</span>
-            <span>${state.petals} PETALS · $0 PUSH</span>
+            <span>${state.petals} PETALS</span>
           </div>
         </div>
 
@@ -235,7 +240,7 @@ if ($('openWalletBtn')) {
     `);
     $('walletAddConfirmBtn').addEventListener('click', () => {
       closeSheet();
-      showToast('Apple Wallet Pass activates live in Phase 2 (POS Sync)');
+      showToast('Wallet preview only — no pass has been installed');
     });
   });
 }
@@ -372,7 +377,7 @@ $('bagBar').addEventListener('click', () => {
       </div>
     `).join('')}
     <div style="display:flex;justify-content:space-between;padding:12px 2px;font-weight:700;font-size:15px;">
-      <span>Demo Subtotal (+${earnPetals} Demo Petals)</span>
+      <span>Demo Subtotal (+${earnPetals} Petals at 5/$1)</span>
       <span>$${total.toFixed(2)}</span>
     </div>
     <button type="button" class="p-btn p-btn-primary p-btn-block" id="placeDemoOrderBtn">
