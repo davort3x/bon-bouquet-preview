@@ -80,6 +80,27 @@
       #signature-table .spread-media.is-serving-pending,
       #signature-table .spread-media.is-served { transform:none; opacity:1; transition:none; }
     }
+    /* Keep the two caption lines visually distinct even on a narrow phone. */
+    #storyFrame .story-caption { gap: 10px; }
+    #storyFrame .story-caption > span:last-child { text-align: right; }
+    /* A quiet, one-pass cinematic push for the two real still photographs only. */
+    @media (prefers-reduced-motion: no-preference) {
+      #storyFrame img.story-layer[data-layer="1"],
+      #storyFrame img.story-layer[data-layer="3"] { transform: scale(1); }
+      #storyFrame img.story-layer.is-active[data-layer="1"],
+      #storyFrame img.story-layer.is-active[data-layer="3"] {
+        animation: bb-story-photo-push 7s cubic-bezier(.18,.7,.3,1) both;
+        animation-play-state: paused;
+      }
+      #storyFrame.is-photo-in-view img.story-layer.is-active[data-layer="1"],
+      #storyFrame.is-photo-in-view img.story-layer.is-active[data-layer="3"] {
+        animation-play-state: running;
+      }
+      @keyframes bb-story-photo-push {
+        from { transform: scale(1); }
+        to { transform: scale(1.04); }
+      }
+    }
   </style>
 </head>
 <body class="is-intro-active">
@@ -300,7 +321,7 @@
               <img src="../assets/real/ig_southbeach_facade.webp" alt="Bon Bouquet South Beach golden facade at Upsun Hotel with fringed white umbrella and floral entrance" class="story-layer" data-layer="3" loading="lazy" />
               <div class="story-caption">
                 <span id="storyCaption">01 · Signature Cold Craft &amp; Rose Lattes</span>
-                <span style="opacity:.72">Live Café Motion</span>
+                <span style="opacity:.72">The Bon Bouquet Experience</span>
               </div>
             </div>
           </div>
@@ -313,8 +334,8 @@
             </article>
             <article class="story-chapter" data-step="1" tabindex="0">
               <span class="story-num">02 · Botanical Lounge</span>
-              <h3>Terracotta Velvet &amp; Neon Heritage</h3>
-              <p>Inside Indian Creek, warm terracotta banquettes, arched white shelving, and the glowing Bon Bouquet B crest set an effortless Paris-meets-Miami mood.</p>
+              <h3>A Little Paris, Indoors</h3>
+              <p>Settle into terracotta velvet beneath Bon Bouquet’s glowing B crest — a cozy corner of Indian Creek for coffee and conversation.</p>
             </article>
             <article class="story-chapter" data-step="2" tabindex="0">
               <span class="story-num">03 · Sunlit Patio Energy</span>
@@ -322,9 +343,9 @@
               <p>Friends celebrating over Crepe Deluxe, couples sharing From Paris With Love, and sunlit Miami Beach mornings that stretch effortlessly into afternoon.</p>
             </article>
             <article class="story-chapter" data-step="3" tabindex="0">
-              <span class="story-num">04 · South Beach · Upsun Hotel</span>
-              <h3>Eight Minutes From the Ocean</h3>
-              <p>Our South Beach sanctuary at 803 5th Street brings the full Bon Bouquet menu, gold-lettered planter wall, and floral-wrapped terrace to Upsun Hotel.</p>
+              <span class="story-num">04 · South Beach</span>
+              <h3>Brunch on 5th Street</h3>
+              <p>Find us at the Upsun Hotel, where a floral terrace and our all-day brunch menu make an inviting South Beach stop.</p>
             </article>
           </div>
         </div>
@@ -806,6 +827,22 @@
       });
       watchPendingPlates();
       window.addEventListener('resize', watchPendingPlates, { passive: true });
+    })();
+  </script>
+  <script>
+    (function () {
+      var frame = document.getElementById('storyFrame');
+      if (!frame || !('IntersectionObserver' in window)) return;
+      var inView = false;
+      function syncPhotoMotion() {
+        frame.classList.toggle('is-photo-in-view', inView && !document.hidden);
+      }
+      var observer = new IntersectionObserver(function (entries) {
+        inView = entries[0].isIntersecting && entries[0].intersectionRatio >= 0.15;
+        syncPhotoMotion();
+      }, { threshold: 0.15 });
+      observer.observe(frame);
+      document.addEventListener('visibilitychange', syncPhotoMotion);
     })();
   </script>
   <script type="module" src="./main.js?v=11"></script>
